@@ -1,0 +1,199 @@
+! user infomation, including email addresses
+#include include/user_info.rc
+
+!
+! compiler information
+!
+#include include/compiler.electra.ifx-2024.2.0.rc
+
+! print the values of the following from within the Fortran executable
+env.vars.to_print : KMP_AFFINITY,OMP_PLACES,OMP_PROC_BIND,OMP_NUM_THREADS
+
+! Sender of status messages
+my.email.sender     : ${USER}@pleiades.nas.nasa.gov
+! The default is localhost, which works on NAS
+!my.smtp.server      : localhost
+
+! Define a processor type, between 'haswell', 'sandy bridge', 'ivy bridge, 'westmere'
+my.processor.type   : bro_ele
+vpp.processor.type  : sky_ele
+
+! NAS has multiple clusters, Pleiades, Electra, and Aitken, each with multiple CPU types. Pleiades is being decommissioned in Dec 2025,
+! so we need to move all runs to Electra and Aitken. Both Pleiades and Electra have Intel Broadwell nodes, and we need a few additional
+! '-l' options to make sure that cpu type bro_ele lands on an Electra Broadwell node and not on a Pleiades Broadwell node. In either case,
+! we need to have certain home and nobackup partitions available.
+#if "${my.processor.type}" in ["bro_ele"]:
+site.requirements.nasa.nas : static_broadwell:needed=/home1+/nobackupp18+/vast_swbuild
+#else
+site.requirements.nasa.nas : needed=/home1+/nobackupp18+/vast_swbuild
+#endif
+#if "${vpp.processor.type}" in ["bro_ele"]:
+site.requirements.vpp.nasa.nas : static_broadwell:needed=/home1+/nobackupp18+/vast_swbuild
+#else
+site.requirements.vpp.nasa.nas : needed=/home1+/nobackupp18+/vast_swbuild
+#endif
+
+! OpenMP related settings:
+#if ${par.openmp} :
+
+! threads per task:
+#if "${my.processor.type}" in ["ivy bridge"]:
+par.nthread         : 20
+par.maxthreads      : 20
+par.workers         : 20
+queue.cpu.model     : ivy
+#elif "${my.processor.type}" in ["haswell"]:
+par.nthread         : 12
+par.maxthreads      : 24
+par.workers         : 12
+queue.cpu.model     : has
+#elif "${my.processor.type}" in ["broadwell"]:
+par.nthread         : 14
+par.maxthreads      : 28
+par.workers         : 14
+queue.cpu.model     : bro
+#elif "${my.processor.type}" in ["bro_ele"]:
+par.nthread         : 28
+par.maxthreads      : 28
+par.workers         : 28
+queue.cpu.model     : bro_ele
+#elif "${my.processor.type}" in ["sky_ele"]:
+par.nthread         : 20
+par.maxthreads      : 40
+par.workers         : 40
+queue.cpu.model     : sky_ele
+#endif
+
+#else
+
+! single 'thread' for non-openmp runs:
+par.nthread         : 1
+par.maxthreads      : 1
+queue.cpu.model     : bro
+
+#endif
+
+#if "${vpp.processor.type}" in ["westmere"]:
+vpp.nthread         : 12
+vpp.procs_per_node  : 1
+vpp.cpu.model       : wes
+#elif "${vpp.processor.type}" in ["sandy bridge"]:
+vpp.nthread         : 16
+vpp.procs_per_node  : 1
+vpp.cpu.model       : san
+#elif "${vpp.processor.type}" in ["ivy bridge"]:
+vpp.nthread         : 20
+vpp.procs_per_node  : 1
+vpp.cpu.model       : ivy
+#elif "${vpp.processor.type}" in ["haswell"]:
+vpp.nthread         : 24
+vpp.procs_per_node  : 1
+vpp.cpu.model       : has
+#elif "${vpp.processor.type}" in ["broadwell"]:
+vpp.nthread         : 28
+vpp.procs_per_node  : 1
+vpp.cpu.model       : bro
+#elif "${vpp.processor.type}" in ["bro_ele"]:
+vpp.nthread         : 28
+vpp.procs_per_node  : 1
+vpp.cpu.model       : bro_ele
+#elif "${vpp.processor.type}" in ["sky_ele"]:
+vpp.nthread         : 40
+vpp.procs_per_node  : 1
+vpp.cpu.model       : sky_ele
+#endif
+
+! VPP is always run over multiple nodes and threads, so define that command here
+! We will try one process per socket instead of one process per node, to increase the memory access speed.
+! Actually, we will try one process per memory controller, or two processes per node
+vpp.mpirun.command  : ${mpirun.command} omplace -nt ${vpp.nthread} -tm intel -vv
+
+!
+! libraries
+!
+
+! Z library (used for compression in HDF)
+compiler.lib.z.fflags       : -I/usr/include
+compiler.lib.z.libs         : -L/usr/lib64 -lz
+
+! JPEG library (used for compression in HDF)
+compiler.lib.jpeg.fflags    :  -I/usr/include
+compiler.lib.jpeg.libs      :  -L/usr/lib64 -ljpeg
+
+! SZ library (used for compression in HDF)
+compiler.lib.sz.fflags      : -I/nasa/szip/2.1.1/include
+compiler.lib.sz.libs        : -L/nasa/szip/2.1.1/lib -lsz
+
+! HDF4 library:
+!compiler.lib.hdf4.fflags    : -I${HDF4_ROOT}/include
+!compiler.lib.hdf4.libs      : -L${HDF4_ROOT}/lib -lmfhdf -ldf -lsz -ljpeg -lz -ltirpc
+
+!! NetCDF4 library:
+compiler.lib.netcdf4.fflags : -I${NETCDFF_ROOT}/include
+compiler.lib.netcdf4.libs   : -L${NETCDFF_ROOT}/lib -lnetcdff -L${NETCDF_ROOT}/lib -lnetcdf
+
+! udunits library
+compiler.lib.udunits.fflags : -I${UDUNITS_ROOT}/include
+compiler.lib.udunits.libs   : -L${UDUNITS_ROOT}/lib -ludunits
+
+! MPI library: automatically included using 'mpi'ifort
+compiler.lib.mpi.fflags       :
+compiler.lib.mpi.libs         : -lmpi
+
+! GRIB library:
+compiler.lib.grib.fflags      :
+compiler.lib.grib.libs        :
+
+! Lapack library:
+compiler.lib.lapack.fflags    :
+compiler.lib.lapack.libs      : -lblas -llapack
+
+! ESSL library
+compiler.lib.essl.fflags      :
+compiler.lib.essl.libs        : -lessl
+
+! MKL library
+! Linker line from http://software.intel.com/en-us/articles/intel-mkl-link-line-advisor
+compiler.lib.mkl.fflags     : -I${MKLROOT}/include/intel64/lp64 -qmkl
+compiler.lib.mkl.libs       : -L${MKLROOT}/lib/intel64 -qmkl -lmkl_lapack95_lp64 -lpthread -lm
+! In our application, MKL routines are being called primarily from within an OpenMP-parallelized region, in convection.F90
+! Therefore, each call to, say, getrs, is sequential and should not try to work on multiple threads
+
+#include include/pycasso-queue-qsub-nasa-pleiades.rc
+
+! make command:
+#if "${my.build.configure.flags}" == "scalasca"
+! scalasca cannot do parallel builds
+maker               :  make
+#else
+maker               :  gmake -j %{build.jobs}
+#endif
+
+!
+! MPI runner
+!
+
+! Parallel Operating Environment (POE)
+! Common arguments:
+!   -procs procs               # number of processors
+!   -cmdfile <commandfile>
+!   -hostfile <hostfile>
+!   -labelio {yes | no}        # label standard output lines with pe id
+!
+mpirun.command      :  mpiexec
+mpirun.args         :  -labelio yes -procs ${par.ntask} -cmdfile ${mpirun.cmdfile} -hostfile ${mpirun.hostfile}
+
+! name of command and host files (empty for not written):
+mpirun.cmdfile      :  ${my.basename}.cmdfile
+mpirun.hostfile     :  ${my.basename}.hostfile
+
+
+!
+! debugger
+!
+
+! debugger type: totalview | idb | kdbg
+debugger                      :  totalview
+
+! command for debugger:
+debugger.command              :  totalview -searchPath=${build.sourcedir}

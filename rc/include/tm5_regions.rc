@@ -1,0 +1,52 @@
+! description of grid:
+my.hgrid_id                   :  ${my.zoom}
+! special: single cell global region:
+region.globe                  :  globe
+! dims_grid file style: 1 (cy1, release/1.0)
+region.dims_grid.style        :  1
+
+! maximum refinement factor (can be arbitrary in principle):
+region.maxref                 : 10
+
+! globe as single grid cell, used for global mass conservation ;
+! this region has index '0' in the model;
+! DO NOT CHANGE THIS DEFINITION !
+region.globe.xcyc                    :     1
+region.globe.touch_np                :     1
+region.globe.touch_sp                :     1
+region.globe.xbeg                    :  -180
+region.globe.xend                    :   180
+region.globe.ybeg                    :   -90
+region.globe.yend                    :    90
+region.globe.im                      :     1
+region.globe.jm                      :     1
+region.globe.xref                    :     1
+region.globe.yref                    :     1
+region.globe.zref                    :     1
+region.globe.tref                    :     1
+region.globe.redgrid.nh.n            :     0
+region.globe.redgrid.nh.comb         :
+region.globe.redgrid.sh.n            :     0
+region.globe.redgrid.sh.comb         :
+
+! global 1x1 for surface fields ;
+! not used for zooming, thus no 'ref's required
+region.glb100x100.xcyc               :     1
+region.glb100x100.touch_np           :     1
+region.glb100x100.touch_sp           :     1
+region.glb100x100.xbeg               :  -180
+region.glb100x100.xend               :   180
+region.glb100x100.ybeg               :   -90
+region.glb100x100.yend               :    90
+region.glb100x100.im                 :   360
+region.glb100x100.jm                 :   180
+region.glb100x100.xref               :     1
+region.glb100x100.yref               :     1
+region.glb100x100.zref               :     1
+region.glb100x100.tref               :     1
+region.glb100x100.redgrid.nh.n       :    10
+region.glb100x100.redgrid.nh.comb    :   360 360 180 180 90 90 30 30 15 5
+region.glb100x100.redgrid.sh.n       :    10
+region.glb100x100.redgrid.sh.comb    :   360 360 180 180 90 90 30 30 15 5
+
+region.glb100x100.parent	     : globe

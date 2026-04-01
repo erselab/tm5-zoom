@@ -1,0 +1,58 @@
+co2.emission.class      : CO2_Emissions
+co2c13.emission.class   : CO2C13_Emissions
+
+r_std.c13o2.to.c12o2    : 0.0112372
+
+co2.oceanic flux.routine                        : Kaushik_CT2019B_Oce
+co2.oceanic flux.source.resolution.temporal     : 10800
+co2.oceanic flux.dailycycle                     : T
+
+co2.terrestrial flux.routine                    : Kaushik_SiB4_NEE
+co2.terrestrial flux.source.resolution.temporal : 10800
+co2.terrestrial flux.dailycycle                 : T
+
+co2.fossil fuel.routine                         : Kaushik_CT2019B_Fossil
+co2.fossil fuel.source.resolution.temporal      : 10800
+co2.fossil fuel.dailycycle                      : T
+
+co2.biomass burning.routine                     : Kaushik_SiB4_Fire
+co2.biomass burning.source.resolution.temporal  : 10800
+co2.biomass burning.dailycycle                  : T
+
+co2.kaushik.file_pattern            : ${tm5.data.input.dir}/fluxes/13CO2/Kaushik/isofiles_allflx_v9a_new/isotm5_%Y-%m-%d.nc
+
+co2.dailycycle.prefix           : co2_dailyCycle_
+co2.dailycycle.type             : 1
+
+! The CO2C13 flux terms
+co2c13.fossil fuel.routine                          : fossil_flux_kaushik
+co2c13.fossil fuel.source.resolution.temporal       : ${co2.fossil fuel.source.resolution.temporal}
+co2c13.fossil fuel.dailycycle                       : ${co2.fossil fuel.dailycycle}
+
+co2c13.biomass burning.routine                      : fire_flux_kaushik
+co2c13.biomass burning.source.resolution.temporal   : ${co2.biomass burning.source.resolution.temporal}
+co2c13.biomass burning.dailycycle                   : ${co2.biomass burning.dailycycle}
+
+co2c13.terrestrial flux.routine                     : nee_flux_kaushik
+co2c13.terrestrial flux.source.resolution.temporal  : ${co2.terrestrial flux.source.resolution.temporal}
+co2c13.terrestrial flux.dailycycle                  : ${co2.terrestrial flux.dailycycle}
+
+co2c13.oceanic flux.routine                         : ocean_flux_const
+co2c13.oceanic flux.source.resolution.temporal      : ${co2.oceanic flux.source.resolution.temporal}
+co2c13.oceanic flux.dailycycle                      : ${co2.oceanic flux.dailycycle}
+
+co2c13.terrestrial diseq.routine                    : land_diseq_kaushik
+co2c13.terrestrial diseq.dailycycle                 : F
+
+co2c13.oceanic diseq.routine                        : ocean_diseq_kaushik
+co2c13.oceanic diseq.dailycycle                     : F
+
+co2c13.fossil fuel.delta        : -30.0
+co2c13.alpha_ao                 : 0.998
+
+co2c13.kaushik.file_pattern     : ${co2.kaushik.file_pattern}
+
+co2c13.atmos.delta.timeseries   : ${tm5.data.input.dir}/observations/point/co2c13/CO2_d13C_1860_2021.dat
+
+co2c13.dailycycle.prefix        : co2c13_dailyCycle_
+co2c13.dailycycle.type          : 1

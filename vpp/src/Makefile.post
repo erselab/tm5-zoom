@@ -1,0 +1,64 @@
+
+
+# --- implicit rules ---------------------------------
+
+# how to form object files from F90 source:
+%.o: %.F90
+	$(FC) $< -c -o $@ $(FFLAGS) $(INCS)
+	@echo ' '
+
+# how to form object files from f90 source:
+%.o: %.f90
+	$(FC) $< -c -o $@ $(FFLAGS) $(INCS)
+	@echo ' '
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# dependencies for file_netcdf
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+file_netcdf.o :
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# dependencies for GO module
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+go_date.o : go_print.o
+go_file.o : go_print.o go_fu.o
+go_print.o : go_fu.o
+go_rc.o : go_file.o go_string.o go_print.o
+go_string.o : go_print.o
+go_system.o : go_print.o
+go_time.o : go_string.o go_date.o go_print.o
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# dependencies for string_functions
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+string_functions.o :
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# dependencies for sorting module
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+sorting.o :
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# dependencies for postpp
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+pp_aggregate.o : go_date.o pp_types.o pp_mpi.o pp_data.o go_print.o pp_inout.o
+pp_data.o : go_string.o file_netcdf.o go_rc.o pp_mpi.o pp_types.o go_date.o go_time.o go_print.o sorting.o
+pp_inout.o : pp_types.o go_date.o file_netcdf.o pp_data.o pp_mpi.o string_functions.o go_print.o
+pp_main.o : go_print.o pp_mpi.o pp_aggregate.o pp_regions.o pp_inout.o pp_data.o
+pp_mpi.o : go_print.o go_date.o
+pp_regions.o : string_functions.o file_netcdf.o go_string.o go_rc.o go_date.o go_time.o pp_types.o pp_mpi.o pp_data.o go_print.o
+pp_types.o : go_date.o go_time.o
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# targets
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+vpp.exe: pp_main.o
+	$(FC) -o $@ $(FFLAGS) *.o $(LIBS)
+
+clean:
+	rm -f pp_*.{mod,o} *.exe
+
+clean-all: clean
+	rm -f *.mod *.o *.exe

@@ -1,0 +1,95 @@
+! Common keys to be referenced by CO2 and C13 terms
+carbontracker.output.file.pattern               : ${tm5.data.input.dir}/fluxes/CO2/CT2022/poste/CT2022.flux1x1.%Y%m%d.nc
+
+r_std.c13o2.to.c12o2    : 0.0112372
+
+#for tracer in bg nee oce fire fos bg13 nee13 oce13 fire13 fos13 tdiseq odiseq
+tracer.dailycycle.prefix : tracer_dailyCycle_
+tracer.dailycycle.type   : 1
+#endfor
+
+! The CO2 flux terms
+bg.emission.class       : CO2_Zero
+bg.background.routine   : ZeroEmission
+bg.background.source.resolution.temporal : 86400
+bg.background.dailycycle                 : F
+
+nee.emission.class      : CO2_NEE
+nee.total flux.routine  : ReadCTFlux_bio
+nee.total flux.source.resolution.temporal : 10800
+nee.total flux.dailycycle                 : T
+
+oce.emission.class      : CO2_Oce
+oce.total flux.routine  : ReadCTFlux_oce
+oce.total flux.source.resolution.temporal : 10800
+oce.total flux.dailycycle                 : T
+
+fire.emission.class     : CO2_Fire
+fire.total flux.routine : ReadCTFlux_fire
+fire.total flux.source.resolution.temporal : 10800
+fire.total flux.dailycycle                 : T
+
+fos.emission.class      : CO2_Fos
+fos.total flux.routine  : ReadCTFlux_fossil
+fos.total flux.source.resolution.temporal : 10800
+fos.total flux.dailycycle                 : T
+
+! The CO2C13 flux terms
+bg13.emission.class     : CO2C13_Zero
+bg13.background.routine : ZeroEmission
+bg13.background.source.resolution.temporal : 86400
+bg13.background.dailycycle                 : F
+
+nee13.emission.class     : CO2C13_NEE
+nee13.total flux.routine : nee_flux_lpjwsl
+nee13.total flux.source.resolution.temporal : ${nee.total flux.source.resolution.temporal}
+nee13.total flux.dailycycle                 : ${nee.total flux.dailycycle}
+! A hack to calculate and store alpha_ab
+nee13.total flux.sep_error                  : T
+nee13.total flux.error.routine              : Ra_alpha_ab_lpjwsl
+
+oce13.emission.class     : CO2C13_Oce
+oce13.total flux.routine : ocean_flux_const
+oce13.total flux.source.resolution.temporal : ${oce.total flux.source.resolution.temporal}
+oce13.total flux.dailycycle                 : ${oce.total flux.dailycycle}
+
+fire13.emission.class     : CO2C13_Fire
+fire13.total flux.routine : fire_flux_lpjwsl
+fire13.total flux.source.resolution.temporal : ${fire.total flux.source.resolution.temporal}
+fire13.total flux.dailycycle                 : ${fire.total flux.dailycycle}
+
+fos13.emission.class     : CO2C13_Fos
+fos13.total flux.routine : fossil_flux_const
+fos13.total flux.source.resolution.temporal : ${fos.total flux.source.resolution.temporal}
+fos13.total flux.dailycycle                 : ${fos.total flux.dailycycle}
+
+tdiseq.emission.class        : CO2C13_tdiseq
+tdiseq.total flux.routine    : land_diseq_lpjwsl
+tdiseq.total flux.dailycycle : F
+
+odiseq.emission.class        : CO2C13_odiseq
+odiseq.total flux.routine    : ocean_diseq_kaushik
+odiseq.total flux.dailycycle : F
+
+! This is the root directory inside which all the LPJ files exist
+lpjwsl.folder                   : ${tm5.data.input.dir}/fluxes/co2_iso/LPJ/LT2
+
+co2c13.fossil fuel.delta        : -30.0
+co2c13.alpha_ao                 : 0.998
+
+lpjwsl.cveg.file                : ${lpjwsl.folder}/lpj-iso_LT_natveg_cVeg.nc
+lpjwsl.c13veg.file              : ${lpjwsl.folder}/lpj-iso_LT_natveg_cVeg_13C.nc
+lpjwsl.fire.file                : ${lpjwsl.folder}/lpj-iso_LT_natveg_fFire.nc
+lpjwsl.fire13.file              : ${lpjwsl.folder}/lpj-iso_LT_natveg_fFire_13C.nc
+lpjwsl.gpp.file                 : ${lpjwsl.folder}/lpj-iso_LT_natveg_gpp.nc
+lpjwsl.gpp13.file               : ${lpjwsl.folder}/lpj-iso_LT_natveg_gpp_13C.nc
+lpjwsl.reco.file                : ${lpjwsl.folder}/lpj-iso_LT_natveg_reco.nc
+lpjwsl.reco13.file              : ${lpjwsl.folder}/lpj-iso_LT_natveg_reco_13C.nc
+lpjwsl.fire.monthly.file        : ${lpjwsl.folder}/lpj-iso_LT_natveg_mfFire.nc
+
+co2.kaushik.file_pattern        : ${tm5.data.input.dir}/fluxes/13CO2/Kaushik/isofiles_allflx_v9a_new/isotm5_%Y-%m-%d.nc
+co2c13.kaushik.file_pattern     : ${co2.kaushik.file_pattern}
+co2c13.ocedis.noaa.file_pattern : ${co2c13.kaushik.file_pattern}
+co2c13.biodis.noaa.file_pattern : ${co2c13.kaushik.file_pattern}
+
+co2c13.atmos.delta.timeseries   : ${tm5.data.input.dir}/observations/point/co2c13/CO2_d13C_1860_2021.dat

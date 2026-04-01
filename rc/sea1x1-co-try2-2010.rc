@@ -1,0 +1,113 @@
+! common folders for this tree
+#include include/folders.rc
+
+! common job characteristics
+#include include/jobs_co.rc
+
+! variables unique to this run
+my.project  : IASI_try2
+my.runmode  : 1 ! 1 for RUN_FORWARD, 2 for RUN_BACKWARD
+par.openmp  : True
+
+! base and projects
+my.source.dirs  : ${my.projects.basic} ${my.projects.output}
+
+! outputs and adjoint inputs
+output.satellite                    : T
+adjoint.input.satellite             : T
+output.satellite.verbose            : F
+#include include/satellite_parameters_meteo.rc
+#include include/iasi_parameters.rc
+satellite.IASI.CO.error.inflation   : 25.0
+output.point                        : T
+adjoint.input.point                 : T
+output.point.verbose                : F
+#include include/point_parameters.rc
+#include include/noaa_co_flask_parameters.rc
+output.station.timeseries           : F
+output.station.verbose              : F
+#include include/station_parameters.rc
+output.totalcol                     : F
+#include include/totalcol_parameters.rc
+output.tccon                        : F
+#include include/tccon_station_parameters.rc
+output.mix                          : F
+#include include/mix_output_parameters.rc
+
+! transport processes that are not changed from run to run
+output.after.step       : v      ! valid: xyzvcsd
+
+! tracer parameters that are not changed from run to run
+my.tracer           : CO
+#include include/${my.tracer}_parameters_try2.rc
+
+! emission
+emissions.source        :  PyShell
+#include include/pyshell_emission.rc
+#include include/CO_emission_parameters.rc
+
+! optimizer, preconditioner and gradient test
+optimize.restart                        : F
+optimize.emission                       : T
+optimize.initialconcentration           : F
+optimize.parameter                      : F
+optimize.gradient.norm.reduction        : 1000.0
+optimize.maximum.iterations             : 200
+optimize.alpha.start                    : 0.001 ! for the gradient test
+optimize.alpha.decrement                : 0.1
+optimize.alpha.minimum                  : 1e-14
+#include include/optimizer.rc
+
+! postprocessing
+#include include/vpp_co.rc
+
+! machine-specific settings, some for compiling
+my.machine                  : cartesius
+my.build.configure.flags    : optim-fast
+!my.build.configure.flags    : debug
+#include include/machine.${my.machine}.rc
+#include include/tm5-expert.rc
+
+! meteo
+! write coarsened meteo?
+!my.meteo.resol      :  glb100x100    ! main archive
+!tmm.output          :  T
+my.meteo.resol      :  coarsened     ! coarsened to levels and regions
+tmm.output          :  F
+
+#include include/meteo-ei.rc
+
+! model geometry, region definition and settings
+my.nlay             : 25
+LEVS                : tropo${my.nlay}
+my.zoom             : se_asia
+#include include/zoom-${my.zoom}.rc
+! description of grid:
+my.hgrid_id                   :  ${my.zoom}
+
+! special: single cell global region:
+region.globe                  :  globe
+
+! dims_grid file style: 1 (cy1, release/1.0)
+region.dims_grid.style        :  1
+
+! starting fields
+!  1  coldstart with initial fields set to 0
+!  2  coldstart with initial fields computed
+!       in sr trace1 in sources_sinks...
+!  3  coldstart with initial
+!       fields read from model output (save file)
+!  4  coldstart with initial
+!       fields read from model output stored
+!       in mixing ratio (no slopes).
+!  5  coldstart with initial
+!       fields read from an mmix output file
+!       in mixing ratio (no slopes, missing field set to zero)
+!
+istart  : 3
+start.2.iniconc_from_file : F
+! If istart=2 and start.2.iniconc_from_file=F, set the initial uniform mixing ratio
+start.2.iniconc : 150.0
+! If istart=2 and start.2.iniconc_from_file=T, set the initial mixing ratio from a file
+start.2.iniconcfile : ${my.home}/input/starting_fields/Optim_StartField_${my.reglist}_${LEVS}_2009010100.nc4
+start.3.filename : ${my.home}/input/starting_fields/${my.tracer}/${my.zoom}/${ECLEVS}/${LEVS}/optim_IASI_1_month/save_200912010000.nc4

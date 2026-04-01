@@ -1,0 +1,15 @@
+#include ${my.home}/rc/include/jobs_include.rc
+
+! should the save file contain the full mass arrays (padded), or only the geographically relevant portion?
+restart.file.contains.padded.mass   : F
+restart.correct.mixing.ratio        : T
+restart.overwrite.mass              : F
+
+! enable chemistry (T|F) ?
+proces.chemistry          : F
+
+!my.tm5.define               : slopes with_zoom with_budgets without_wet_deposition without_dry_deposition without_photolysis with_${my.linalg.lib} without_chemistry with_mdf_debug
+my.tm5.define               : slopes with_zoom without_wet_deposition without_dry_deposition without_photolysis with_${my.linalg.lib} without_chemistry
+
+! apply global budgets ?
+budget.global               : False

@@ -1,0 +1,48 @@
+wetl.category.1     : total ; 5.0 ; 1000.0-e ; 2.0-e-monthly ; 1 ; land
+geo.category.1      : total ; 5.0 ; 1000.0-e ; 2.0-e-monthly ; 1 ; def-def-0
+onat.category.1     : total ; 5.0 ; 1000.0-e ; 2.0-e-monthly ; 1 ; land
+oilgas.category.1   : total ; 5.0 ; 1000.0-e ; 2.0-e-monthly ; 1 ; def-def-0
+coal.category.1     : total ; 5.0 ; 1000.0-e ; 2.0-e-monthly ; 1 ; land
+waste.category.1    : total ; 5.0 ; 1000.0-e ; 2.0-e-monthly ; 1 ; land
+rum.category.1      : total ; 5.0 ; 1000.0-e ; 2.0-e-monthly ; 1 ; land
+rice.category.1     : total ; 5.0 ; 1000.0-e ; 2.0-e-monthly ; 1 ; land
+bburn.category.1    : total ; 5.0 ; 1000.0-e ; 2.0-e-monthly ; 1 ; land
+biof.category.1     : total ; 5.0 ; 1000.0-e ; 2.0-e-monthly ; 1 ; land
+bgrnd.category.1    : total ; 5.0 ; 1000.0-e ; 2.0-e-monthly ; 1 ; def-def-0
+
+#for comp in wetl geo onat oilgas coal waste rum rice bburn biof bgrnd :
+comp.region1.categories  : 1
+comp.region1.category1   : ${comp.category.1}
+
+comp.region2.categories  : 1
+comp.region2.category1   : ${comp.category.1}
+
+comp.region3.categories  : 1
+comp.region3.category1   : ${comp.category.1}
+
+emission.comp.${my.region1}.categories   : ${comp.region1.categories}
+emission.comp.${my.region1}.category1    : ${comp.region1.category1}
+
+#if "${my.region2}" != "" :
+emission.comp.${my.region2}.categories   : ${comp.region2.categories}
+emission.comp.${my.region2}.category1    : ${comp.region2.category1}
+#endif
+
+#if "${my.region3}" != "" :
+emission.comp.${my.region3}.categories   : ${comp.region3.categories}
+emission.comp.${my.region3}.category1    : ${comp.region3.category1}
+#endif
+#endfor
+
+! Define the fractionation constants (OH, Cl, O1D, soil sink)
+! The KIE, defined as k12/k13, can be expressed as A x exp(B/T), where B is zero for all but the Cl reaction
+! To make it most general, we tabulate A and B here for each reaction
+! Atmospheric sinks from https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2000JD000120
+! Soil sink from https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/JD094iD15p18273
+ch4c13.loss.KIE.A   :   1.0039  1.0430   1.0130   1.02145
+ch4c13.loss.KIE.B   :   0.0000  6.4600   0.0000   0.00000
+!ch4c13.loss.KIE.A   :   1.0  1.0  1.0  1.0
+!ch4c13.loss.KIE.B   :   0.0  0.0  0.0  0.0
+
+! r_std for C13 work, from PDB
+r_std.c13h4.to.c12h4    : 0.0112372

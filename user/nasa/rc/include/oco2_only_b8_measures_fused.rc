@@ -1,0 +1,67 @@
+CO2.obs.sat.class                           : OCO2_and_TCCON
+CO2.departures.sat.class                    : OCO2_and_TCCON
+
+! No need to summarize OCO2 obs in aggregated_obs.nc4 because the daily summary files will do that
+output.satellite.summarize.instr.excl       : 3
+satellite.OCO2.CO2.daily.summary.files      : F
+
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+parameter.scratch.filename                  : parameter_current.nc
+adjoint.parameter.filename                  : adj_parameter_current.nc
+parameter.apri.filename                     : ${output.satellite.output.directory}/parameter_apri.nc
+CO2.optimize.sat.bias.parameter             : F
+
+output.satellite.meteo.CO2                  : T
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+
+! We want to include OCO2 and TCCON soundings, without re-coding everything. So we need to specify the names of
+! the classes that can process OCO2 and TCCON obs.
+CO2.sat.instruments                         : OCO2
+CO2.obs.OCO2.class                          : OCO2_MEASURES_fused
+CO2.dep.OCO2.class                          : OCO2
+CO2.OCO2.optim.bias_param                   : F
+
+CO2.OCO2.instrument.group                   : 3
+
+OCO2.daily.file.prefix                      : TM5-4DVAR.vCy3-1.3.histo_inputs.
+
+satellite.OCO2.ACOS.CO2.data.folder         : ${tm5.data.input.dir}/observations/satellite/OCO-2/MEASURES/fused/20180928/${OCO2.fused.dir_prefix}
+satellite.OCO2.CO2.file.pattern             : ${satellite.OCO2.ACOS.CO2.data.folder}/fused_product_%Y%m%d_to_%Y%m%d_mode_${OCO2.fused.dir_prefix}.nc
+
+! Do we use warn levels or quality flag for filtering? 'F' means use warn levels, 'T' means use quality flag as well
+satellite.OCO2.ACOS.quality_flag            : F
+
+! Do we read the samples we are not going to assimilate?
+satellite.OCO2.ACOS.CO2.sample.all          : F
+
+! sampling strategy
+! 2 for instantaneous, 3 for symmetric
+satellite.OCO2.ACOS.CO2.sampling.strategy   : 3
+
+#if "${CO2.OCO2.optim.bias_param}" == "T":
+satellite.OCO2.ACOS.CO2.varname             : xco2_raw
+#else
+satellite.OCO2.ACOS.CO2.varname             : xco2
+#endif
+
+! If we want to optimize the bias correction and read in xco2_raw, we need to at least correct for the footprint-dependent bias
+#if "${satellite.OCO2.ACOS.CO2.varname}" == "xco2_raw"
+satellite.OCO2.ACOS.CO2.correct.fp_bias     : T
+#endif
+
+! Check the following variables for invalid values, because they must be valid
+satellite.OCO2.ACOS.check.valid_vars        : latitude longitude Xco2 Xco2_err pres_levels surf_pres avg_kernel co2_apri
+
+! Variables [latitude, longitude, date, xco2, xco2_uncertainty, pressure_levels, Retrieval/psurf, co2_profile_apriori,
+! xco2_averaging_kernel] are read in by default. Here we can define a list of additional variables that need to be
+! read in for diagnostic purposes.
+satellite.OCO2.ACOS.auxiliary.variables     :
+
+! Variables to be copied to the aggregated_obs files from the input files
+satellite.OCO2.ACOS.agg_file.aux_vars       : operation_mode surface_type warn_level xco2_quality_flag sounding_id assimilate

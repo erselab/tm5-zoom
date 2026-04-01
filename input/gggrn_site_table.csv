@@ -1,0 +1,872 @@
+code,name,country,lat,lon,elev
+AAC,"Austin Cary Memorial Forest, Gainesville, FL","United States",29.7381,-82.2188,44.00
+AAO,"Airborne Aerosol Observatory, Bondville, Illinois","United States",40.0500,-88.3700,230.00
+ABBY,"Abby Road Tower, Washington","United States",45.7624,-122.3303,364.55
+ABL,"ABLE 3A: Atmospheric Boundary Layer Experiment",N/A,-99.9999,-999.9999,-9999.99
+ABP,"Arembepe, Bahia",Brazil,-12.7700,-38.1700,1.00
+ABQ,"Albuquerque, New Mexico","United States",35.0380,-106.6221,1617.00
+ABT,"Abbotsford, British Columbia",Canada,49.0114,-122.3353,100.00
+ACG,"Alaska Coast Guard","United States",65.0000,-165.0000,0.00
+ACM,,,0.0000,0.0000,0.00
+ACR,"Chestnut Ridge, Tennessee","United States",35.9311,-84.3324,372.50
+ACT,"Atmospheric Carbon and Transport - America","United States",-99.9999,-999.9999,-9999.99
+ACV,"Canaan Valley, West Virginia","United States",39.1190,-79.4523,1026.00
+AER,,,0.0000,0.0000,0.00
+AFP,"Ameriflux, Fort Peck, Montana","United States",48.3079,-105.1010,0.00
+AGP,"Arctic Gas and Aerosol Sampling Program, AGASP",N/A,-99.9999,-999.9999,-9999.99
+AH2,"Alligator Hope (M/S Alligator Hope of Mitsui O.S.K. Lines, Ltd.)",,-99.9999,-999.9999,0.00
+AIA,"Bass Strait/Cape Grim, Tasmania",Australia,-40.5300,144.3000,0.00
+AirCoreNOAA,"NOAA AirCore ","United States",-99.9999,-999.9999,-9999.99
+AKC,"Akademik Korolev",N/A,-99.9999,-999.9999,-9999.99
+ALF,"Alta Floresta",Brazil,-8.9200,-56.7900,-9999.99
+ALK,Alaska,"United States",-99.9900,-999.9999,-9999.99
+ALT,"Alert, Nunavut",Canada,82.4508,-62.5072,190.00
+AME,"Mead, Nebraska","United States",41.1649,-96.4701,362.00
+AMS,"Amsterdam Island",France,-37.7983,77.5378,55.00
+AMT,"Argyle, Maine","United States",45.0345,-68.6821,53.00
+AMY,Anmyeon-do,"Republic of Korea",36.5389,126.3295,85.12
+ANT,,,0.0000,0.0000,0.00
+AOA,"Aircraft Observation of Atmospheric trace gases by JMA",Japan,-99.9999,-999.9999,-9999.99
+AOC,"Atlantic Ocean Cruise",N/A,-99.9999,-999.9999,0.00
+AOCN00,"Atlantic Ocean Cruise (0 N)",N/A,0.0000,-25.0000,0.00
+AOCN05,"Atlantic Ocean Cruise (5 N)",N/A,5.0000,-30.0000,0.00
+AOCN10,"Atlantic Ocean Cruise (10 N)",N/A,10.0000,-35.0000,0.00
+AOCN15,"Atlantic Ocean Cruise (15 N)",N/A,15.0000,-40.0000,0.00
+AOCN20,"Atlantic Ocean Cruise (20 N)",N/A,20.0000,-45.0000,0.00
+AOCN25,"Atlantic Ocean Cruise (25 N)",N/A,25.0000,-52.0000,0.00
+AOCN30,"Atlantic Ocean Cruise (30 N)",N/A,30.0000,-60.0000,0.00
+AOCS05,"Atlantic Ocean Cruise (5 S)",N/A,-5.0000,-20.0000,0.00
+AOCS10,"Atlantic Ocean Cruise (10 S)",N/A,-10.0000,-10.0000,0.00
+AOCS15,"Atlantic Ocean Cruise (15 S)",N/A,-15.0000,-5.0000,0.00
+AOCS20,"Atlantic Ocean Cruise (20 S)",N/A,-20.0000,0.0000,0.00
+AOCS25,"Atlantic Ocean Cruise (25 S)",N/A,-25.0000,5.0000,0.00
+AOCS30,"Atlantic Ocean Cruise (30 S)",N/A,-30.0000,10.0000,0.00
+AOZ,"Missouri Ozark, Missouri","United States",38.7441,-92.2000,219.40
+APP,"Appalachian State","United States",36.2000,-81.7000,1100.00
+ARA,"Arcturus, Queensland",Australia,-23.8587,148.4746,175.00
+ARCPAC2008,"Aerosol, Radiation, and Cloud Processes affecting Arctic Climate 2008 (air campaign)","United States",-99.9999,-999.9999,-9999.99
+ARH,"Arrival Heights, Antarctica","New Zealand",-77.8330,166.2000,250.00
+ARM,"Atmospheric Radiation Measurement (SGP)","United States",36.8000,-97.5000,-9999.99
+ARN,"El Arenosillo",Spain,37.1000,-6.7333,41.00
+ARV,"Arvin, CA","United States",35.2390,-118.7887,158.00
+ASA,Aire-sur-l'Adour,France,43.7000,0.2600,80.00
+ASB,"Aline Skaggs Biology, Salt Lake City, UT","United States",40.7634,-111.8484,1426.50
+ASC,"Ascension Island","United Kingdom",-7.9667,-14.4000,85.00
+ASDF,,,-99.9999,-999.9999,-9999.99
+ASK,Assekrem,Algeria,23.2625,5.6322,2710.00
+ATT,"ATTO Tall Tower Observatory","Brazil",-2.1459,-59.0056,130.0
+AVI,"St. Croix, Virgin Islands","United States",17.7500,-64.7500,3.00
+AWSHQ,"Germantown, MD","United States",39.2006,-77.2631,151.00
+AZR,"Terceira Island, Azores",Portugal,38.7660,-27.3750,19.00
+AZV,Azovo,Russia,54.7050,73.0292,110.00
+BAL,"Baltic Sea",Poland,55.3500,17.2200,3.00
+BAO,"Boulder Atmospheric Observatory, Colorado","United States",40.0500,-105.0040,1584.00
+BARR,"Barrow Tower, Alaska","United States",71.2824,-156.6193,4.47
+BART,"Bartlett Experimental Forest Tower, New Hampshire","United States",44.0639,-71.2874,274.05
+BCK,"Behchoko, Northwest Territories",Canada,62.7981,-115.9194,160.00
+BCS,"Baja California Sur",Mexico,23.3000,-110.2000,4.00
+BDR,,,0.0000,0.0000,0.00
+BEA,"Beaverlodge, Alberta",Canada,55.2020,-119.3963,759.00
+BEO,Beo-Moussala,Bulgaria,42.1792,23.5856,2925.00
+BER,"Prospect Hill, Bermuda","United Kingdom",32.3008,-64.7660,60.00
+BGI,"Bradgate, Iowa","United States",42.8200,-94.4100,355.10
+BGU,Begur,Spain,41.9700,3.2300,11.00
+BHD,"Baring Head Station","New Zealand",-41.4083,174.8710,85.00
+BII,Biak,Indonesia,-1.1756,136.1006,3.00
+BIK,Bialystok,Poland,53.2000,22.7500,183.00
+BIR,"Birkenes Observatory",Norway,58.3886,8.2519,219.00
+BIS,"Bismarck, North Dakota","United States",46.7718,-100.7596,511.00
+BKT,"Bukit Kototabang",Indonesia,-0.2020,100.3180,845.00
+BLAN,"Blandy Tower, Virginia","United States",39.0603,-78.0716,182.71
+BLD,"Boulder, Colorado","United States",39.9910,-105.2607,1628.00
+BLK,"Baker Lake, Nunavut",Canada,64.3317,-96.0104,51.00
+BME,"St. Davids Head, Bermuda","United Kingdom",32.3680,-64.6476,12.00
+BMW,"Tudor Hill, Bermuda","United Kingdom",32.2647,-64.8788,30.00
+BMX,,,0.0000,0.0000,0.00
+BNA,"Nashville, Tennessee","United States",36.2468,-86.5620,182.00
+BND,"Bondville, Illinois","United States",40.0519,-88.3731,230.00
+BNE,"Beaver Crossing, Nebraska","United States",40.8000,-97.1800,465.90
+BNT,"Bennett Island, Russia",N/A,76.2000,149.5000,-9999.99
+BOM,Bombay,India,18.5500,72.5400,0.00
+BONA,"Poker Flats Watershed Tower, Alaska","United States",65.1540,-147.5026,230.50
+BOS,"Table Mountain","United States",40.1250,-105.2368,1689.00
+BRA,"Bratt's Lake Saskatchewan",Canada,50.2017,-104.7113,595.00
+BRE,Bremen,Germany,53.1100,8.8500,0.00
+BRM,Beromunster,Switzerland,47.1896,8.1755,797.00
+BRW,"Barrow Atmospheric Baseline Observatory","United States",71.3230,-156.6114,11.00
+BRZ,Berezorechka,Russia,56.1500,84.3333,168.00
+BSC,"Black Sea, Constanta",Romania,44.1776,28.6647,0.00
+BSD,Bilsdale,"United Kingdom",54.3590,-1.1500,380.00
+BU,"Boston University","United States",42.3500,-71.1040,4.00
+BWD,"Brentwood, Maryland","United States",38.9343,-76.9556,16.80
+BZH,"Brittany Coast",France,48.5800,-4.6700,120.00
+CAK,"Akron, Ohio","United States",40.9154,-81.4415,368.00
+CAL,Calcutta,India,22.3400,88.2400,0.00
+CALNEX2010,"California Nexus 2010 (air campaign)","United States",-99.9999,-999.9999,-9999.99
+CAP,,,0.0000,0.0000,0.00
+CAR,"Briggsdale, Colorado","United States",40.6347,-104.3269,1488.00
+CBA,"Cold Bay, Alaska","United States",55.2100,-162.7200,21.34
+CBM,"Caribou, Maine","United States",46.8680,-68.0130,191.00
+CBW,Cabauw,Netherlands,51.9703,4.9264,0.00
+CBY,"Cambridge Bay, Nunavut Territory",Canada,69.1284,-105.0577,35.00
+CCC,,,0.0000,0.0000,0.00
+CDL,"Candle Lake, Saskatchewan",Canada,53.9871,-105.1179,600.00
+CDN,"Condon, Oregon","United States",0.0000,0.0000,0.00
+CEI,Jena,"Germany (CarboEurope ICP)",-999.9900,-999.9900,-999.00
+CES,"Cesar, Cabauw","the Netherlands",51.9710,4.9270,-1.00
+CFA,"Cape Ferguson, Queensland",Australia,-19.2800,147.0570,2.00
+CGO,"Cape Grim, Tasmania",Australia,-40.6830,144.6900,94.00
+CHA,Chandigarh,India,30.4200,76.5400,0.00
+CHK,,,0.0000,0.0000,0.00
+CHL,"Churchill, Manitoba",Canada,58.7379,-93.8194,29.00
+CHM,"Chibougamau, Quebec",Canada,49.6925,-74.3432,393.00
+CHR,"Christmas Island","Republic of Kiribati",1.7000,-157.1518,0.00
+CHS,Cherskii,Russia,68.5135,161.5313,30.00
+CIB,"Centro de Investigacion de la Baja Atmosfera (CIBA)",Spain,41.8100,-4.9300,845.00
+CIT,"Pasadena, CA","United States",34.1365,-118.1265,233.00
+CLBJ,"LBJ National Grassland Tower, Texas","United States",33.4012,-97.5700,272.27
+CMA,"Offshore Cape May, New Jersey","United States",38.8300,-74.3200,0.00
+CMN,"Mt. Cimone Station",Italy,44.1936,10.6999,2165.00
+CMO,"Cape Meares, Oregon","United States",45.4780,-123.9689,30.00
+CNGPR,"Canoga Park","United States",34.1949,-118.6045,242.00
+COB,COBRA,N/A,-99.9999,-999.9999,-9999.99
+COB2003b,"CO2 Budget and Regional Airborne Study","United  States",-99.9999,-999.9999,-99.00
+COB2004,"CO2 Budget and Regional Airborne Study","United  States",-99.9999,-999.9999,-99.90
+COI,"Cape Ochi-ishi",Japan,43.1603,145.4974,45.00
+CON,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,-99.9999,-999.9999,-9999.99
+con000,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,0.0000,146.0000,-9999.99
+conn05,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,5.0000,146.0000,-9999.99
+conn10,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,10.0000,146.0000,-9999.99
+conn15,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,15.0000,146.0000,-9999.99
+conn20,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,20.0000,146.0000,-9999.99
+conn25,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,25.0000,146.0000,-9999.99
+conn30,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,30.0000,146.0000,-9999.99
+cons05,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,-5.0000,146.0000,-9999.99
+cons10,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,-10.0000,146.0000,-9999.99
+cons15,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,-15.0000,146.0000,-9999.99
+cons20,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,-20.0000,146.0000,-9999.99
+cons25,"CONTRAIL (Comprehensive Observation Network for TRace gases by AIrLiner)",,-25.0000,146.0000,-9999.99
+COP,"Copley Square","United States",42.3471,-71.0825,6.00
+COR,,,0.0000,0.0000,0.00
+COS,Cosmos,Peru,-12.1200,-75.3300,4600.00
+CP1,,,0.0000,0.0000,0.00
+CPA,"Charles Point, Darwin",Australia,-12.4170,130.5670,3.00
+CPER,"Central Plains Tower, Colorado","United States",40.8155,-104.7456,1654.51
+CPO,"Cheeka Peak, Washington","United States",48.3000,-124.6200,0.00
+CPR,"Cape San Juan","Puerto Rico, USA",18.3811,-65.6177,66.00
+CPS,"Chapais,Quebec",Canada,49.8223,-74.9753,381.00
+CPT,"Cape Point","South Africa",-34.3523,18.4891,230.00
+CRB,CARIBIC,N/A,0.0000,0.0000,0.00
+CRI,"Cape Rama",India,15.0800,73.8300,60.00
+CRS,"Miscellaneous Cruises",N/A,-99.9999,-999.9999,0.00
+CRV,"Carbon in Arctic Reservoirs Vulnerability Experiment (CARVE)","United States",64.9863,-147.5980,611.43
+CRZ,"Crozet Island",France,-46.4337,51.8478,197.00
+CSJ,"Cape St. James, British Columbia",Canada,51.9300,-131.0200,89.00
+CVO,"Cape Verde Observatory","Cabo Verde",16.8640,-24.8675,10.00
+CVS,,,0.0000,0.0000,0.00
+CYA,"Casey, Antarctica",Australia,-66.2830,110.5170,47.00
+DAA,"Darwin (Charles Point)/Jabirus, Northern Territory",Australia,-12.4200,130.5700,3.00
+DC6,,,0.0000,0.0000,0.00
+DCFS,"Dakota Coteau Tower, North Dakota","United States",47.1617,-99.1066,575.30
+DEC,"Delta de l'Ebre",Spain,40.7439,0.7867,5.00
+DEJU,"Delta Junction Tower, Alaska","United States",63.8811,-145.7513,517.40
+DELA,"Dead Lake Tower, Alabama","United States",32.5417,-87.8039,25.01
+DEM,Demyanskoe,Russia,59.7914,70.8711,63.00
+DEU,Deuselbach,Germany,49.7700,7.0500,480.00
+DHA,Dhaka,India,23.8500,90.4000,0.00
+DND,"Dahlen, North Dakota","United States",47.5000,-99.2400,472.44
+DOE,,,0.0000,0.0000,0.00
+DRA,"Desert Rock, Nevada","United States",36.6237,-116.0195,1007.00
+DRP,"Drake Passage",N/A,-59.0000,-64.6900,0.00
+DSC,Discoverer,N/A,-99.9999,-999.9999,-9999.99
+DSI,"Dongsha Island",Taiwan,20.6992,116.7297,3.00
+DSNY,"Disney Tower, Florida","United States",28.1251,-81.4362,20.33
+DVV,"Danville, Virginia","United States",36.7058,-79.4369,277.00
+DWN,Darwin,Australia,-12.4250,130.8910,0.00
+DWS,"Downsview, Ontario",Canada,43.7805,-79.4680,198.00
+ECO,"East Coast Outflow","United States",-99.9999,-999.9999,-9999.99
+EDW,"Edwards, California","United States",34.9056,-117.8832,700.00
+EEC,"El Estrecho",Spain,36.0586,-5.6640,20.00
+EFS,"Entrada Field Station, Utah","United States",38.8000,-109.2100,1280.00
+EGB,"Egbert, Ontario",Canada,44.2310,-79.7838,251.00
+EGY,,,0.0000,0.0000,0.00
+EIC,"Easter Island",Chile,-27.1597,-109.4284,47.00
+ELA,"Experimental Lakes Area, Ontario",Canada,49.6000,-93.7000,369.00
+ELK,,,0.0000,0.0000,0.00
+ELL,"Estany Llong",Spain,42.5748,0.9545,2002.00
+ENA,"Eastern North Atlantic, Graciosa, Azores",Portugal,39.0916,-28.0257,30.48
+ERK,Eureka,"United States",80.0800,-86.4200,-9999.99
+ESG,"ARL/Environmental Sciences Group",N/A,-99.9999,-999.9999,-9999.99
+ESP,"Estevan Point,  British Columbia",Canada,49.3830,-126.5441,7.00
+EST,"Esther, Alberta",Canada,51.6707,-110.2060,707.00
+ETL,"East Trout Lake, Saskatchewan",Canada,54.3541,-104.9868,492.00
+EUG,"Eugene, Oregon","United States",44.1200,-123.2000,0.00
+EUR,"Eureka, Nunavut",Canada,79.9830,-85.9500,0.00
+EVN,,,0.0000,0.0000,0.00
+FAM,"FAAM Aircraft","United Kingdom",-99.9999,-999.9999,-9999.99
+FAS,,,0.0000,0.0000,0.00
+FAT,"Fresno, California","United States",36.7700,-119.7200,0.00
+FBK,"Fairbanks, Alaska","United States",64.8600,-147.8500,133.00
+FEF,"Fraser, Colorado","United States",39.9100,-105.8800,2745.00
+FKL,"Finokalia, Crete",Greece,35.3378,25.6694,150.00
+FL1,,,0.0000,0.0000,0.00
+FLG,,,0.0000,0.0000,0.00
+FLK,"Falkland Islands","United Kingdom",-51.7000,-57.8700,51.00
+FLV,"Flat Valley, Saskatchewan",Canada,54.2947,-109.2103,508.00
+FMS,"Fort McKay, Alberta",Canada,57.1492,-111.6423,250.00
+FNE,"Fort Nelson, British Columbia",Canada,58.8412,-122.5737,361.00
+FNS,"North Sea Platform (F3)",Netherlands,54.8400,4.7300,0.00
+FPC,,,0.0000,0.0000,0.00
+FPK,"Fort Peck, Montana","United States",48.3078,-105.1017,634.00
+FRA,,,0.0000,0.0000,0.00
+FRN,,,0.0000,0.0000,0.00
+FSD,Fraserdale,Canada,49.8752,-81.5700,210.00
+FTL,Fortaleza,Brazil,-3.5200,-38.2800,3.00
+FTW,"Fujitrans World (M/S Fujitrans World of Kagoshima Shipping Co., Ltd.)",,-99.9999,-999.9999,0.00
+FTWS,"Fujitrans World - Southeast Asia Route (M/S Fujitrans World of Kagoshima Shipping Co., Ltd.)",Japan,-99.9999,-999.9999,0.00
+FUJ,,,0.0000,0.0000,0.00
+FWI,"Fairchild, Wisconsin","United States",44.6600,-90.9600,334.30
+GAT,Gartow,Germany,53.0657,11.4429,70.00
+GBH,,,0.0000,0.0000,0.00
+GCI01,"Monroe, Louisana","United States",32.4690,-92.2829,65.00
+GCI02,"Grenada, Mississippi","United  States",33.7525,-89.8539,105.00
+GCI03,"Magee, Mississippi","United  States",31.8869,-89.7276,132.00
+GCI04,"Millerville, AL","United  States",33.1759,-85.8911,328.00
+GCI05,"Panama City, Florida","United  States",30.1951,-85.8336,5.00
+GHG01,"EarthNetworks Bucktown MD Tower","United States",38.4597,-76.0431,2.70
+GHG03,"Robert D Summey - Nickelsville, Dublin, GA","United States",32.6542,-83.0297,107.90
+GHG05,"County Communication, Houlton, ME","United States",46.1431,-68.1133,302.97
+GHG06,"City of Bagley, Bagley, MN","United States",47.5206,-95.4256,453.24
+GHG08,"Charles S Hayes, Inc, Bremen, IN","United States",41.4581,-86.1933,252.07
+GHG09,"United Telephone Mutual Aid Corp, Munich, ND","United States",48.6661,-98.8414,485.85
+GHG10,"Clear Channel - WWDM SC, Wedgefield, SC","United States",33.8542,-80.5297,67.06
+GHG12,"Clear Channel - WTQR, Danbury, NC","United States",36.3769,-80.3689,574.85
+GHG15,"Clear Channel - WRVA, Middlesex, NC","United States",35.8314,-78.1453,73.46
+GHG16,"Clear Channel - WKEQ, Tateville, KY","United States",36.9611,-84.5683,373.38
+GHG18,"Clear Channel - CapStar, Richmond, VA","United States",37.5089,-77.5761,103.94
+GHG19,"Clear Channel - WSUS, Hamburg, NJ","United States",41.1436,-74.5383,407.82
+GHG20,"WUSY, Signal Mountain, TN","United States",35.2072,-85.2864,605.03
+GHG21,"Clear Channel - WKCI, Hamden, CT","United States",41.4336,-72.9453,193.85
+GHG25,"Salt and Light Tower, Lewisburg, PA","United States",40.9447,-76.8789,140.51
+GHG35,"New Hampshire Public Broadcasting, Durham, NH","United States",43.7083,-72.1539,24.38
+GHG38,"Roser Communication Network, Utica, NY","United States",42.8789,-74.7850,124.05
+GHG39,"Victorville GHG, Oro Grande, CA","United States",34.6094,-117.2872,1417.32
+GHG40,"Mauna Loa Observatory, Hawaii","United States",19.5361,-155.5767,3396.00
+GHG41,"Point Six, Montana","United States",47.0411,-113.9861,981.00
+GHG42,"Salt Lake City, Utah","United States",40.7669,-111.8475,1298.00
+GHG43,"Corvallis, Oregon","United States",44.5639,-123.2864,69.00
+GHG44,"Granda Hills, California","United States",34.2839,-118.4725,81.00
+GHG45,"San Clemente Island, California","United States",33.4179,-111.9288,358.00
+GHG47,"Mineola, New York","United States",40.7494,-73.6383,33.00
+GHG48,"Halethorpe, MD","United States",39.2576,-76.6735,72.00
+GHG54,"Mashpee, MA","United States",41.6568,-70.4973,33.00
+GHG55,"Arlington, VA","United States",38.8916,-77.1312,110.00
+GHG56,"NW District of Columbia","United States",38.9500,-77.0794,123.00
+GHG58,"NW Baltimore, MD","United States",39.3444,-76.6861,135.00
+GHG59,"NE Baltimore, MD","United States",39.3154,-76.5830,45.00
+GHG60,"Jessup, MD","United States",39.1723,-76.7765,67.10
+GIC,"Sierra de Gredos",Spain,40.3457,-5.1755,1436.00
+GIF,"Gif sur Yvette",France,48.7100,2.1475,160.00
+GMI,"Mariana Islands",Guam,13.3860,144.6560,0.00
+GOZ,"Dwejra Point, Gozo",Malta,36.0480,14.8890,1.00
+GPA,"Gunn Point",Australia,-12.2488,131.0453,25.00
+GRF,"Greenland Firn",N/A,71.3100,-26.7200,2340.00
+GRM,Garmisch-Partenkirchen,Germany,47.4800,11.0600,-9999.99
+GRSM,"Great Smoky Mountains Tower, Tennessee","United States",35.6891,-83.5019,575.40
+GSFC,"NASA Goddard Space Flight Center Aircraft Campaign","United  States",-99.9999,-999.9999,-9999.99
+GSN,"Gosan, Cheju Island","Republic of Korea",33.2800,126.1500,72.00
+GUAN,"Guanica Forest Tower, Puerto Rico","United States",17.9695,-66.8687,125.32
+GW,"Golden Wattle (M/S Alligator Hope of Mitsui O.S.K. Lines, Ltd.)",,-99.9999,-999.9999,0.00
+GWN,"Goodwin Creek, Mississippi","United States",34.2547,-89.8729,98.00
+HAA,"Molokai Island, Hawaii","United States",21.2300,-158.9500,3.00
+HAC,"Helmos Mountain",Greece,37.9843,22.1963,2314.00
+HAM,,,0.0000,0.0000,0.00
+HANLE,Hanle,India,32.9000,78.9000,-9999.99
+HARV,"Harvard Forest Tower, Massachusetts","United States",42.5369,-72.1727,348.13
+HAT,"Hateruma Island",Japan,24.0500,123.8000,10.00
+HATSAC,"NOAA - HATS Halocarbons and other Atmospheric Trace Species Aircraft Campaign","United States",-99.9999,-999.9999,-9999.99
+HBA,"Halley Station, Antarctica","United Kingdom",-75.6050,-26.2100,30.00
+HDP,"Hidden Peak (Snowbird), Utah","United States",40.5600,-111.6500,3351.00
+HEAL,"Healy Tower, Alaska","United States",63.8757,-149.2133,677.12
+HEI,Heidelberg,Germany,49.4170,8.6740,116.00
+HFM,"Harvard Forest, Massachusetts","United States",42.5378,-72.1714,340.00
+HIH,"Hilo, Hawaii","United States",19.7170,-155.0490,11.00
+HIL,"Homer, Illinois","United States",40.0700,-87.9100,201.50
+HIP,"HIPPO (HIAPER Pole-to-Pole Observations)","United States",-99.9999,-999.9999,-9999.99
+HJH,"Murray Hillcrest Jr. Highschool, Utah","United States",40.6546,-111.8870,1315.00
+HKO,"Hong Kong",China,22.2200,114.2500,0.00
+HLE,Hanle,India,32.7800,78.9600,4517.00
+HMS,,,0.0000,0.0000,0.00
+HNP,"Hanlan's Point, Ontario",Canada,43.6122,-79.3887,87.00
+HNT,"Huntsville, Alabama","United States",34.6782,-86.6864,202.00
+HNX,"Hanford, California","United States",36.3140,-119.6320,73.00
+HOL,"Holloman, NM","United States",32.8516,-106.1058,1241.00
+HOW,"Howland, Maine","United States",42.2000,-68.1300,-9999.99
+HPB,Hohenpeissenberg,Germany,47.8011,11.0245,936.00
+HST,"Houston, Texas","United States",29.7200,-95.4000,19.00
+HSU,"Humboldt State University","United States",41.0588,-124.7500,0.00
+HTM,Hyltemossa,Sweden,56.0976,13.4189,115.00
+HUA,Huancayo,Peru,-12.0500,-75.3200,0.00
+HUAC,"Harvard University Aircraft Campaign","United  States",-99.9999,-999.9999,-9999.99
+HUN,Hegyhatsal,Hungary,46.9500,16.6500,248.00
+HVA,"Huntsville, Alabama","United States",34.7200,-86.6400,0.00
+HYD,Hyderabad,India,17.5000,78.6000,505.00
+ICE,"Storhofdi, Vestmannaeyjar",Iceland,63.3998,-20.2884,118.00
+IGR,Igrim,Russia,63.1903,64.4156,9.00
+IN1,"INFLUX (Indiana Flux Experiment) Tower 1","United States",39.5810,-86.4210,250.00
+IN2,"INFLUX (Indiana Flux Experiment) Tower 2","United States",39.7980,-86.0180,266.00
+INU,"Inuvik,Northwest Territories",Canada,68.3178,-133.5342,113.00
+INX,"INFLUX (Indianapolis Flux Experiment)","United States",39.5805,-86.4207,-9999.99
+INX01,"INFLUX Site - tower 1","United States",39.5805,-86.4207,256.30
+INX02,"INFLUX Site - tower 2","United States",39.7978,-86.0183,266.90
+INX03,"INFLUX Site - tower 3","United States",39.7833,-86.1651,226.00
+INX04,"INFLUX Site - tower 4","United States",39.5926,-86.1099,249.00
+INX05,"INFLUX Site - tower 5","United States",39.8949,-86.2028,251.00
+INX06,"INFLUX Site - tower 6","United States",39.9201,-86.0280,251.40
+INX07,"INFLUX Site - tower 7","United States",39.7739,-86.2724,241.00
+INX08,"INFLUX Site - tower 8","United States",40.0411,-85.9734,245.00
+INX09,"INFLUX Site - tower 9","United States",39.8627,-85.7448,277.00
+INX10,"INFLUX Site - tower 10","United States",39.7181,-86.1436,223.00
+INX11,"INFLUX Site - tower 11","United States",39.8403,-86.1763,214.00
+INX12,"INFLUX Site - tower 12","United States",39.7637,-86.0403,254.00
+INX13,"INFLUX Site - tower 13","United States",39.7173,-85.9417,248.00
+INX14,"INFLUX Site - tower 14","United States",39.9971,-86.7396,264.00
+IPR,Ispra,Italy,45.8070,8.6300,223.00
+IRV01,"Irvine, California","United States",33.6437,-117.8447,40.00
+ISK,Iskrba,Slovenia,45.5600,14.8600,0.00
+ITN,"Grifton, North Carolina","United States",35.3650,-77.3930,8.00
+IZO,"Izana, Tenerife, Canary Islands",Spain,28.3090,-16.4990,2372.90
+JBN,"Jubany Station, South Shetland-Antarctic Peninsula",Argentina,-62.2300,-58.8200,15.00
+JERC,"Jones Tower, Georgia","United States",31.1948,-84.4686,46.65
+JFJ,Jungfraujoch,Switzerland,46.5500,7.9870,3570.00
+JORN,"Jornada Tower, New Mexico","United States",32.5907,-106.8425,1323.55
+JOU,"Joussard, Alberta",Canada,55.3410,-115.8952,665.00
+JPL,"Jet Propulsion Laboratory, California","United States",34.2020,-118.1750,-9999.99
+KAM,"Ken Masarie",,0.0000,0.0000,0.00
+KAS,"Kasprowy Wierch, High Tatra",Poland,49.2325,19.9818,1989.00
+KCMP,"The University of Minnesota, Rosemount Research and Outreach Center (RROC)","United States",44.6886,-93.0728,290.00
+KCO,Kaashidhoo,"Republic of Maldives",4.9700,73.4700,1.00
+KDK,"Kodiak, AK","United States",57.0000,-151.0000,0.00
+KE,"Kennecott, UT","United States",40.5384,-112.0696,1583.20
+KES,,,0.0000,0.0000,0.00
+KEY,"Key Biscayne, Florida","United States",25.6654,-80.1580,1.00
+KIT,Karlsruhe,Germany,49.0915,8.4249,110.00
+KJO,Kjölnes,Norway,70.8531,29.2358,5.00
+KLM,"Kohler Mesa, Boulder, Colorado","United States",39.9900,-105.2700,1725.00
+KMP,Kumpula,Finland,60.2039,24.9608,26.00
+KONA,"Konza Prairie Tower, Kansas","United States",39.1105,-96.6129,323.29
+KONZ,"Konza Tower, Kansas","United States",39.1008,-96.5631,414.43
+KOR,"Akademik Korolev",N/A,-99.9999,-999.9999,-9999.99
+KOS,"Kosetice Observatory ","Czech Republic ",49.5833,15.0833,534.00
+KPA,"Kitt Peak, Arizona","United States",32.0000,-112.0000,2083.00
+KPS,"K'puszta, Keszcemet",Hungary,46.9700,19.5500,0.00
+KRE,"Kresin u Pacova","Czech Republic",49.5830,15.0830,534.00
+KRN,Kiruna,Sweden,67.8600,20.2300,530.00
+KRS,Karasevoe,Russia,58.2456,82.4244,76.00
+KUM,"Cape Kumukahi, Hawaii","United States",19.7371,-155.0116,0.30
+KUW,,,0.0000,0.0000,0.00
+KWJ,Kwajalein,"Marshall Islands",8.7150,167.7230,10.00
+KZD,"Sary Taukum",Kazakhstan,44.0839,76.8712,595.00
+KZM,"Plateau Assy",Kazakhstan,43.2500,77.8800,2519.00
+LAC,"LA Megacities","United States",34.0000,-118.2000,100.00
+LACCALT,"LA Megacities - Caltech","United States",34.1400,-118.1300,220.00
+LACCSUF,"LA Megacities - Cal State Fullerton (CSUF)","United States",33.8803,-117.8845,73.00
+LACGRH,"LA Megacities - Granada Hills","United States",34.2841,-118.4727,391.00
+LACUSC,"LA Megacities - USC","United States",34.0216,-118.2891,54.00
+LAJA,"Lajas Experimental Station Tower, Puerto Rico","United States",18.0213,-67.0769,16.44
+LAN,Lin'an,China,30.3000,119.7300,138.60
+LARC,"LARC - NASA Langley Research Center Aircraft Campaign","United  States",-99.9999,-999.9999,-9999.99
+LAU,Lauder,"New Zealand",-45.0400,169.6800,0.00
+LBL,"flask label removed",,0.0000,0.0000,0.00
+LCM,"Lacombe, Alberta",Canada,52.4551,-113.7533,861.00
+LDR,Lauder,"New Zealand",-45.0400,169.6800,370.00
+LEF,"Park Falls, Wisconsin","United States",45.9451,-90.2732,472.00
+LENO,"Lenoir Landing Tower, Alabama","United States",31.8539,-88.1612,13.25
+LEW,"Lewisburg, Pennsylvania","United States",40.9447,-76.8789,161.00
+LFS,Longfengshan,China,44.7300,127.6000,330.50
+LIN,Lindenberg,Germany,52.1663,14.1226,73.00
+LJO,"La Jolla, California","United States",32.8669,-117.2572,10.00
+LKS,,,0.0000,0.0000,0.00
+LLB,"Lac La Biche, Alberta",Canada,54.9538,-112.4666,540.00
+LLE,"Long Lines Expedition",N/A,-99.9999,-999.9999,-9999.99
+LLL,,,0.0000,0.0000,0.00
+LLN,Lulin,Taiwan,23.4700,120.8700,2862.00
+LMP,Lampedusa,Italy,35.5200,12.6200,45.00
+LMU,"La Muela",Spain,41.5941,-1.1003,571.00
+LPO,"Ile Grande",France,48.8036,-3.5839,10.00
+LSN01,"Los Angeles, California","United States",34.0217,-118.2889,267.00
+LSN02,"Los Angeles, California","United States",34.0214,-118.2886,267.00
+LSN05,"Compton, CA","United States",33.8739,-118.2767,0.00
+LSN06,"Fullerton, California","United States",33.8803,-117.8845,73.00
+LTH,"Lethbridge, Alberta",Canada,49.7092,-112.9403,926.00
+LUT,Lutjewad,Netherlands,53.4037,6.3529,1.00
+LWE,,,0.0000,0.0000,0.00
+MAA,"Mawson Station, Antarctica",Australia,-67.6170,62.8670,32.00
+MAD,"Madera, CA","United States",36.8672,-120.0101,81.00
+MAN," Manacapuro",Brazil,-3.2100,-60.0000,50.00
+MAR,,,0.0000,0.0000,0.00
+MBA,"Malcolm Baldridge",N/A,-99.9999,-999.9999,-9999.99
+MBC,"Mould Bay, Northwest Territories",Canada,76.2470,-119.3533,30.00
+MBO,"Mt. Bachelor Observatory","United States",43.9775,-121.6861,2731.00
+MCI,"Mid Continent Intensive","United States",-99.9999,-999.9999,-9999.99
+MCM,"McMurdo Station, Antarctica","United States",-77.8300,166.6000,11.00
+MDM,"Madonie Mountains",Italy,37.8800,14.0300,1650.00
+MDO,"Montana de Oro, California","United States",34.0000,-120.0000,60.00
+MENI,"MPI EMPA NOAA Intercomparison",,-999.0000,-999.0000,-999.00
+MEX,"High Altitude Global Climate Observation Center",Mexico,18.9841,-97.3110,4464.00
+MFS,"Marshall Field Site, Boulder, Colorado","United States",39.9491,-105.1973,1743.00
+MGO,,,0.0000,0.0000,0.00
+MHD,"Mace Head, County Galway",Ireland,53.3260,-9.8990,5.00
+MHF,,,0.0000,0.0000,0.00
+MI1,,,0.0000,0.0000,0.00
+MID,"Sand Island, Midway","United States",28.2100,-177.3800,11.00
+MKN,"Mt. Kenya",Kenya,-0.0622,37.2972,3644.00
+MKO,"Mauna Kea, Hawaii","United States",19.8300,-155.4700,4220.00
+MKW,Mikawa-Ichinomiya,Japan,34.8500,137.4300,50.00
+MLBS,"Mountain Lake Tower, Virginia","United States",37.3783,-80.5248,1169.67
+MLF,"Mauna Loa, Hawaii","United States",19.5300,-155.5800,3397.00
+MLO,"Mauna Loa, Hawaii","United States",19.5362,-155.5763,3397.00
+MLS,"Mobile Laboratory  Studies","United States",40.3998,-104.6562,1417.00
+MMNTC,"site C",,41.7568,-76.3265,341.00
+MMNTE,"site E",,41.7685,-75.6807,450.00
+MMNTN,"site N",,42.0159,-76.4333,476.00
+MMNTS,"site S",,41.4662,-76.4188,591.00
+MMP,"MICROMAPS, Micro Measurement of Air Pollution from Satellites","United States",-99.9999,-999.9999,-9999.99
+MMT,"Missoula, MT","United States",47.0411,-113.9861,2418.00
+MNM,Minamitorishima,Japan,24.2800,153.9800,8.00
+MOAB,"Moab Tower, Utah","United States",38.2483,-109.3883,1798.84
+MOW,Moscow,Russia,54.9000,35.5000,0.00
+MPO,Marcapomacocha,Peru,-11.4000,-76.3200,4500.00
+MQA,"Macquarie Island",Australia,-54.4830,158.9670,6.00
+MRC,"Marcellus Pennsylvania","United States",41.4662,-76.4188,651.97
+MSA,Montsec,Spain,42.0500,0.7300,1571.00
+MSC,Miscellaneous,N/A,49.4707,-112.9403,951.00
+MSH,"Mashpee, Massachusetts","United States",41.6568,-70.4973,32.30
+MSN,"Madison, Wisconsin","United States",43.1300,-89.3300,271.00
+MSY,Montseny,Spain,41.7800,2.3600,700.00
+MVY,"Marthas Vineyard, Massachusetts","United States",41.3250,-70.5667,0.00
+MWO,"Mt. Wilson Observatory","United States",34.2246,-118.0586,1728.00
+NAG,Nagarkot,Nepal,27.7200,85.5200,0.00
+NAK,"Nome, Alaska","United States",64.3000,-165.2600,0.00
+NAS,,,0.0000,0.0000,0.00
+NAT,"Farol De Mae Luiza Lighthouse",Brazil,-5.7952,-35.1853,50.00
+NC2,"M/S New Century 2 (M/S New Century 2 of Kagoshima Shipping Co., Ltd.)",Japan,-99.9999,-999.9999,0.00
+NCR,,,0.0000,0.0000,0.00
+NEB,"NE Baltimore, Maryland","United States",39.3154,-76.5830,44.00
+NGB,,,0.0000,0.0000,0.00
+NGL,Neuglobsow,Germany,53.1700,13.0300,65.00
+NGM,"Western Pacific Ocean",N/A,-99.9999,-999.9999,-9999.99
+NHA,"Offshore Portsmouth, New Hampshire (Isles of Shoals)","United States",42.9500,-70.6300,0.00
+NIWO,"Niwot Ridge Tower, Colorado","United States",40.0532,-105.5839,3489.99
+NMB,Gobabeb,Namibia,-23.5800,15.0300,456.00
+NOGP,"Northern Great Plains Tower, North Dakota","United States",46.7697,-100.9154,588.63
+NOR,Norunda,Sweden,60.0864,17.4794,46.00
+NOY,Noyabrsk,Russia,63.4292,75.7800,108.00
+NRI,"Narragansett, Rhode Island","United States",41.4900,-71.4200,21.00
+NRT,"Narita Airport",Japan,35.7653,140.3856,43.00
+NSA,"North Slope, Alaska","United States",-99.9999,-999.9999,-9999.99
+NWB,"NW Baltimore","United States",39.3445,-76.6851,135.00
+NWF,"Niwot Ridge Forest, Colorado","United States",40.0300,-105.5500,3050.00
+NWR,"Niwot Ridge, Colorado","United States",40.0531,-105.5864,3523.00
+NZL,"Kaitorete Spit","New Zealand",-43.8300,172.6300,3.00
+OAES,"Klemme Range Tower, Oklahoma","United States",35.4106,-99.0588,518.94
+OBN,Obninsk,Russia,55.1100,36.6000,183.00
+OBS,"Old Black Spruce, Saskatchewan",Canada,53.9870,-105.1180,629.00
+OCE,Oceanographer,N/A,-99.9999,-999.9999,0.00
+OFR,"Fir, Oregon","United States",44.6465,-123.5514,263.00
+OHP,"Haute Provence",France,43.9167,5.7500,580.00
+OIL,"Oglesby, Illinois","United States",41.2800,-88.9400,192.60
+OLI,"Oliktok Point, Alaska","United  States",70.4953,-149.8869,2.00
+OMP,"Marys Peak, Oregon","United States",44.5043,-123.5530,1249.00
+OMT,"Metolius, Oregon","United States",44.4524,-121.5572,1255.00
+ONAQ,"Onaqui-Ault Tower, Utah","United States",40.1776,-112.4524,1662.39
+ONG,"Burns, Oregon","United States",43.4712,-119.6910,1398.00
+OP4,,,0.0000,0.0000,0.00
+OPE,"Observatoire perenne de l'environnement",France,48.5619,5.5036,390.00
+OPW,"Olympic Peninsula, Washington","United States",48.2997,-124.6276,486.00
+ORC,"ORCAS (O2/N2 Ratio and CO2 Airborne Southern Ocean Study)",Chile,-99.9999,-999.9999,-9999.99
+ORE,,,0.0000,0.0000,0.00
+ORL,Orleans,France,47.8300,2.5000,175.00
+ORNL,"Oak Ridge Tower, Tennessee","United States",35.9641,-84.2826,343.79
+ORT,"Oak Ridge, Tennesee","United States",35.9600,-84.2900,334.00
+OSBS,"Ordway-Swisher Tower, Florida","United States",29.6893,-81.9934,46.03
+OSC,,,0.0000,0.0000,0.00
+OSI,"Silverton, Oregon","United States",44.9986,-122.6950,351.00
+OSSE1,,,41.1367,-83.9067,-9999.99
+OSSE10,,,33.9072,-93.1131,-9999.99
+OSSE11,,,35.8131,-92.2903,-9999.99
+OSSE12,,,35.8894,-90.9356,-9999.99
+OSSE13,,,32.0613,-86.0219,-9999.99
+OSSE14,,,32.3626,-87.8751,-9999.99
+OSSE15,,,34.0824,-86.9041,-9999.99
+OSSE16,,,36.5850,-114.6011,-9999.99
+OSSE17,,,39.9127,-118.9227,-9999.99
+OSSE18,,,48.1883,-108.7108,-9999.99
+OSSE19,,,47.9628,-111.6547,-9999.99
+OSSE2,,,40.0924,-81.2886,-9999.99
+OSSE20,,,25.6700,-80.2000,-9999.99
+OSSE21,,,36.9046,-75.7127,-9999.99
+OSSE22,,,33.4833,-77.5833,-9999.99
+OSSE23,,,32.6930,-107.0690,-9999.99
+OSSE24,,,42.7300,-114.4150,-9999.99
+OSSE25,,,45.0540,-102.2640,-9999.99
+OSSE26,,,40.8743,-123.7328,-9999.99
+OSSE27,,,33.5543,-82.8425,-9999.99
+OSSE28,,,32.3766,-92.9440,-9999.99
+OSSE29,,,33.7525,-89.8539,-9999.99
+OSSE3,,,39.3144,-82.1497,-9999.99
+OSSE30,,,33.1759,-85.8911,-9999.99
+OSSE31,,,32.9017,-85.9109,-9999.99
+OSSE32,,,37.3122,-94.8164,-9999.99
+OSSE33,,,38.7711,-98.7381,-9999.99
+OSSE34,,,32.8264,-102.9909,-9999.99
+OSSE35,,,43.3601,-106.4182,-9999.99
+OSSE36,,,37.6642,-102.6214,-9999.99
+OSSE37,,,26.5172,-98.6522,-9999.99
+OSSE38,,,39.6026,-90.0465,-9999.99
+OSSE39,,,38.8386,-88.1297,-9999.99
+OSSE4,,,39.5889,-83.1122,-9999.99
+OSSE40,,,44.3378,-97.2286,-9999.99
+OSSE41,,,43.7514,-85.2128,-9999.99
+OSSE42,,,33.0515,-114.8287,-9999.99
+OSSE43,,,29.5594,-91.5250,-9999.99
+OSSE44,,,33.1115,-97.2900,-9999.99
+OSSE45,,,16.0000,-93.1000,-9999.99
+OSSE46,,,17.0000,-94.4000,-9999.99
+OSSE47,,,26.0000,-81.9000,-9999.99
+OSSE48,,,53.0000,-125.6000,-9999.99
+OSSE49,,,61.0000,-156.9000,-9999.99
+OSSE5,,,48.1417,-103.8933,-9999.99
+OSSE50,,,62.0000,-131.9000,-9999.99
+OSSE51,,,67.0000,-99.4000,-9999.99
+OSSE52,,,25.0000,-111.9000,-9999.99
+OSSE53,,,18.0000,-89.4000,-9999.99
+OSSE54,,,29.0000,-83.1000,-9999.99
+OSSE55,,,31.0000,-88.1000,-9999.99
+OSSE56,,,34.0000,-79.4000,-9999.99
+OSSE57,,,48.0000,-115.6000,-9999.99
+OSSE58,,,49.0000,-124.4000,-9999.99
+OSSE59,,,51.0000,-118.1000,-9999.99
+OSSE6,,,48.0633,-99.3362,-9999.99
+OSSE60,,,53.0000,-119.4000,-9999.99
+OSSE61,,,55.0000,-133.1000,-9999.99
+OSSE62,,,49.0000,-70.6000,-9999.99
+OSSE63,,,49.0000,-86.9000,-9999.99
+OSSE64,,,52.0000,-94.4000,-9999.99
+OSSE65,,,55.0000,-115.6000,-9999.99
+OSSE66,,,57.0000,-131.9000,-9999.99
+OSSE67,,,58.0000,-124.4000,-9999.99
+OSSE68,,,60.0000,-101.9000,-9999.99
+OSSE69,,,62.0000,-115.6000,-9999.99
+OSSE7,,,47.0125,-97.1950,-9999.99
+OSSE70,,,66.0000,-141.9000,-9999.99
+OSSE71,,,68.0000,-129.4000,-9999.99
+OSSE72,,,56.0000,-159.4000,-9999.99
+OSSE73,,,59.0000,-161.9000,-9999.99
+OSSE74,,,60.0000,-144.4000,-9999.99
+OSSE75,,,60.0000,-141.9000,-9999.99
+OSSE76,,,64.0000,-76.9000,-9999.99
+OSSE77,,,65.0000,-146.9000,-9999.99
+OSSE78,,,66.0000,-161.9000,-9999.99
+OSSE79,,,67.0000,-85.6000,-9999.99
+OSSE8,,,46.5897,-100.8008,-9999.99
+OSSE80,,,68.0000,-121.9000,-9999.99
+OSSE81,,,70.0000,-86.9000,-9999.99
+OSSE82,,,33.0000,-96.9000,-9999.99
+OSSE83,,,46.0000,-100.6000,-9999.99
+OSSE84,,,48.0000,-110.6000,-9999.99
+OSSE85,,,22.0000,-100.6000,-9999.99
+OSSE86,,,31.0000,-108.1000,-9999.99
+OSSE87,,,42.0000,-118.1000,-9999.99
+OSSE88,,,58.8090,-73.8820,-9999.99
+OSSE89,,,54.0420,-65.0100,-9999.99
+OSSE9,,,48.0506,-101.3908,-9999.99
+OSSE90,,,26.5880,-105.3160,-9999.99
+OSSE91,,,67.5220,-154.3150,-9999.99
+OSSE92,,,54.2060,-88.6750,-9999.99
+OTA,"Otway, Victoria",Australia,-38.5220,142.8170,40.00
+OTC,"Open Top Chamber",N/A,-99.9999,-999.9999,-9999.99
+OWA,"Walton, Oregon","United States",44.0664,-123.6290,715.00
+OXK,Ochsenkopf,Germany,50.0301,11.8084,1022.00
+OYQ,"Yaquina Head, Oregon","United States",44.6750,-124.0670,116.00
+PAL,"Pallas-Sammaltunturi, GAW Station",Finland,67.9733,24.1157,565.00
+PAN,"Pantanal, Mato Grosso do Sul",Brazil,-19.4900,-56.3800,105.00
+PAO,"Pacific-Atlantic Ocean",N/A,-99.9999,-999.9999,10.00
+PBL,"Port Blair",India,11.6500,92.7600,20.00
+PCO,"Pico, Azores",Portugal,38.4700,-28.4000,2225.00
+PDE,"Pico del Este","Puerto Rico",18.3000,-65.7800,1051.00
+PDI,"Pha Din",Vietnam,21.5731,103.5157,1466.00
+PDM,"Pic Du Midi",France,42.9372,0.1411,2877.00
+PFA,"Poker Flat, Alaska","United States",64.9000,-148.7600,210.00
+PIP,"Pacific Ocean",Japan,37.8100,141.3500,0.00
+PLM,,,0.0000,0.0000,0.00
+PML,"PMEL, Polar Star",N/A,-99.9999,-999.9999,-9999.99
+PNU,"Princeton University, New Jersey","United States",0.0000,0.0000,0.00
+POC,"Pacific Ocean",N/A,-99.9999,-999.9999,0.00
+POC000,"Pacific Ocean (0 N)",N/A,0.0000,-155.0000,10.00
+POCN00,"Pacific Ocean (0 N)",N/A,0.0000,-155.0000,10.00
+POCN05,"Pacific Ocean (5 N)",N/A,5.0000,-151.0000,10.00
+POCN10,"Pacific Ocean (10 N)",N/A,10.0000,-149.0000,10.00
+POCN15,"Pacific Ocean (15 N)",N/A,15.0000,-145.0000,10.00
+POCN20,"Pacific Ocean (20 N)",N/A,20.0000,-141.0000,10.00
+POCN25,"Pacific Ocean (25 N)",N/A,25.0000,-139.0000,10.00
+POCN30,"Pacific Ocean (30 N)",N/A,30.0000,-135.0000,10.00
+POCN35,"Pacific Ocean (35 N)",N/A,35.0000,-137.0000,10.00
+POCN40,"Pacific Ocean (40 N)",N/A,40.0000,-136.0000,10.00
+POCN45,"Pacific Ocean (45 N)",N/A,45.0000,-131.0000,10.00
+POCS05,"Pacific Ocean (5 S)",N/A,-5.0000,-159.0000,10.00
+POCS10,"Pacific Ocean (10 S)",N/A,-10.0000,-161.0000,10.00
+POCS15,"Pacific Ocean (15 S)",N/A,-15.0000,-164.0000,10.00
+POCS20,"Pacific Ocean (20 S)",N/A,-20.0000,-167.0000,10.00
+POCS25,"Pacific Ocean (25 S)",N/A,-25.0000,-171.0000,10.00
+POCS30,"Pacific Ocean (30 S)",N/A,-30.0000,-176.0000,10.00
+POCS35,"Pacific Ocean (35 S)",N/A,-35.0000,180.0000,10.00
+POK,"Poker Flat, Alaska","United States",65.0700,-147.2900,210.00
+PON,"Pond Inlet",Canada,72.6990,-77.9590,55.00
+PON-I,Pondicherry,India,12.0100,79.8600,20.00
+PRS,"Plateau Rosa Station",Italy,45.9300,7.7000,3480.00
+PRU,,,0.0000,0.0000,0.00
+PSA,"Palmer Station, Antarctica","United States",-64.9200,-64.0000,10.00
+PSM,"Point Six Mountain, Montana","United States",47.0300,-113.9800,2462.00
+PSR,"Polar Star",N/A,-99.9999,-999.9999,-9999.99
+PSU,"Penn State, Pennsylvania","United States",40.7201,-77.9309,376.00
+PTA,"Point Arena, California","United States",38.9546,-123.7408,17.00
+PTH,Perth,Australia,-31.9167,115.9667,5.00
+PUJ,Puijo,Finland,62.9000,27.6500,87.00
+PUY,"Puy de Dome",France,45.7719,2.9658,1465.00
+PV,"Palos Verdes Peninsula, CA","United States",33.7443,-118.3491,320.00
+PX,"Pyxis (M/S Pyxis of Toyofuji Shipping Co., Ltd.)",,-99.9999,-999.9999,0.00
+QU1,,,0.0000,0.0000,0.00
+RAF,"Research Aviation Facility, UCAR","United States",-99.9999,-999.9999,-9999.99
+RAL,"Raleigh, North Carolina","United States",35.7300,-78.6800,124.00
+RAS,,,0.0000,0.0000,0.00
+RB3,,,0.0000,0.0000,0.00
+RBA,"Roof Butte, Arizona","United States",36.4614,-109.0956,2982.00
+RBA-B,"Rio Branco",Brazil,-9.3600,-67.6000,-9999.99
+RCE,"Centerville, Iowa","United States",40.7919,-92.8775,286.00
+REC,,,0.0000,0.0000,0.00
+RGL,"Ridge Hill","United Kingdom",51.9976,-2.5400,204.00
+RGV,"Galesville, Wisconsin","United States",44.0910,-91.3382,251.00
+RIA,"Rowley, Iowa","United States",42.4000,-91.8400,298.70
+RK1,"Kermadec Island","Raoul Island ",-29.2000,-177.9000,2.00
+RKW,"Kewanee, Illinois","United States",41.2762,-89.9724,247.00
+RL3,"Research Lab 3","United States",40.0200,-105.1700,1628.00
+RMM,"Mead, Nebraska","United States",41.1386,-96.4559,358.00
+RMNP,"Rocky Mountain Tower, Colorado","United States",40.2759,-105.5460,2741.57
+RMT,"Rosemount, Minnesota","United States",44.6886,-93.0728,0.00
+RPB,"Ragged Point",Barbados,13.1650,-59.4320,15.00
+RRI,"Round Robin InterComParison",N/A,-99.9999,-999.9999,-9999.99
+RRL,"Round Lake, Minnesota","United States",43.5300,-95.4100,469.00
+RRS,"RRS John Biscoe",N/A,-99.9999,-999.9999,-9999.99
+RSL,Resolute,Canada,74.7167,-94.9833,64.00
+RTA,Rarotonga,"Cook Islands",-21.2500,-159.8300,3.00
+RUF,"Rufus, Oregon","United States",0.0000,0.0000,0.00
+RUT,"Rutland, VT","United States",0.0000,0.0000,0.00
+RYO,Ryori,Japan,39.0300,141.8200,260.00
+S2K,"Safari 2000, Southern Africian Regional Science","South Africa",-99.9900,-999.9900,-999.00
+SAH,"Salinopolis High",Brazil,-0.8546,-48.1834,20.00
+SAM,Montzka,"United States",-99.9999,-999.9999,-9999.99
+SAN,Santarem,Brazil,-2.8500,-54.9500,78.00
+SBC,"San Bernardino College","United States",34.0855,-117.3130,0.00
+SBR,Salvador,Brazil,-12.7700,-38.1700,0.00
+SCA,"Offshore Charleston, South Carolina","United States",32.7700,-79.5500,0.00
+SCBI,"Smithsonian Conservation Tower, Virginia","United States",38.8929,-78.1395,352.43
+SCE,"San Cristobal",Ecuador,-0.9041,-89.6143,8.00
+SCG,,,0.0000,0.0000,0.00
+SCR,"San Jose","Costa Rica",9.9800,-84.2100,899.00
+SCS,"South China Sea",N/A,-99.9999,-999.9999,0.00
+SCSN03,"South China Sea (3 N)",N/A,3.0000,105.0000,15.00
+SCSN06,"South China Sea (6 N)",N/A,6.0000,107.0000,15.00
+SCSN09,"South China Sea (9 N)",N/A,9.0000,109.0000,15.00
+SCSN12,"South China Sea (12 N)",N/A,12.0000,111.0000,15.00
+SCSN15,"South China Sea (15 N)",N/A,15.0000,113.0000,15.00
+SCSN18,"South China Sea (18 N)",N/A,18.0000,113.5000,15.00
+SCSN21,"South China Sea (21 N)",N/A,21.0000,114.0000,15.00
+SCT,"Beech Island, South Carolina","United States",33.4057,-81.8334,115.20
+SDZ,Shangdianzi,"Peoples Republic of China",40.6500,117.1170,293.00
+SEA,"Seattle, Washington","United States",47.6800,-122.2500,20.00
+SEL,Seoul,"Republic of Korea",37.5714,126.9658,85.80
+SENEX2013,"Southeast Nexus 2013 (air campaign)","United States",-99.9999,-999.9999,-9999.99
+SERC,"Smithsonian Environmental Tower, Maryland","United States",38.8901,-76.5600,32.53
+SEY,"Mahe Island",Seychelles,-4.6824,55.5325,2.00
+SGC,"Sierra de Grazalema",Spain,36.6956,-5.3975,850.00
+SGI,"Bird Island, South Georgia","United Kingdom",-54.0000,-38.0500,30.00
+SGP,"Southern Great Plains, Oklahoma","United States",36.6070,-97.4890,314.00
+SGP374,"Southern Great Plains","United States",36.8000,-97.5000,374.00
+SHM,"Shemya Island, Alaska","United States",52.7112,174.1260,23.00
+SIL,"Stable Isotope Laboratory","United States",0.0000,0.0000,0.00
+SIO,"La Jolla, California","United States",32.8300,-117.2700,14.00
+SIS,"Shetland Islands",Scotland,60.0890,-1.2550,30.00
+SJER,"San Joaquin Tower, California","United States",37.1087,-119.7322,400.80
+SK,"Skaugran (M/S Skaugran of Seabord International Shipping Co., Ltd)",,-99.9999,-999.9999,0.00
+SLC,"Salt Lake City","United States",40.7700,-111.9700,1288.00
+SLV,"Alamosa, CO","United States",0.0000,0.0000,0.00
+SM1,,,0.0000,0.0000,0.00
+SMA,,,0.0000,0.0000,0.00
+SMO,Tutuila,"American Samoa",-14.2474,-170.5644,42.00
+SMR,Hyytiala,Finland,61.8474,24.2948,181.00
+SMT,Sammaltunturi,Finland,67.9733,24.1157,565.00
+SNB,Sonnblick,Austria,47.0500,12.9500,3106.00
+SNBCC,"Carritas Communication","United States",34.0642,-117.5832,288.00
+SNDA,Livermore,,37.6741,-121.7080,198.00
+SNDGS,"San Diego ","United States",32.8669,-117.2570,0.00
+SNP,"Shenandoah National Park","United States",38.6170,-78.3500,1008.00
+SNS,"Sierra Nevada",Spain,37.0960,-3.3870,2501.00
+SOAP,"Soaproot Saddle Tower, California","United States",37.0334,-119.2622,1209.89
+SOD,Sodankyla,Finland,67.3618,26.6382,179.00
+SONGNEX2015,"Shale Oil and Natural Gas Nexus 2015 (air campaign)","United States",-99.9999,-999.9999,-9999.99
+SPC,,,0.0000,0.0000,0.00
+SPF,"Antarctic Firn Air","United States",-73.8658,163.6870,1623.00
+SPI,"St. Paul Island, Alaska","United States",57.0900,-170.1300,8.00
+SPL,"Storm Peak Laboratory (Desert Research Institute)","United States",40.4500,-106.7300,3210.00
+SPO,"South Pole, Antarctica","United States",-89.9800,-24.8000,2810.00
+SRER,"Santa Rita Tower, Arizona","United States",31.9107,-110.8355,997.48
+SRI,,,0.0000,0.0000,0.00
+SSC,"Sierra de Segura",Spain,38.3027,-2.5898,1349.00
+SSL,"Schauinsland, Baden-Wuerttemberg",Germany,47.9200,7.9200,1205.00
+STA,Suita,Japan,34.8200,135.5200,63.00
+STB,"Sutter Buttes, CA","United States",39.2055,-121.8205,0.00
+STC,"Ocean Station Charlie","United States",54.0000,-35.0000,6.00
+STE,"Sterling, Virginia","United States",38.9800,-77.4700,85.00
+STEI,"Steigerwaldt Tower, Wisconsin","United States",45.5090,-89.5864,475.73
+STER,"Sterling Tower, Colorado","United States",40.4619,-103.0293,1364.63
+STM,"Ocean Station M",Norway,66.0000,2.0000,0.00
+STP,"Ocean Station P",Canada,50.0000,-145.0000,7.00
+STR,"Sutro Tower, San Francisco, California","United States",37.7553,-122.4517,254.00
+SUM,Summit,Greenland,72.5962,-38.4220,3209.54
+SUR,Surgut,Russia,61.2000,73.2000,40.00
+SUV,Suva,Fiji,-18.0000,178.0000,0.00
+SVA,"Sterling, Virginia","United States",38.9800,-77.4700,85.00
+SVB,Svartberget,Sweden,64.2560,19.7750,235.00
+SVL,,"United States",37.3962,-121.9846,0.00
+SVV,Savvushka,Russia,51.3250,82.1278,495.00
+SXF,"Sioux Falls, South Dakota","United States",43.7340,-96.6233,473.00
+SYO,"Syowa Station, Antarctica",Japan,-69.0125,39.5900,14.00
+TAB,Tabatinga,Brazil,-5.9500,-70.0700,-9999.99
+TAC,Tacolneston,"United Kingdom",52.5177,1.1386,56.00
+TAL,"Tallahassee, Florida","United States",30.4300,-84.3300,53.00
+TALL,"Talladega National Forest Tower, Alabama","United States",32.9505,-87.3933,166.19
+TAM,Tamanrasset,Algeria,22.7800,5.5200,1377.00
+TAO,"Toronto Atmospheric Observatory, University of Toronto, Ontario",Canada,43.6600,-79.4000,100.00
+TAP,"Tae-ahn Peninsula","Republic of Korea",36.7376,126.1328,16.00
+TBL,"Table Mountain","United States",40.1250,-105.2368,1689.00
+TBP,Tambopata,Peru,-12.8201,-69.2918,200.00
+TDA,"over Japan between Sendai and Fukuoka",Japan,-99.9999,-999.9999,-99.99
+TEAK,"Lower Teakettle Tower, California","United States",37.0058,-119.0060,2149.26
+TEF,Tefe,Brazil,-3.6000,-66.5000,-9999.00
+TER,Teriberka,Russia,69.2000,35.1000,40.00
+TEXAQS2006,"Texas Air Quality Study 2006 (air campaign)","United States",-99.9999,-999.9999,-9999.99
+TF1,"Trans Future 1 (M/S Trans Future 1 of the Toyofuji Shipping Co., Ltd)",,-99.9999,-999.9999,0.00
+TF5,"Trans Future 5 (M/S Trans Future 5 of Toyofuji Shipping Co., Ltd.)",,-99.9999,-999.9999,0.00
+TFA,"Tampa, FL","United States",27.8500,-83.8333,0.00
+TGA,,,0.0000,0.0000,0.00
+TGC,"Offshore Corpus Christi, Texas","United States",27.7300,-96.8600,0.00
+THD,"Trinidad Head, California","United States",41.0541,-124.1510,107.00
+TIK,"Hydrometeorological Observatory of Tiksi",Russia,71.5965,128.8887,19.00
+TKB,Tsukuba,Japan,36.0500,140.1300,25.00
+TKY,Takayama,Japan,36.1300,137.4200,1420.00
+TLH,"Tallahassee, Florida","United States",30.3800,-84.3700,18.00
+TLL,"El Tololo",Chile,-30.1725,-70.7992,2220.00
+TMD,"Thurmont, Maryland","United States",39.5768,-77.4881,561.00
+TMPST,Arizona,"United States",33.4172,-111.9347,1082.00
+TNK,"Tank Air","United States",39.9910,-105.2607,1628.00
+TOH,Torfhaus,Germany,51.8088,10.5350,801.00
+TOK,,,-99.9999,-999.9999,-9999.99
+TOM,"Atmospheric Tomography Mission (ATom)","United States",-99.9999,-999.9999,-9999.99
+TOOL,"Toolik Tower, Alaska","United States",68.6611,-149.3705,832.06
+TOT,"Toronto, Ontario",Canada,43.7833,-79.4667,198.00
+TPD,"Turkey Point, Ontario",Canada,42.6354,-80.5577,231.00
+TPI,"Taiping Island",Taiwan,10.3769,114.3658,-9999.99
+TPS,,,0.0000,0.0000,0.00
+TRA,"Tranquility, California","United States",36.6343,-120.3820,0.00
+TRC,"Troica Expeditions",Russia,-99.9999,-999.9999,-9999.99
+TREE,"Treehaven Tower, Wisconsin","United States",45.4937,-89.5857,466.57
+TRM,"Tromelin Island",France,-15.8800,54.5200,8.00
+TRN,Trainou,France,47.9647,2.1125,131.00
+TRSTD,"Trinidad Head, California","United States",41.0542,-124.1506,44.00
+TSB,"Tuscan Buttes, CA","United States",40.2622,-122.0928,0.00
+TST,"Boulder, Colorado","United States",40.0200,-105.1700,1628.00
+TTA,"Tall Tower Angus","United Kingdom",56.5551,-2.9858,400.00
+TUN,"Tundra Lab, Niwot Ridge, Colorado","United States",40.0542,-105.5889,3538.00
+T_3,,,0.0000,0.0000,0.00
+UGR,"University of Granada",Spain,37.1640,-3.6050,680.00
+UKFS,"University of Kansas Tower, Kansas","United States",39.0404,-95.1922,321.58
+ULB,Ulaanbaatar,Mongolia,47.4000,106.0000,1350.00
+UNDE,"UNDERC Tower, Michigan","United States",46.2339,-89.5373,520.97
+UNK,Unknown,N/A,-99.9999,-999.9999,-9999.99
+URI,,,0.0000,0.0000,0.00
+USH,Ushuaia,Argentina,-54.8484,-68.3106,12.00
+USR,"User other than GMD","United States",-99.9999,-999.9999,-9999.99
+USV,Syktyvkar,Russia,62.2300,50.4000,106.00
+UTA,"Wendover, Utah","United States",39.9018,-113.7181,1327.00
+UTDBK,"Daybreak, Utah","United  States",40.5384,-112.0696,1583.00
+UTH,,,0.0000,0.0000,0.00
+UTMSA,"Murray Satellite","United  States",40.6480,-111.9166,1315.00
+UTMUR,"Murray Hillcrest Jr. High School","United  States",40.6539,-111.8878,1322.00
+UTO,Uto,Finland,59.7839,21.3672,8.00
+UTRPK,"Salt Lake Center for Science Education in Rose Park","United  States",40.7944,-111.9319,1288.00
+UTSUG,"Sugar House, Utah","United States",40.7397,-111.8580,1328.00
+UTUOU,"University of Utah","United  States",40.7634,-111.8484,1427.00
+UUM,"Ulaan Uul",Mongolia,44.4516,111.0956,1007.00
+VAA,"Cartersville, Georgia","United States",32.9100,-79.3600,239.90
+VAC,Valderejo,Spain,42.8786,-3.2139,1102.00
+VAR,Varrio,Finland,67.7550,29.6090,400.00
+VER,"Vertical Profiles","United States",-99.9999,-999.9999,-9999.99
+VGN,Vaganovo,Russia,54.4972,62.3247,192.00
+VKV,Voeikov,Russia,59.9500,30.7000,70.00
+VOL,,,0.0000,0.0000,0.00
+WAI,"Wallops Island, Virginia","United States",37.8600,-75.5100,13.00
+WAO,"Weybourne, Norfolk","United Kingdom",52.9502,1.1219,20.00
+WAS,"Wasco, Oregon","United States",0.0000,0.0000,0.00
+WBI,"West Branch, Iowa","United States",41.7248,-91.3529,241.70
+WES,Westerland,Germany,55.0000,8.0000,8.00
+WGC,"Walnut Grove, California","United States",38.2650,-121.4911,0.00
+WHI,Whistler,Canada,50.0593,-122.9576,2182.00
+WIS,"Weizmann Institute of Science at the Arava Institute, Ketura",Israel,29.9646,35.0605,151.00
+WKT,"Moody, Texas","United States",31.3149,-97.3269,251.00
+WLG,"Mt. Waliguan","Peoples Republic of China",36.2879,100.8964,3810.00
+WOL,Wollongong,Australia,-34.4060,150.8790,-9999.99
+WOOD,"Woodworth Tower, North Dakota","United States",47.1282,-99.2413,590.87
+WPC,"Western Pacific Cruise",N/A,-99.9999,-999.9999,0.00
+WPCN00,"Western Pacific Cruise (0 N)",N/A,0.0000,151.1000,0.00
+WPCN05,"Western Pacific Cruise (5 N)",N/A,5.0000,149.1000,0.00
+WPCN10,"Western Pacific Cruise (10 N)",N/A,10.0000,148.0000,0.00
+WPCN15,"Western Pacific Cruise (15 N)",N/A,15.0000,145.0000,0.00
+WPCN20,"Western Pacific Cruise (20 N)",N/A,20.0000,142.0000,0.00
+WPCN25,"Western Pacific Cruise (25 N)",N/A,25.0000,140.0000,0.00
+WPCN30,"Western Pacific Cruise (30 N)",N/A,30.0000,136.8000,0.00
+WPCS05,"Western Pacific Cruise (5 S)",N/A,-5.0000,153.7000,0.00
+WPCS10,"Western Pacific Cruise (10 S)",N/A,-10.0000,156.8000,0.00
+WPCS15,"Western Pacific Cruise (15 S)",N/A,-15.0000,159.3000,0.00
+WPCS20,"Western Pacific Cruise (20 S)",N/A,-20.0000,161.1000,0.00
+WPCS25,"Western Pacific Cruise (25 S)",N/A,-25.0000,165.5000,0.00
+WPCS30,"Western Pacific Cruise (30 S)",N/A,-30.0000,168.0000,0.00
+WPO,"Western Pacific Ocean",N/A,-999.9900,146.0000,0.00
+WPO000,"Western Pacific Ocean",N/A,0.0000,146.0000,-9999.99
+WPON05,"Western Pacific Ocean",N/A,5.0000,146.0000,-9999.99
+WPON10,"Western Pacific Ocean",N/A,10.0000,146.0000,-9999.99
+WPON15,"Western Pacific Ocean",N/A,15.0000,146.0000,-9999.99
+WPON20,"Western Pacific Ocean",N/A,20.0000,146.0000,-9999.99
+WPON25,"Western Pacific Ocean",N/A,25.0000,146.0000,-9999.99
+WPON30,"Western Pacific Ocean",N/A,30.0000,146.0000,-9999.99
+WPOS05,"Western Pacific Ocean",N/A,-5.0000,146.0000,-9999.99
+WPOS10,"Western Pacific Ocean",N/A,-10.0000,146.0000,-9999.99
+WPOS15,"Western Pacific Ocean",N/A,-15.0000,146.0000,-9999.99
+WPOS20,"Western Pacific Ocean",N/A,-20.0000,146.0000,-9999.99
+WPOS25,"Western Pacific Ocean",N/A,-25.0000,146.0000,-9999.99
+WREF,"Wind River Tower, Washington","United States",45.8205,-121.9520,351.26
+WSA,"Sable Island, Nova Scotia",Canada,43.9322,-60.0093,5.00
+WSD,"Wessington, South Dakota","United States",44.0502,-98.5880,592.00
+WVR,"Weaverville, California","United States",40.7309,-122.9419,613.00
+XGL,Shangri-La,China,28.0100,99.4400,3580.00
+XIC,"Sierra de Xures",Spain,41.9909,-8.0176,890.00
+XM,"Rose Park, Utah","United States",40.7941,-111.9312,1288.40
+XTL,"East Trout Lake, Saskatchewan",Canada,54.3536,-104.9867,493.00
+YAK,Yakutsk,Russia,62.0886,129.3558,264.00
+YELL,"Yellowstone National Park Tower, Wyoming","United States",44.9535,-110.5392,2132.57
+YON,Yonagunijima,Japan,24.4700,123.0200,30.00
+ZEP,"Ny-Alesund, Svalbard","Norway and Sweden",78.9067,11.8883,474.00
+ZGT,Zingst,Germany,54.4300,12.7300,1.00
+ZOT,"Zotino, Siberia",Russia,60.7500,89.3800,101.00
+ZSF,"Zugspitze / Schneefernerhaus",Germany,47.4200,10.9800,2656.00
+ZUG,"Zugspitze Station",Germany,47.4200,10.9800,2962.00

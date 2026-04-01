@@ -1,0 +1,10 @@
+!my.instrument.point                 : CMDL_CO2
+CO2.obs.point.class                 : CT2011 ! could be NOAA_CO2, NOAA_CCG or CT2011
+CO2.departures.point.class          : CMDL_CO2
+!my.postprocess.class                : Postprocess_CT2011
+point.ct2011.co2.data.folder        : ${tm5.data.input.dir}/observations/CT2011
+point.ct2011.co2.afternoon.samples  : F
+point.ct2011.co2.station.list       : ${input.dir}/stationlist_CT2011.dat
+point.ct2011.read_error.fromfile    : T
+point.ct2011.error_list.file        : ${point.ct2011.co2.data.folder}/station_errors.txt
+point.ct2011.error.unknown_station  : 0.5

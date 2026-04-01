@@ -1,0 +1,93 @@
+! Obspack data
+CO2.obspack.root                    : ${tm5.data.input.dir}/observations/point/ObsPack
+CO2.obspack.versions                : obspack_co2_1_GLOBALVIEWplus_v6.1_2021-03-01 \
+                                      obspack_co2_1_NRT_v6.1.1_2021-05-17 \
+                                      obspack_co2_1_NIES_Shipboard_v3.0_2020-11-10 \
+                                      obspack_co2_1_INPE_RESTRICTED_v2.0_2018-11-13 \
+                                      obspack_co2_1_AirCore_v4.0_2020-12-28 \
+                                      obspack_multi-species_1_manaus_profiles_v1.0_2021-05-20 \
+                                      obspack_co2_1_LSCE_restricted_v1.0_2019-01-30
+
+CO2.obspack.site_id.offset          : -50
+CO2.obspack.sampling.strategy       : 3
+
+! In this experiment, we read all datasets, and whether to assimilate or not is fixed by the presence of CT_assim
+CO2.obspack.filter_by_obs_flag      : F
+CO2.obspack.use.ct_assim_choices    : T
+
+CO2.obspack.categories              : aircore aircraft-flask aircraft-insitu aircraft-pfp shipboard-flask shipboard-insitu surface-flask surface-insitu surface-pfp tower-insitu
+CO2.obspack.static_platforms        : surface-flask surface-insitu surface-pfp tower-insitu
+
+CO2.obspack.aircore.obs_type            : AC
+CO2.obspack.aircraft-flask.obs_type     : AR
+CO2.obspack.aircraft-insitu.obs_type    : AR
+CO2.obspack.aircraft-pfp.obs_type       : AR
+CO2.obspack.shipboard-flask.obs_type    : SH
+CO2.obspack.shipboard-insitu.obs_type   : SH
+CO2.obspack.surface-flask.obs_type      : FM
+CO2.obspack.surface-insitu.obs_type     : CM
+CO2.obspack.surface-pfp.obs_type        : FM
+CO2.obspack.tower-insitu.obs_type       : CM
+
+CO2.obspack.aircore.sites               : aircorenoaa
+CO2.obspack.aircore.accept              : allvalid
+
+CO2.obspack.aircraft-flask.sites        : aia aoa cob con iagos-caribic
+CO2.obspack.aircraft-flask.accept       : allvalid representative
+
+CO2.obspack.aircraft-insitu.sites       : above acg act arcpac2008 arctas brz calnex2010 cob cob2003b cob2004 con dc3 discover-aq eco gsfc \
+                                          hip iagos-caribic intex-b intex-na korus-aq man orc seac4rs senex2013 songnex2015 start08 texaqs2006 tom trace-p
+
+CO2.obspack.aircraft-insitu.accept      : allvalid allvalid-ER2 allvalid-b200 allvalid-c130 allvalid-c130-co allvalid-dc8 allvalid-falcon allvalid-merge10 \
+                                          allvalid-p3b allvalid-p3b-ca allvalid-p3b-co allvalid-p3b-tx
+
+CO2.obspack.aircraft-pfp.sites          : aao above acg act alf bgi bne car cma cob crv dnd esp etl ftl fwi haa hfm hil inx lef mci mrc nha oil pan pfa \
+                                          rba-b rta sam san sca sgp tab tef tgc thd ulb wbi
+CO2.obspack.aircraft-pfp.accept         : allvalid allvalid-b200 allvalid-c130 representative
+
+CO2.obspack.shipboard-flask.sites       : drp poc scs wpc
+CO2.obspack.shipboard-flask.accept      : representative
+
+CO2.obspack.shipboard-insitu.sites      : ah2 ftw ftws gw nc2 px sk tf1 tf5
+CO2.obspack.shipboard-insitu.accept     : allvalid
+
+CO2.obspack.surface-flask.sites         : abp akd alt ams amy ara asc ask avi azr bal bcs bgu bhd bkt bme bmw bnt brw bsc cba cfa cgo chr cib cmo cpa \
+                                          cpt cri crz cya dsi eic ell esp fkl gmi goz gpa hba hle hpb hsu hun ice izo jsa key kum kzd kzm ljo llb lln \
+                                          lmp lpo maa mbc mex mhd mid mkn mlo mqa nat nmb nwr obn opw ota oxk pal pbl pdm pon-i psa pta rk1 rpb sdz sey \
+                                          sgi sgp shm sis smo spo stc stm stp sum syo tac tap thd tik ush uta uum wis wlg xgl zep
+CO2.obspack.surface-flask.accept        : marine representative
+
+CO2.obspack.surface-insitu.sites        : aac abt acr acv alt ame ams aoz bck bhd bir blk bra brw bu cby cdl chl chm cit cmn cps cpt cvo dec eec egb \
+                                          ena esp est etl fne fpk fsd gat gic gif hdp hei hkg hnp hpb htm inu inx01 inx02 inx03 inx04 inx05 inx06 inx07 \
+                                          inx08 inx09 inx10 inx11 inx12 inx13 inx14 ipr izo jfj kas kit kre lan lfs lin llb lmp lmu lut mbo mhd mlo mnm \
+                                          mvy nor nwr ofr oli omp omt ong ope owa oxk oyq pal pdm prs puy pv rba rce rgv rkw rmm rrl run ryo sac sdz sgp \
+                                          smo smr snp spl spo ssc ssl ste svb syo toh tpd trn uto vac wao wsa xgl xic yon zep
+CO2.obspack.surface-insitu.accept       : allhours allhours-200magl allvalid allvalid-100magl allvalid-10magl allvalid-110magl allvalid-11magl allvalid-120magl allvalid-125magl allvalid-127magl allvalid-12magl allvalid-131magl allvalid-132magl allvalid-147magl allvalid-150magl allvalid-15magl allvalid-163magl allvalid-17magl allvalid-180magl allvalid-187magl allvalid-2 allvalid-200magl allvalid-216magl allvalid-23magl allvalid-250magl allvalid-252magl allvalid-30magl allvalid-32magl allvalid-341magl allvalid-35magl allvalid-40magl allvalid-50magl allvalid-57magl allvalid-58magl allvalid-5magl allvalid-60magl allvalid-67magl allvalid-6magl allvalid-70magl allvalid-76magl allvalid-82magl allvalid-85magl allvalid-8magl allvalid-90magl allvalid-93magl allvalid-98magl baseline continental marine nonlocal representative
+
+CO2.obspack.surface-pfp.sites           : amt bao crv inx lef lew mbo mrc msh mwo nwr sct str wbi wgc wkt
+CO2.obspack.surface-pfp.accept          : allvalid-107magl allvalid-11magl allvalid-121magl allvalid-122magl allvalid-125magl allvalid-129magl allvalid-130magl allvalid-137magl allvalid-232magl allvalid-244magl allvalid-300magl allvalid-305magl allvalid-32magl allvalid-379magl allvalid-396magl allvalid-39magl allvalid-3magl allvalid-40magl allvalid-457magl allvalid-46magl allvalid-483magl allvalid-54magl allvalid-59magl allvalid-61magl allvalid-91magl allvalid-95magl
+
+CO2.obspack.tower-insitu.sites          : amt azv bao brm brz bsd cbw cop crv dem dvv gci01 gci02 gci03 gci04 gci05 hfm htm hun igr kcmp krs lef mrc nor noy \
+                                          ope osi rgl sct smr svv tac trn tta utdbk utimc utmsa utmur utrpk utsug utuou vgn wbi wgc wkt wsd yak
+CO2.obspack.tower-insitu.accept         : allhours allhours-200magl allhours-269magl allhours-31magl allvalid allvalid-100magl allvalid-107magl allvalid-108magl allvalid-10magl allvalid-115magl allvalid-11magl allvalid-120magl allvalid-122magl allvalid-125magl allvalid-127magl allvalid-12magl allvalid-132magl allvalid-150magl allvalid-17magl allvalid-180magl allvalid-185magl allvalid-207magl allvalid-20magl allvalid-212magl allvalid-21magl allvalid-222magl allvalid-22magl allvalid-244magl allvalid-248magl allvalid-24magl allvalid-27magl allvalid-29magl allvalid-300magl allvalid-305magl allvalid-30magl allvalid-31magl allvalid-32magl allvalid-35magl allvalid-379magl allvalid-396magl allvalid-40magl allvalid-42magl allvalid-43magl allvalid-457magl allvalid-45magl allvalid-47magl allvalid-483magl allvalid-48magl allvalid-50magl allvalid-52magl allvalid-54magl allvalid-59magl allvalid-5magl allvalid-61magl allvalid-62magl allvalid-63magl allvalid-67magl allvalid-70magl allvalid-72magl allvalid-76magl allvalid-77magl allvalid-80magl allvalid-82magl allvalid-85magl allvalid-90magl allvalid-91magl allvalid-99magl allvalid-9magl
+
+! Which types of sites need to be sub-sampled according to time of day? Not relevant here because we're using CT_assim to select data
+CO2.obspack.time_of_day.subsample   : 
+
+! What are the errors to assign to individual measurements?
+CO2.obspack.aircore.sampling.error          : 0.5
+CO2.obspack.aircraft-flask.sampling.error   : 0.2
+CO2.obspack.aircraft-insitu.sampling.error  : 0.5
+CO2.obspack.aircraft-pfp.sampling.error     : 0.2
+CO2.obspack.shipboard-flask.sampling.error  : 0.2
+CO2.obspack.shipboard-insitu.sampling.error : 0.5
+CO2.obspack.surface-flask.sampling.error    : 0.2
+CO2.obspack.surface-insitu.sampling.error   : 0.2
+CO2.obspack.surface-pfp.sampling.error      : 0.2
+CO2.obspack.tower-insitu.sampling.error     : 0.2
+
+! What metadata about a site should we read in? These should be names of netcdf file attributes. However, if an attribute is
+! called 'site_latitude', we don't want the entry in the site dictionary to be called that. We would rather call it 'lat'.
+! Hence, this shall be a list of tuples, in the format name1,attr1 name2,attr2 ...
+CO2.obspack.site.metadata                   : name,site_name lab,lab_1_name lab_abbr,lab_1_abbr latitude,site_latitude \
+                                              longitude,site_longitude elevation,site_elevation country,site_country

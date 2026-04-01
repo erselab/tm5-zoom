@@ -1,0 +1,396 @@
+! ######################################################################
+! ###
+! ### TM5
+! ###
+! ### Expert settings.
+! ###
+! ### The variables '${..}' in this file are expanded on reading.
+! ### See the description in 'rc.py' .
+! ### Special variables are (read 'S' as '$'):
+! ###   S{pid}       : evalutates to the process id of the calling script
+! ###   S{script}    : "          "  "   name       "  "   "       "
+! ###
+! ######################################################################
+
+! ------------------------------------------------
+! logging
+! ------------------------------------------------
+
+! print debug messages (True|False) ?
+! NOTE: argument '--verbose' will set this value to 'True'
+verbose      :  False
+
+! set name of log file:
+!logfile      :  ${script}.${pid}.log
+logfile      :  ${script}.log
+
+
+! ------------------------------------------------
+! run directory
+! ------------------------------------------------
+
+! submit script, executable, and settings are installed here:
+rundir    :  ${my.run.dir}
+
+
+! ------------------------------------------------
+! build source
+! ------------------------------------------------
+
+!
+! Building an executable could consist of 3 steps:
+!   copy       : copy a source code into a build directory (on scratch)
+!   configure  : generate source files if necessary, create Makefile
+!   make       : compile and link executable
+!
+
+! prefix for source and script files
+! (base path for subdirectories src, py, etc)
+! this should be an absolute path; use ${PWD} for the present dir if necessary:
+build.prefix      :  ${rundir}/build
+
+! extend with flag groups ? e.g.  build_optim-all_mpi
+! a link with the original name will be created to this extended name
+build.prefix.extend     :  True
+
+! actual source codes will end up in ...
+build.sourcedir   :  ${build.prefix}/src
+
+! Number of jobs (commands) to run simultaneously.
+! An empty value indicates unlimitted number.
+! The value is overwritten by the '-j' or '--jobs' flag passed to the submit script
+! The final number (specified here or from the flags) will be inserted in the maker command:
+!    maker       :  gmake -j ${build.jobs}
+!
+build.jobs          :
+
+
+!
+! cleanup old build
+!
+
+! remove existing build directory for a complete new copy of codee and scripts ?
+! NOTE: this flag is set to true by the '--new' option
+build.new           :  False
+
+
+!
+! create a source
+!
+
+! copy a source code to the build prefix directory (True|False) ?
+!build.copy                      : False
+build.copy                      : True
+
+! list of source directories to be copied;
+! files in latest directory overwrite previously copied versions:
+build.copy.dirs                 : ${my.source.dirs}
+
+! sub directories to be included:
+build.copy.subdirs              : src bin py
+
+! remove project extenstions (True|False) ?
+build.copy.remove.__part        :  True
+
+! skip some extensions (list of regex pattern) ?
+build.copy.skip.ext             :  \.pyc$ \~$
+
+! skip some files ?
+! o Some files will be written by the submit script;
+!   therefore do not copy, since otherwise the maker will think the file has changed
+build.copy.skip.file            :  mdf.inc tmm.inc tm5.inc dims_grid.F90 \
+                                   file_hdf_iwp.F90.in  file_hdf_rwp.F90.in \
+                                   tmm_mf_hdf.F90 tmm_mf_grib.F90 tmm_mf_ecmwf_mars.F90 \
+                                   adj_emission.F90 adj_test.F90
+
+! if present, add the <prefix>/py directory to the python path (True|False) ?
+build.copy.pypath               :  True
+
+
+!
+! configure
+!
+
+! configure source (True|False) ?
+build.configure                   :  True
+
+! For which release ?
+! Provide a float 1.0, 2.0 etc, latest version is assumed if not specified.
+! Now only used to write the correct 'dims_grid.F90' format.
+build.configure.release           :  1.0
+
+
+! * macro's
+
+! defined macro's :
+build.configure.macro.define      :  with_go ${my.df.define} ${my.tmm.define} ${my.tm5.define}
+
+! Specify a list of macro groups:
+!build.configure.macro.groups      : tmm tm5 user_output adj
+build.configure.macro.groups      : mdf tmm tm5
+
+! For each of the groups, specify:
+!
+!  o all supported macro's
+!    (sometimes necessary to identify which macros are NOT defined ...)
+!
+!  o optionally the name of header file; if provided,
+!    this file is filed with approriate '#define' commands
+!
+! In addition to the macro's defined here, others might be defined
+! in 'pycasso_user_scripts/Build_Define' given the other settings.
+!
+! ~ mdf interface to hdf/netcdf
+build.configure.macro.mdf.all       :  with_go with_hdf4 with_netcdf4 with_hdf5 with_mdf_debug
+build.configure.macro.mdf.hfile     :  mdf.inc
+!
+! ~ tmm meteo input
+build.configure.macro.tmm.all       :  with_tmm_tmpp \
+                                         with_tmm_tm5 \
+                                         with_tmm_ecmwf \
+                                         with_tmm_ncep \
+                                         with_tmm_msc \
+                                         with_prism \
+                                         with_tmm_convec_raw with_tmm_convec_ec with_tmm_convec_ec_gg \
+                                         with_grib with_w3 \
+                                         with_udunits
+build.configure.macro.tmm.hfile     :  tmm.inc
+!
+! ~ other tm5 settings
+!build.configure.macro.tm5.all       :  with_zoom \
+!                                         with_mpi with_restart \
+!                                         with_tendency with_budgets \
+!                                         without_advection without_diffusion without_wet_deposition \
+!                                         without_dry_deposition without_photolysis without_emission \
+!                                         without_convection without_boundary without_chemistry
+build.configure.macro.tm5.all   : slopes secmom with_zoom with_mpi with_budgets with_lapack with_mkl \
+                                  without_wet_deposition without_photolysis with_integer_percent \
+                                  with_single_lapack without_dry_deposition with_convdiff \
+                                  without_chemistry with_essl with_mkl verbose_debug_output \
+                                  without_diffusion without_convection progress_includes_time
+build.configure.macro.tm5.hfile     :  tm5.inc
+!
+!! ~ user output:
+!build.configure.macro.user_output.all       :  with_cf
+!build.configure.macro.user_output.define    :
+!build.configure.macro.user_output.hfile     :
+!
+!! ~ adjoint code
+!build.configure.macro.adj.all       :  with_adj
+!build.configure.macro.adj.define    :
+!build.configure.macro.adj.hfile     :
+
+! pass macro definitions to command lines,
+! e.g. -Dwith_this_flag (True|False) ?
+build.configure.define.D  :  False
+
+! * remove files
+
+! remove some files ?
+! not used by methane inversion:
+!build.configure.remove       :  photolysis_data.F90 photolysis.F90 \
+!                                reaction_data.F90 \
+!                                wet_deposition.F90 \
+!                                user_input.F90 \
+!                                user_output_flight.F90
+build.configure.remove       :  reaction_data.F90 \
+                                user_input.F90
+
+! remove if macro's are *not* defined ?
+build.configure.remove.ifndef.with_mpi              :  mpi_const.F90 mpi_comm.F90
+!build.configure.remove.ifndef.with_restart          :  tm5_restart.F90
+!
+build.configure.remove.ifndef.with_tmm_tmpp         :  tmm_mf_tmpp.F90
+build.configure.remove.ifndef.with_tmm_tm5          :  tmm_mf_tm5_hdf.F90 tmm_mf_tm5_nc.F90
+build.configure.remove.ifndef.with_tmm_ecmwf        :  tmm_mf_ecmwf_tmpp.F90 tmm_mf_ecmwf_tm5.F90 file_grib.F90 grib_table.F90
+build.configure.remove.ifndef.with_tmm_ncep         :  tmm_mf_ncep_gfs.F90 tmm_mf_ncep_cdc.F90 file_ncb.F90 file_ncg.F90
+build.configure.remove.ifndef.with_tmm_msc          :  tmm_mf_msc.F90
+build.configure.remove.ifndef.with_prism            :  tmm_mf_prism.F90
+build.configure.remove.ifndef.with_udunits          :  udunits.F90 udunits_inc.F
+!
+!build.configure.remove.ifndef.with_tendency         :  tm5_tendency.F90 tm5_tendency_eval.F90
+!build.configure.remove.ifndef.with_budgets          :  budget_global.F90
+! for proj/user_output/
+!build.configure.remove.ifndef.with_cf               :  user_output_cf.F90
+!! adjoint code:
+!build.configure.remove.ifndef.with_adj              :  adj_advectx.F90 adj_advecty.F90 adj_advectz.F90 \
+!                                                       adj_chemistry.F90 adj_emission.F90 \
+!                                                       adj_modelIntegration.F90 adj_observation_operator.F90 \
+!                                                       adj_redgridZoom.F90 adj_sources_sinks.F90 adj_test.F90 \
+!                                                       adj_tracer.F90 adj_zoom_tools.F90 \
+!                                                       adj_user_output.F90 adj_user_output_column.F90 \
+!                                                       adj_user_output_SCIAMACHY.F90 adj_user_output_station.F90
+
+!! remove if macro's are defined ?
+!build.configure.remove.ifdef.without_advection      : advectx.F90 advecty.F90 advectz.F90
+!build.configure.remove.ifdef.without_diffusion      : diffusion.F90
+build.configure.remove.ifdef.without_wet_deposition : wet_deposition.F90
+build.configure.remove.ifdef.without_dry_deposition : dry_deposition.F90
+build.configure.remove.ifdef.without_photolysis     : photolysis.i photolysis.F90 photolysis_data.F90
+!build.configure.remove.ifdef.without_emission       : emission.F90
+!build.configure.remove.ifdef.without_convection     : convection.F90
+!build.configure.remove.ifdef.without_boundary       : boundary.F90
+build.configure.remove.ifdef.without_chemistry      : chemistry.F90 adj_chemistry.F90
+
+! * compiler flags
+
+! Specify space seperated list of compiler flag groups.
+! See the implementation in 'pycasso_user_scripts/Build_FlagGroups' .
+! Two groups are added by default, and eventually openmp is added if necessary:
+!    default real8 [openmp]
+! For the actual compiler flags set by a group, see the compiler specific settings.
+!
+build.configure.flags          :  ${my.build.configure.flags}
+
+! include file to be written for Makefile:
+build.configure.flags.includefile     :  Makefile_flags
+
+! * libraries
+
+! Libraries to be included are specified with a list of keywords, e.g.:
+!    netcdf hdf5 hdf4 z jpeg gribex
+! For each library name, 2 lines should be present that specify
+! the compile and link flags (probably in the host specific rcfile)
+!
+! For TotalView with memory debugging, add the 'tv' library.
+
+! list of all supported libraries; this defines the linking order !
+build.configure.libs.all      :  netcdf4 netcdf hdf5 hdf4 sz jpeg z lapack mkl udunits ${my.linalg.lib}
+!
+! ~ default librries:
+build.configure.libs                              :
+!
+! ~ libraries to be included if a specific marcro is defined:
+build.configure.libs.ifdef.with_netcdf4           :  netcdf4
+build.configure.libs.ifdef.with_netcdf            :  netcdf
+build.configure.libs.ifdef.with_hdf5              :  hdf5     sz jpeg z
+build.configure.libs.ifdef.with_hdf4              :  hdf4     sz jpeg z
+build.configure.libs.ifdef.with_lapack            :  lapack
+! ifort does not require the '-lmkl' linker flag, just a '-mkl' on the command line suffices
+build.configure.libs.ifdef.with_mkl               :  mkl
+build.configure.libs.ifdef.with_udunits           :  udunits
+build.configure.libs.ifdef.with_essl              :  essl
+
+! * user configuration
+
+! routine 'Build_Configure' in 'pycasso_user_scripts.py' is called now;
+! use this routine to write special include files etc.
+
+! * makedep
+
+! create depencencies using the external 'makedep' program (True|False) ?
+build.configure.makedep                 :  True
+
+! include file to be written for Makefile:
+build.configure.makedep.includefile     :  Makefile_deps
+
+! dependencies are created for files matching the pattern:
+build.configure.makedep.files           :  *.[Ff]*
+
+
+!
+! make
+!
+
+! make executable (True||False) ?
+!build.make        :  False
+build.make        :  True
+
+! source directory:
+build.make.dir    :  ${build.prefix}/src
+
+! remove object and module files before compiling (True|False) ?
+! NOTE: this flag is set to 'True' automatically if
+!   the '--clean' or '-c' flag is provided to the setup script
+! NOTE: for TM the 'clean' operation is limitted to often changing files;
+!   use 'clean-all' or '--clean-all' or '-C' arguments for ALL files
+build.make.clean      : False
+build.make.clean-all  : False
+
+! make in parallel, e.g. using 'gmake -j' (True|False) ?
+! NOTE: this flag is set to 'Tru' automatically if the
+!  '-p' or '--parallel-make' option is used:
+build.make.par        : False
+
+! which executable to be build ?
+build.make.exec      : tm5.x
+
+
+! ------------------------------------------------
+! install executable and scripts
+! ------------------------------------------------
+
+! Copy files into run directory.
+! Specify a space seperated list with source files.
+! If the copy should obtain another name, append it seperated with a ':', e.g.
+!      model.x:model-myproject.x
+! Include the build directory if necessary, e.g. '${build.prefix}/src/model.x' .
+install.copy             :  ${build.prefix}/src/${build.make.exec}:${job.step.run.exe} \
+                            ${build.prefix}/bin/submit_tm5 \
+                            ${build.prefix}/bin/Makefile.rundir:Makefile
+
+! name of processed rc file to be written (original this file);
+! leave empty for not writing:
+!install.rc               :  ${my.basename}.rc
+install.rc               : ${my.basename}.${pid}.rc
+
+
+! ------------------------------------------------
+! store sources
+! ------------------------------------------------
+
+! add the name 'store' to the 'store.tasks' list to enable this!
+
+! specify how to store soure files wiht output:
+! o store from run dictory:
+sources.store.from            :
+! o target file name:
+sources.store.files           :  ${my.basename}__sources.tar
+! o filter for files to be included:
+sources.store.tarfilter       :  ${install.rc} \
+                                 build/bin/ \
+                                 build/src/Makefile* \
+                 build/src/*.[Ff]* \
+                 build/src/*.inc
+
+
+! ------------------------------------------------
+! job script
+! ------------------------------------------------
+
+! name of job in queue etc:
+job.name            :  ${my.basename}
+
+! names used for job steps:
+!job.steps           :  init run done
+! 4DVAR at NOAA only uses the run step
+job.steps           :  run
+
+! executable used by the 'run' step:
+job.step.run.exe    :  ${my.basename}.x
+
+
+! ------------------------------------------------
+! submit script
+! ------------------------------------------------
+
+! name of submit script:
+submit.script       :  submit_tm5
+
+! full submit command from rundirectory:
+submit.command      :  ./${submit.script} ./${my.basename}.x ${my.basename}.rc
+
+! try to use relative paths if possible ?
+! this will facilitate moving the complete build/run/output directory:
+submit.relpaths     :  True
+
+! submit job to : foreground | background | queue
+! might be replaced given the flags passed to the submit script
+submit.to           :  foreground
+!submit.to           :  background
+
+! options passed directly to a submission command (llsubmit, qsub, ...):
+submit.options      :
+
+! run in debugger (True|False) ?
+submit.debugger     :  False

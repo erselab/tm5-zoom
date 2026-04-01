@@ -1,0 +1,70 @@
+!--------------------------------------------------------
+! VPP mode (APRI / APOS / APOSCOV)
+!--------------------------------------------------------
+! all possible aggregation modes
+vpp.aggregation.modes   : APRI, APOS, APRICOV, APOSCOV, COV, grid, crosstracer, region
+! now values of each mode
+vpp.APRI        : T
+vpp.APOS        : T
+vpp.APRICOV     : T
+vpp.APOSCOV     : T
+! full covariance matrix, including off-diagonals
+vpp.COV         : F
+! grid totals, grids to be specified later as grid_spec.***
+vpp.grid        : T
+! cross-tracer correlations for multi-tracer runs
+vpp.crosstracer : F
+! whether to aggregate over TRANSCOM-style regions
+vpp.region      : T
+
+! whether to aggregate over rectangular regions, no longer used, so always set to zero
+vpp.n_reg_rectangular   : 0
+
+! whether to aggregate over TRANSCOM-style regions, true by default
+vpp.process_transcom_regions : T
+
+vpp.home.dir        : ${my.home}/vpp
+vpp.data.dir        : ${vpp.home.dir}/data
+vpp.scratch.dir     : ${my.scratch}/vpp
+vpp.run.dir         : ${vpp.scratch.dir}/run
+vpp.corr.dir        : ${vpp.scratch.dir}/data
+vpp.inversion.dir   : ${vpp.scratch.dir}/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/${my.project}/<Y1><m1><d1><H1>/<Y2><m2><d2><H2>
+vpp.output.dir      : ${vpp.inversion.dir}/output
+vpp.input.dir       : ${vpp.inversion.dir}/input
+vpp.region.file     : ${vpp.data.dir}/bb_postagg_1x1.nc
+vpp.agg.zoom.reg    : F
+vpp.job.template    : ${vpp.home.dir}/jb/vpp_master.jb
+vpp.nodes           : 30
+vpp.walltime        : 6:00:00
+
+! Define the times over which to aggregate
+num.rectangular.grids : 1
+grid_spec.001 : -90.,90.,90 ; -180.,180.,120 ; 2009-06-01 ; 2014-06-01
+
+! Times can be specified as 'N years, M months, P days, Q hours' etc.
+dummy_tr.vpp.time.sections  : 4
+
+dummy_tr.vpp.spinup.time.01     : 3 months
+dummy_tr.vpp.spindown.time.01   : 0 months
+dummy_tr.vpp.granularity.01     : 3 months
+
+dummy_tr.vpp.spinup.time.02     : 0 months
+dummy_tr.vpp.spindown.time.02   : 0 months
+dummy_tr.vpp.granularity.02     : 1 months
+
+dummy_tr.vpp.spinup.time.03     : 3 months
+dummy_tr.vpp.spindown.time.03   : 0 months
+dummy_tr.vpp.granularity.03     : 12 months
+
+dummy_tr.vpp.spinup.time.04     : 3 months
+dummy_tr.vpp.spindown.time.04   : 0 months
+dummy_tr.vpp.granularity.04     : 5 years
+
+! Within-tracer correlations
+
+dummy_tr.n_corr_times           : 0
+dummy_tr.corr_time_01           : 2014-09-01 2015-09-01
+dummy_tr.corr_time_02           : 2014-09-01 2014-12-01
+dummy_tr.corr_time_03           : 2014-12-01 2015-03-01
+dummy_tr.corr_time_04           : 2015-03-01 2015-06-01
+dummy_tr.corr_time_05           : 2015-06-01 2015-09-01

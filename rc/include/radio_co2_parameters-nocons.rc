@@ -1,0 +1,109 @@
+CO2_nat.categories  : 2
+
+CO2_nat.category1   : oceanic flux     ; 156.9  ; 1000.0-e ; 3.0-e-daily+7 ; 1 ; ocean
+! The '0.0' below does not matter, since the error in terrestrial flux is fixed by a fraction of the respiration
+CO2_nat.category2   : terrestrial flux ;   0.0  ;  200.0-e ; 1.0-e-daily+7 ; 1 ; land
+
+emission.CO2_nat.${my.region1}.categories   : ${CO2_nat.categories}
+emission.CO2_nat.${my.region1}.category1    : ${CO2_nat.category1}
+emission.CO2_nat.${my.region1}.category2    : ${CO2_nat.category2}
+
+#if "${my.region2}" != "" :
+emission.CO2_nat.${my.region2}.categories   : ${CO2_nat.categories}
+emission.CO2_nat.${my.region2}.category1    : ${CO2_nat.category1}
+emission.CO2_nat.${my.region2}.category2    : ${CO2_nat.category2}
+#endif
+
+#if "${my.region3}" != "" :
+emission.CO2_nat.${my.region3}.categories   : ${CO2_nat.categories}
+emission.CO2_nat.${my.region3}.category1    : ${CO2_nat.category1}
+emission.CO2_nat.${my.region3}.category2    : ${CO2_nat.category2}
+#endif
+
+CO2_ff.categories   : 1
+
+! Within a region, there is exponential decay of correlation with length 1000 km
+! Between two regions, there is zero correlation. Also, the '0.0' below does not matter,
+! because the error is proportional to the spread between three inventories.
+CO2_ff.category1    : fossil fuel     ;   0.0  ;  300.0-h ; 3.0-e-daily+7 ; 1 ; land
+
+fossil fuel.region.filename             : ${my.home}/input/ff_regions_EIA.nc
+
+emission.CO2_ff.${my.region1}.categories   : ${CO2_ff.categories}
+emission.CO2_ff.${my.region1}.category1    : ${CO2_ff.category1}
+
+#if "${my.region2}" != "" :
+emission.CO2_ff.${my.region2}.categories   : ${CO2_ff.categories}
+emission.CO2_ff.${my.region2}.category1    : ${CO2_ff.category1}
+#endif
+
+#if "${my.region3}" != "" :
+emission.CO2_ff.${my.region3}.categories   : ${CO2_ff.categories}
+emission.CO2_ff.${my.region3}.category1    : ${CO2_ff.category1}
+#endif
+
+C_D14C.categories   : 3
+
+C_D14C.category1    : nuclear production   ;  1.0 ;  100.0-e ; 1.0-e-monthly ; 0 ; land
+C_D14C.category2    : ocean disequilibrium ; 20.0 ;    2.0-r ; 3.0-e-monthly ; 1 ; ocean
+C_D14C.category3    : land disequilibrium  ; 50.0 ;    4.0-r ; 1.0-e-monthly ; 1 ; land
+
+ocean disequilibrium.region.filename    : ${my.home}/input/ocean_regions.nc
+land disequilibrium.region.filename     : ${my.home}/input/land_regions_bona_sub.nc
+
+emission.C_D14C.${my.region1}.categories   : ${C_D14C.categories}
+emission.C_D14C.${my.region1}.category1    : ${C_D14C.category1}
+emission.C_D14C.${my.region1}.category2    : ${C_D14C.category2}
+emission.C_D14C.${my.region1}.category3    : ${C_D14C.category3}
+
+#if "${my.region2}" != "" :
+emission.C_D14C.${my.region2}.categories   : ${C_D14C.categories}
+emission.C_D14C.${my.region2}.category1    : ${C_D14C.category1}
+emission.C_D14C.${my.region2}.category2    : ${C_D14C.category2}
+emission.C_D14C.${my.region2}.category3    : ${C_D14C.category3}
+#endif
+
+#if "${my.region3}" != "" :
+emission.C_D14C.${my.region3}.categories   : ${C_D14C.categories}
+emission.C_D14C.${my.region3}.category1    : ${C_D14C.category1}
+emission.C_D14C.${my.region3}.category2    : ${C_D14C.category2}
+emission.C_D14C.${my.region3}.category3    : ${C_D14C.category3}
+#endif
+
+! Apply additional constraints on emission totals
+emission.total.constraints              : 0
+
+! Apply heterogeneous scaling between flux and error for the terrestrial disequilibrium flux, the
+! idea being to give extra freedom to the boreal north
+C_D14C.land disequilibrium.sep_error                    : T
+
+emission.error.C_D14C.land disequilibrium.num_scales    : 3
+
+emission.error.C_D14C.land disequilibrium.01.maskfile   : ${vpp.data.dir}/ff_postagg_1x1.nc
+emission.error.C_D14C.land disequilibrium.01.region     : Europe
+emission.error.C_D14C.land disequilibrium.01.scale      : 1.0
+emission.error.C_D14C.land disequilibrium.01.varname    : mask
+emission.error.C_D14C.land disequilibrium.01.regionlist : REGION_NAMES
+
+emission.error.C_D14C.land disequilibrium.02.maskfile   : ${vpp.data.dir}/ff_postagg_1x1.nc
+emission.error.C_D14C.land disequilibrium.02.region     : North American Boreal
+emission.error.C_D14C.land disequilibrium.02.scale      : 1.5
+emission.error.C_D14C.land disequilibrium.02.varname    : mask
+emission.error.C_D14C.land disequilibrium.02.regionlist : REGION_NAMES
+
+emission.error.C_D14C.land disequilibrium.03.maskfile   : ${vpp.data.dir}/ff_postagg_1x1.nc
+emission.error.C_D14C.land disequilibrium.03.region     : Eurasia Boreal
+emission.error.C_D14C.land disequilibrium.03.scale      : 1.5
+emission.error.C_D14C.land disequilibrium.03.varname    : mask
+emission.error.C_D14C.land disequilibrium.03.regionlist : REGION_NAMES
+
+! Similarly, allow extra freedom to the Southern Ocean
+C_D14C.ocean disequilibrium.sep_error                    : T
+
+emission.error.C_D14C.ocean disequilibrium.num_scales    : 1
+
+emission.error.C_D14C.ocean disequilibrium.01.maskfile   : ${vpp.data.dir}/ff_postagg_1x1.nc
+emission.error.C_D14C.ocean disequilibrium.01.region     : Southern Ocean
+emission.error.C_D14C.ocean disequilibrium.01.scale      : 0.4
+emission.error.C_D14C.ocean disequilibrium.01.varname    : mask
+emission.error.C_D14C.ocean disequilibrium.01.regionlist : REGION_NAMES

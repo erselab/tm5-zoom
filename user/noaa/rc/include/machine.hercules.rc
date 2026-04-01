@@ -1,0 +1,121 @@
+! user infomation, including email addresses
+#include include/user_info.rc
+
+! compiler information
+#include include/compiler.ifort.hercules-2024.1.rc
+
+! Sender of status messages
+my.email.sender     : ${USER}@HPC.MsState.Edu
+
+! OpenMP related settings:
+#if ${par.openmp} :
+
+! threads per task:
+par.nthread         : 20
+par.maxthreads      : 80
+
+#else
+
+! single 'thread' for non-openmp runs:
+par.nthread         :  1
+
+#endif
+
+! VPP is always run over multiple nodes and threads, so define that command here
+vpp.mpirun.command  : ${mpirun.command} -np ${vpp.nodes} -perhost ${vpp.mpi.per.node}
+vpp.nthread         : ${par.maxthreads}
+vpp.mpi.per.node    : 1
+! On Orion, the environment variable I_MPI_PMI_LIBRARY has to be unset for MPI+OpenMP jobs to work with intel/2020 and impi/2020
+! Not needed for 2020.2, according to Jake Frulla
+!vpp.jobfile.prolog : unset I_MPI_PMI_LIBRARY
+
+!
+! libraries
+!
+
+! Z library (used for compression in HDF)
+compiler.lib.z.fflags         :
+compiler.lib.z.libs           : -lz
+
+! JPEG library (used for compression in HDF)
+compiler.lib.jpeg.fflags      :
+compiler.lib.jpeg.libs        : -ljpeg
+
+! SZ library (used for compression in HDF)
+compiler.lib.sz.fflags        : -I${LIBSZIP_ROOT}/include
+compiler.lib.sz.libs          : -L${LIBSZIP_ROOT}/lib -lsz
+
+! HDF4 library:
+!compiler.lib.hdf4.fflags      : -I${HDF4_ROOT}/include -I/usr/include/tirpc
+!compiler.lib.hdf4.libs        : -L${HDF4_ROOT}/lib -lmfhdf -ldf -lsz -ljpeg -lz -ltirpc
+
+! NetCDF4 library:
+compiler.lib.netcdf4.fflags   : -I${NETCDFF_ROOT}/include
+compiler.lib.netcdf4.libs     : -L${NETCDFF_ROOT}/lib -L${NETCDFC_ROOT}/lib -L${HDF5_ROOT}/lib -lnetcdff -lnetcdf -lm
+
+! HDF5 library:
+compiler.lib.hdf5.fflags      :
+compiler.lib.hdf5.libs        :
+!compiler.lib.hdf5.fflags      : -I${HDF5_ROOT}/include
+!compiler.lib.hdf5.libs        : -L${HDF5_ROOT}/include -lhdf5_fortran -lhdf5 -lpthread -lz -ldl -lm -Wl,-rpath -Wl,${HDF5_LIBRARY_DIRS}
+
+! udunits library
+compiler.lib.udunits.fflags   : -I${UDUNITS_ROOT}/include
+compiler.lib.udunits.libs     : -L${UDUNITS_ROOT}/lib -ludunits -ludport
+
+! MPI library: automatically included using 'mpi'ifort
+compiler.lib.mpi.fflags       :
+compiler.lib.mpi.libs         :
+
+! GRIB library:
+compiler.lib.grib.fflags      :
+compiler.lib.grib.libs        :
+
+! Lapack library:
+compiler.lib.lapack.fflags    :
+compiler.lib.lapack.libs      : -lblas -llapack
+
+! ESSL library
+compiler.lib.essl.fflags    :
+compiler.lib.essl.libs      : -lessl
+
+! MKL library
+! Linker line from http://software.intel.com/en-us/articles/intel-mkl-link-line-advisor
+compiler.lib.mkl.fflags     : -I${MKLROOT}/include/intel64/lp64 -qmkl
+compiler.lib.mkl.libs       : -L${MKLROOT}/lib/intel64 -lmkl_blas95_lp64 -lmkl_lapack95_lp64 -lpthread -lm -ldl
+! In our application, MKL routines are being called primarily from within an OpenMP-parallelized region, in convection.F90
+! Therefore, each call to, say, getrs, is sequential and should not try to work on multiple threads
+
+#include include/pycasso-queue-slurm-noaa-hercules.rc
+
+maker               :  gmake -j %{build.jobs}
+
+!
+! MPI runner
+!
+
+! Parallel Operating Environment (POE)
+! Common arguments:
+!   -procs procs               # number of processors
+!   -cmdfile <commandfile>
+!   -hostfile <hostfile>
+!   -labelio {yes | no}        # label standard output lines with pe id
+!
+!mpirun.command      :  srun
+mpirun.command      :  mpirun
+!mpirun.args         :  -labelio yes -procs ${par.ntask} -cmdfile ${mpirun.cmdfile} -hostfile ${mpirun.hostfile}
+
+! name of command and host files (empty for not written):
+mpirun.cmdfile      :  ${my.basename}.cmdfile
+mpirun.hostfile     :  ${my.basename}.hostfile
+
+
+!
+! debugger
+!
+
+! debugger type: totalview | idb | kdbg
+debugger                      :  totalview
+
+! command for debugger:
+debugger.command              :  totalview -searchPath=${build.sourcedir}

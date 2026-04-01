@@ -1,0 +1,4 @@
+iniconc.CT2008.input.filename       : ${my.home}/input/emissions_CO2/CT2008/mixingratio/mixingratio_1x1_%Y%m%d.nc
+iniconc.CT2010.input.filename       : ${my.home}/input/emissions_CO2/CT2010/molefractions/CT2010.molefrac_glb3x2_%Y-%m-%d.nc
+iniconc.local_optim.CT2011.filename : /archive/sbasu/concentrations/iniconc/surface_CT2011/${my.reglist}_${LEVS}/mix_%Y%m%d.nc4
+iniconc.CT2011.input.filename       : ${my.home}/input/emissions_CO2/CT2011/molefractions/CT2011.molefrac_glb3x2_%Y-%m-%d.nc

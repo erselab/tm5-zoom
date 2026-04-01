@@ -1,0 +1,3 @@
+input.station.filename              : ${my.home}/input/stationlist_radiocarbon_osse.dat
+output.station.meteo                : F
+output.station.timeseries.filename  : ${input.station.filename}

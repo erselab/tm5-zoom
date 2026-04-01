@@ -1,0 +1,37 @@
+C_D14C.emission.class               : CO2_radio
+
+C_D14C.emission.inputdir            : ${tm5.data.input.dir}/fluxes/14CO2
+C_D14C.emission.biodis.file_pattern : ${C_D14C.emission.inputdir}/casa_terdis14.1x1.%Y.nc
+C_D14C.emission.biodis.var_prefix   : casa_terdiseq2013
+C_D14C.emission.biodis.scale        : 0.8
+C_D14C.emission.nuclear.pattern     : ${C_D14C.emission.inputdir}/nuclear.1x1.2005.nc
+
+C_D14C.ocean disequilibrium.routine     : newOceDis
+C_D14C.land disequilibrium.routine      : bioDis
+C_D14C.nuclear production.routine       : nucFlux
+C_D14C.cosmogenic production.routine    : newCosmogenicProd
+C_D14C.atmospheric delta.routine        : createAtmosDel
+
+C_D14C.emission.ocedis.pattern      : ${C_D14C.emission.inputdir}/high frequency ocean/oce_only_flux1x1_%Y%m.nc
+C_D14C.emission.cosmogenic.file     : ${C_D14C.emission.inputdir}/production_mol_2000_2012_2d.sav
+! The production calculated from Masarik and Beer (2009) needs to be scaled by 1.6/2.02 to match the total number of
+! decays from the long-term oceanic carbon reservoir. John says that a further scaling of 0.9 is needed to match the
+! decadal trend at NWR. So the final scaling factor is 0.9 * (1.6/2.02) = 0.71287
+C_D14C.emission.cosmogenic.scale    : 0.71287
+
+! 0 below means spread in stratosphere according to a static definition (same layers everywhere),
+! 1 below means spread in stratosphere according to Lawrence et al (2002), which only gives the tropopause height
+! 2 means spread 50% in the stratosphere, 50% in the troposphere
+D14C.cosmogenic.vertical.profile    : 1
+
+! This is the latest production according to John Miller
+C_D14C.emission.distribution.choice : 3 ! 3 => only in stratosphere, 2 => exponential profile decaying to the ground, 1 => uniform
+
+!C_D14C.emission.dailycycle          : F
+
+atmospheric.D14C.timeseries.input   : ${my.home}/input/NWR_timeseries.nc
+atmospheric.D14C.timeseries.output  : ${input.dir}/atmospheric_Delta.nc
+cosmogenic.production.output        : ${input.dir}/cosmogenic_production.nc4
+
+atmospheric.D14C.timeseries.miller  : ${my.home}/input/nwr.co2c14.even_trend.txt
+fossil.D14C                         : -1.0 ! \Delta_fos

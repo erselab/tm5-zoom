@@ -1,0 +1,9 @@
+14CO2.emission.class                : CO2_radio
+14CO2.emission.inputdir             : ${tm5.data.input.dir}/fluxes/14CO2
+14CO2.emission.ocedis.pattern       : ocedis_mom.1x1.%Y.nc
+14CO2.emission.biodis.pattern       : casa_terdis14.1x1.%Y.nc
+14CO2.emission.nuclear.pattern      : nuclear.1x1.2005.nc
+14CO2.emission.cosmogenic.pattern   : ${14CO2.emission.inputdir}/total_atm_smooth_production.txt
+14CO2.emission.cosmogenic.timevar   : ${14CO2.emission.inputdir}/colin_prod_scalar.txt
+14CO2.emission.distribution.choice  : 3 ! 3 => only in stratosphere, 2 => exponential profile decaying to the ground, 1 => uniform
+14CO2.emission.dailycycle           : F

@@ -1,0 +1,2 @@
+output.totalcol.tstep               : 10800
+output.totalcol.filename.prefix     : column_

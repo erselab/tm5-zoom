@@ -1,0 +1,98 @@
+!
+! Settings for SLURM job manager - for details and other options: "man sbatch" or "web documentation"
+!
+queue                       : sbatch
+queue.sbatch.job_modifier   : #SBATCH
+
+! header and footer files
+queue.sbatch.discover.job.header.file : ${my.home}/user/nasa/rc/include/discover_job_header.txt
+
+! (0) passed directly (ie "as is" at the command line)
+!------------------------------------------------------------------
+! (--share or -s for example to share node(s) with other jobs)
+! add here also the long options
+queue.sbatch.submit.options  :
+!queue.sbatch.submit.options  : --share
+
+! Note that this is added to the 'submit.options' key value from the pycasso-tm5-expert.rc
+
+! (2) Options set by end user (and processed by submit_tm5_tools.py script
+!----------------------------------------------
+
+! first, list of queue options (same for each step):
+queue.sbatch.options.default    :  J ntasks t A C o e mail-type mail-user open-mode partition qos mem
+! for some job types, we might want to specify additional constraints and *not* specify some constraints
+queue.sbatch.options.vpp        :  ntasks-per-node N -ntasks -mem
+! for the 'done' step, we might want to specify the QoS to get a longer wall clock time limit
+!queue.sbatch.options.done       :  qos
+
+! partition
+queue.sbatch.option.partition      : compute
+queue.sbatch.option.partition.init : packable
+queue.sbatch.option.partition.run  : packable
+
+! quality of service
+queue.sbatch.option.qos      : allnccs
+queue.sbatch.option.qos.init : deflt_pk
+queue.sbatch.option.qos.run  : deflt_pk
+
+! job name:
+queue.sbatch.option.J       : ${job.name}
+
+! number of nodes
+queue.sbatch.option.ntasks     : ${par.nthread}
+queue.sbatch.option.ntasks.dep : ${par.workers}
+queue.sbatch.option.ntasks.done: ${par.maxthreads}
+
+! account
+queue.sbatch.option.A   : ${discover.account}
+
+! default time, number of nodes, etc.
+queue.sbatch.option.t   : 0:15:00
+
+! processor type
+queue.sbatch.option.C         : ${queue.cpu.model}
+queue.sbatch.option.C.vpp     : ${vpp.cpu.model}
+! for some job steps, we may need more memory, so explicitly run on Milan
+queue.sbatch.option.C.rsvd_mc : mil
+
+! QoS, specifes the maximum time limit and jobs/user (we might want to specify 'long' for the done step)
+!queue.sbatch.option.qos.done    : long
+
+! When to send email
+queue.sbatch.option.mail-type       : FAIL
+
+! Who to email
+queue.sbatch.option.mail-user   : ${my.email}
+
+! Whether to append to output/error files, or truncate them for a new job
+queue.sbatch.option.open-mode   : truncate
+
+! ensure correct environment for init step
+queue.sbatch.option.t.init   : 2:00:00
+
+! ensure correct environment for done step
+queue.sbatch.option.t.done   : 12:00:00
+
+! ensure correct environment for run step
+queue.sbatch.option.t.run    : 8:00:00
+
+! run options specific to vpp
+queue.sbatch.option.J.vpp    : vpp-${my.project}
+queue.sbatch.option.t.vpp    : ${vpp.walltime}
+queue.sbatch.option.N.vpp    : ${vpp.nodes}
+queue.sbatch.option.ntasks-per-node.vpp : 1
+
+! Options for RSVD parallel step
+queue.sbatch.option.t.rsvd      : 7:00:00
+queue.sbatch.option.t.rsvd_mc   : 3:00:00
+
+! Calculation of departures is fast, and when it's not we will specify the wall clock time on the command line
+queue.sbatch.option.t.dep   : 00:30:00
+
+! Memory requirements are generally the same for all steps
+queue.sbatch.option.mem : 40G
+! The done step does not share nodes, so can have higher memory footprint
+queue.sbatch.option.mem.done : 160G
+! The departure step also doesn't share nodes because parallel calculation of satellite departures takes a lot of memory
+queue.sbatch.option.mem.dep : 480G

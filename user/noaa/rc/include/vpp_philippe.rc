@@ -1,0 +1,56 @@
+! For Philippe Hahne's experiment, the simulations start on 2009-06-01 and end on 2012-09-01. Therefore, we can make monthly,
+! seasonal and annual totals.
+vpp.home.dir        : ${my.home}/vpp
+vpp.data.dir        : ${vpp.home.dir}/data
+vpp.scratch.dir     : ${my.scratch}/vpp
+vpp.run.dir         : ${vpp.scratch.dir}/run
+vpp.corr.dir        : ${vpp.scratch.dir}/data
+vpp.inversion.dir   : ${vpp.scratch.dir}/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/${my.project}/<Y1><m1><d1><H1>/<Y2><m2><d2><H2>
+vpp.output.dir      : ${vpp.inversion.dir}/output
+vpp.input.dir       : ${vpp.inversion.dir}/input
+vpp.region.file     : ${vpp.data.dir}/bb_postagg_1x1.nc
+vpp.rc.file         : ${vpp.home.dir}/rc/vpp_co2.rc
+vpp.skeleton.file   : ${vpp.home.dir}/rc/vpp_co2_skeleton.rc
+vpp.agg.zoom.reg    : F
+vpp.job.template    : ${vpp.home.dir}/jb/vpp_master.jb
+vpp.nodes           : 30
+vpp.walltime        : 2:00:00
+
+! Define the times over which to aggregate
+! Times can be specified as 'N years, M months, P days, Q hours' etc.
+CO2.vpp.time.sections       : 4
+
+CO2.vpp.spinup.time.01      : 0 days ! starts from 1-6-09
+CO2.vpp.spindown.time.01    : 0 months ! aggregate up to 1-9-12
+CO2.vpp.granularity.01      : 1 months
+
+CO2.vpp.spinup.time.02      : 0 days
+CO2.vpp.spindown.time.02    : 0 months
+CO2.vpp.granularity.02      : 3 months
+
+CO2.vpp.spinup.time.03      : 0 days
+CO2.vpp.spindown.time.03    : 3 months
+CO2.vpp.granularity.03      : 12 months
+
+CO2.vpp.spinup.time.04      : 7 months
+CO2.vpp.spindown.time.04    : 8 months
+CO2.vpp.granularity.04      : 12 months
+
+! Within-tracer correlations
+
+CO2.n_corr_times            : 15
+CO2.corr_time_01            : 2010-01-01 2011-01-01
+CO2.corr_time_02            : 2011-01-01 2012-01-01
+CO2.corr_time_03            : 2009-06-01 2009-09-01
+CO2.corr_time_04            : 2009-09-01 2009-12-01
+CO2.corr_time_05            : 2009-12-01 2010-03-01
+CO2.corr_time_06            : 2010-03-01 2010-06-01
+CO2.corr_time_07            : 2010-06-01 2010-09-01
+CO2.corr_time_08            : 2010-09-01 2010-12-01
+CO2.corr_time_09            : 2010-12-01 2011-03-01
+CO2.corr_time_10            : 2011-03-01 2011-06-01
+CO2.corr_time_11            : 2011-06-01 2011-09-01
+CO2.corr_time_12            : 2011-09-01 2011-12-01
+CO2.corr_time_13            : 2011-12-01 2012-03-01
+CO2.corr_time_14            : 2012-03-01 2012-06-01
+CO2.corr_time_15            : 2012-06-01 2012-09-01

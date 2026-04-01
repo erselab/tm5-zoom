@@ -1,0 +1,8 @@
+dummy_tr.obs.point.class                : dummyPoint
+dummy_tr.departures.point.class		: dummyPoint
+my.postprocess.class                    : Postprocess
+point.dummy_tracer.sampling.strategy    : 3
+point.dummy_tracer.lower.concentration  : 100.0
+point.dummy_tracer.upper.concentration  : 200.0
+point.dummy_tracer.maximum.error        : 5.0
+point.dummy_tracer.topo.database        : ${my.home}/input/gtopo30_025x025.nc

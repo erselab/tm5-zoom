@@ -1,0 +1,4 @@
+output.flux1x1.filename.prefix      : flux1x1_
+output.flux1x1.tstep                : 10800
+! To get 3D fluxes, set the following to T, or uncomment it. By default, it is F.
+!output.flux1x1.3d                   : T

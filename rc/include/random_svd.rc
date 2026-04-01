@@ -1,0 +1,9 @@
+my.optimizer.class                      : Random_SVD
+optimize.optimizedstate                 : optimized_state.nc4
+archive.other.output.files		: lambda.nc
+optimize.communication.file             : relevant_matrices.nc
+correlation.inputdir                    : ${tm5.data.input.dir}/correlation_matrices
+optimize.postprocess                    : T
+optimize.monitor.outputs                : T
+optimize.monitor.output.list            : satellite point station.timeseries
+topo.database                           : ${my.home}/input/gtopo30_025x025.nc

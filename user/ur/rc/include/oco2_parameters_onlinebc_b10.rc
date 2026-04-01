@@ -1,0 +1,49 @@
+CO2.obs.sat.class                           : OCO2_and_TCCON
+CO2.departures.sat.class                    : OCO2_optim_BC_with_AK_correction_v10
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+! No need to summarize OCO2 obs in aggregated_obs.nc4 because the daily summary files will do that
+output.satellite.summarize.instr.excl       : ${CO2.OCO2.instrument.group}
+
+satellite.summary.daily.file.prefix         : TM5-4DVAR.vCy3-1.4.histo_inputs.
+satellite.CO2.daily.summary.files           : T
+satellite.CO2.daily.summary.instruments     : OCO2
+
+parameter.scratch.filename                  : parameter_current.nc
+adjoint.parameter.filename                  : adj_parameter_current.nc
+parameter.apri.filename                     : ${output.satellite.output.directory}/parameter_apri.nc
+CO2.optimize.sat.bias.parameter             : ${CO2.OCO2.optim.bias_param}
+CO2.sat.bias.num_params			    : 10
+
+output.satellite.meteo.CO2                  : F
+sat.CO2.only.obs.error                      : F
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+
+! We want to include OCO2 and TCCON soundings, without re-coding everything. So we need to specify the names of
+! the classes that can process OCO2 and TCCON obs.
+CO2.sat.instruments                         : OCO2
+CO2.obs.OCO2.class                          : OCO2_b10_AK_correction
+!CO2.dep.OCO2.class			    : OCO2_optim_BC_with_AK_correction_v10
+CO2.OCO2.optim.bias_param                   : T
+satellite.OCO2.CO2.error.inflate	    : T
+#include include/oco2_parameters_b10_include.rc
+
+CO2.OCO2.avg_kernel.correction.file_patt    : ${tm5.data.input.dir}/observations/satellite/OCO-2/Retrievals/NASA/lite_files/v10r/ak_correction_xco2/ak_correction_%Y%m%d.nc
+
+satellite.CO2.OCO2.agg_file.aux_vars.departure : bias_correction
+
+! For testing the bias correction, we will add a known bias to the input files
+CO2.OCO2.land nadir.added_offset   : 1.6
+CO2.OCO2.land nadir.added_scale	   : 1.005
+CO2.OCO2.land nadir.added_bias	   : dpfrac,0.8 co2_grad_del,-0.05 
+CO2.OCO2.land glint.added_offset   : 1.6
+CO2.OCO2.land glint.added_scale    : 1.005
+CO2.OCO2.land glint.added_bias     : dpfrac,0.8	co2_grad_del,-0.05 
+CO2.OCO2.ocean glint.added_offset  : -1.0
+CO2.OCO2.ocean glint.added_scale   : 0.995
+CO2.OCO2.ocean glint.added_bias	   : dp_sco2,0.2
+!CO2.obs.OCO2.class		   : OCO2_test_biascorrection

@@ -1,0 +1,36 @@
+CO2.obs.sat.class                               : RemoTeC_2_1fluo
+CO2.departures.sat.class                        : RemoTeC_2_1fluo
+CO2.optimize.sat.bias.parameter                 : F
+
+#if "${remotec.CO2.include.fluorescence}" == "T"
+satellite.GOSAT.SRON.CO2.data.folder            : ${tm5.data.input.dir}/observations/GOSAT/SRON/V2.11fluo/FP_WITH_FLUO
+#else
+satellite.GOSAT.SRON.CO2.data.folder            : ${tm5.data.input.dir}/observations/GOSAT/SRON/V2.11fluo/FP_BASERUN
+#endif
+
+satellite.GOSAT.SRON.CO2.inputfile.pattern      : %Y/%m/%Y_%m_%d_RemoTeC-GOSAT.nc
+satellite.GOSAT.SRON.CO2.errors.inflate         : T
+satellite.GOSAT.SRON.CO2.binning.time           : 2700.0
+satellite.GOSAT.SRON.CO2.binning.length         : 280.0
+satellite.GOSAT.SRON.CO2.posterior.filters      : T
+! Do we copy over fields such as L1B_NAME and ACOSID that uniquely identify each sounding?
+satellite.GOSAT.SRON.CO2.unique.id              : T
+! sampling strategy
+! 2 for instantaneous, 3 for symmetric
+satellite.GOSAT.SRON.CO2.sampling.strategy      : 3
+
+! The key below controls whether we read the bias-corrected XCO2 or the uncorrected XCO2
+#if "${satellite.GOSAT.SRON.CO2.read.biascorr}" == "T"
+satellite.GOSAT.SRON.CO2.varname                : X_COLUMN_BIASCOR
+#else
+satellite.GOSAT.SRON.CO2.varname                : X_COLUMN
+#endif
+
+output.satellite.meteo.CO2                      : F
+sat.CO2.only.obs.error                          : T
+CO2.satellite.unassimilate.mdm                  : 1e+30 ! ppm
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period                   : d
+output.satellite.errors                         : neighbors
+output.satellite.interpolation                  : 3

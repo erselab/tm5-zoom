@@ -1,0 +1,35 @@
+CH4.obs.sat.class : TROPOMI
+CD13C.obs.sat.class : NoSatObs_d13C
+
+CH4.departures.sat.class : TROPOMI_F2PY
+CD13C.departures.sat.class : NoSatObs_d13C
+
+satellite.TROPOMI.CH4.sampling.strategy : 3
+CH4.satellite.unassimilate.mdm : 1.0E30
+CH4.TROPOMI.instrument.group : 12
+CH4.TROPOMI.daily.file_pattern : ${tm5.data.input.dir}/observations/satellite/TROPOMI/GSFC/%Y/tropomi_ch4_s5p.%Y%m%d.nc
+TROPOMI.CH4.qa_value.min : 0.5
+TROPOMI.CH4.surfaces.excluded : land+snow_or_ice
+TROPOMI.CH4.restrict_by.variables : latitude longitude
+TROPOMI.CH4.restrict.latitude.min : -85.0
+TROPOMI.CH4.restrict.latitude.max : 85.0
+TROPOMI.CH4.restrict.longitude.min : -180.0
+TROPOMI.CH4.restrict.longitude.max : 180.0
+
+satellite.CH4.daily.summary.files             : T
+satellite.daily.summary.species               : CH4
+satellite.CH4.daily.summary.instruments       : TROPOMI
+satellite.CH4.TROPOMI.agg_file.aux_vars.input : surface_type sounding_id original_errors
+satellite.CH4.TROPOMI.xgas_var                : methane_mixing_ratio_bias_corrected
+satellite.CH4.TROPOMI.xgas_error_var          : methane_mixing_ratio_precision
+
+CH4.TROPOMI.error.inflate : T
+CH4.TROPOMI.error.binning.time : 1800
+CH4.TROPOMI.error.binning.length : 100
+CH4.TROPOMI.err_inflate.floor : 1.0
+
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+output.satellite.meteo.CH4                  : F
+output.satellite.meteo.CD13C                : F

@@ -1,0 +1,6 @@
+dummy_tr.emission.class         : dummy_Emissions
+dummy_tr.topo_file              : ${my.home}/input/gtopo30_025x025.nc
+dummy_tr.monthly.emis.amplitude : 0.1
+dummy_tr.weekly.emis.amplitude  : 0.5
+dummy_tr.3daily.emis.amplitude  : 1.0
+dummy_tr.emission.dailycycle    : F

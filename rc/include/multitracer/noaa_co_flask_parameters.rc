@@ -1,0 +1,7 @@
+!my.instrument.point                 : NOAA_CO ! from PointObs.py
+CO.obs.point.class                  : NOAA_CO ! from Observations.py
+CO.departures.point.class           : NOAA_CO
+!my.postprocess.class                : Postprocess_NOAA_CO
+point.noaa.co.data.folder           : ${tm5.data.input.dir}/observations/Observations_CO_NOAA/surface
+point.noaa.co.station.list          : ${input.dir}/stationlist_NOAA_CO.dat
+point.noaa.co.sampling.strategy     : 3

@@ -1,0 +1,228 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+import os, sys
+sys.dont_write_bytecode = True
+
+this_file_dir = os.path.dirname(os.path.realpath(__file__))
+base_script_path = os.path.join(this_file_dir, '..', '..', '..', 'base', 'scripts')
+sys.path.append(base_script_path)
+
+from job_utils import CommonJobOps, LogFile, logging, InterruptHandler
+
+import subprocess, rc, time
+
+from datetime import datetime
+
+class SLURM_Utils(LogFile):
+
+    def __init__(self):
+        self.SLURM_OK = 0
+        self.SLURM_INVALID_JOBID = 1
+        self.squeue_fields = ['name:40', 'statecompact:3', 'starttime:30', 'submittime:30', 'timeleft:20', 'timeused:20']
+        self.squeue_command = ['squeue', '-h', '-O', ','.join(self.squeue_fields)]
+
+    def parseJobInfo(self, job_id):
+        # Given a job ID, return info about the job
+        squeue_cmd = self.squeue_command + ['-j', '%s'%job_id]
+        p = subprocess.Popen(squeue_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        out_string, err_string = p.communicate()
+
+        if p.returncode != self.SLURM_OK:
+            logging.error('Error querying job %s'%job_id)
+            raise RuntimeError
+
+        ret_dict = {}
+        for field_name_width in self.squeue_fields:
+            field_name, field_width = field_name_width.split(':')
+            field_width = int(field_width)
+            atom = out_string[:field_width].strip()
+            ret_dict[field_name] = atom
+            out_string = out_string[field_width:]
+
+        # Now convert to datetime objects and timedelta objects
+        ret_dict['submittime'] = datetime.strptime(ret_dict['submittime'], '%Y-%m-%dT%H:%M:%S')
+        try:
+            ret_dict['starttime'] = datetime.strptime(ret_dict['starttime'], '%Y-%m-%dT%H:%M:%S')
+            ret_dict['queuetime'] = ret_dict['starttime'] - ret_dict['submittime']
+        except ValueError:
+            ret_dict['queuetime'] = datetime.now() - ret_dict['submittime']
+
+        dt = ret_dict['timeleft'].split('-')
+        if len(dt) > 1:
+            days = int(dt[0])
+        else:
+            days = 0
+        atoms = dt[-1].split(':')
+        if len(atoms) > 2:
+            hh = int(atoms[0])
+            mm = int(atoms[1])
+            ss = int(atoms[2])
+        else:
+            hh = 0
+            mm = int(atoms[0])
+            ss = int(atoms[1])
+        ret_dict['timeleft'] = timedelta(days=days, hours=hh, minutes=mm, seconds=ss)
+
+        dt = ret_dict['timeused'].split('-')
+        if len(dt) > 1:
+            days = int(dt[0])
+        else:
+            days = 0
+        atoms = dt[-1].split(':')
+        if len(atoms) > 2:
+            hh = int(atoms[0])
+            mm = int(atoms[1])
+            ss = int(atoms[2])
+        else:
+            hh = 0
+            mm = int(atoms[0])
+            ss = int(atoms[1])
+        ret_dict['timeused'] = timedelta(days=days, hours=hh, minutes=mm, seconds=ss)
+
+        return ret_dict
+
+    def deleteJob(self, job_id):
+        p = subprocess.Popen(['scancel', job_id], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        out_string, err_string = p.communicate()
+        if p.returncode != self.SLURM_OK:
+            logging.error('Error deleting job %s'%job_id)
+            return False
+        else:
+            return True
+
+    def jobExists(self, job_id):
+        p = subprocess.Popen(['squeue', '-j', job_id], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        out_string, err_string = p.communicate()
+
+        if p.returncode == self.SLURM_OK:
+            slurm_ok = True
+        elif p.returncode == self.SLURM_INVALID_JOBID:
+            slurm_ok = False
+        else:
+            logging.error('squeue returned error code %i on job %s, do not know what that means'%(p.returncode, job_id))
+            slurm_ok = False
+
+        return slurm_ok
+
+    def getQueueTime(self, job_id):
+        job_dict = self.parseJobInfo(job_id)
+        return job_dict['queuetime']
+
+    def getRunTime(self, job_id):
+        job_dict = self.parseJobInfo(job_id)
+        return job_dict['timeused']
+
+class Sbatch(SLURM_Utils, CommonJobOps):
+
+    def __init__(self, rc_file, start_time, end_time, subdir_tag=''):
+        SLURM_Utils.__init__(self)
+        self.rcf = rc.RcFile(rc_file)
+        self.start_time = start_time
+        self.end_time = end_time
+        self.subdir_tag = subdir_tag
+        self.substituteTimes()
+        self.rcf.replace('output.dir', self.putTag(self.rcf.get('output.dir'), False))
+        self.rcf.replace('PyShell.em.filename', self.putTag(self.rcf.get('PyShell.em.filename'), True))
+        # Add a log file
+        output_dir = self.rcf.get('output.dir')
+        if not os.path.isdir(output_dir):
+            os.makedirs(output_dir)
+        logfile_name = os.path.join(output_dir, 'tm5var4d.log')
+        self.setLogFile(logfile_name)
+        self.job_submit_cmd = self.rcf.get('queue')
+        self.job_modifier = self.rcf.get('queue.%s.job_modifier'%self.job_submit_cmd)
+
+    def emailRecipient(self):
+        return self.rcf.get('queue.%s.option.mail-user'%self.job_submit_cmd).split(',')
+
+    def makeJobScript(self, run_mode, cmd_line, iter_num=0, **kwargs):
+        # run_mode should be 'adj' or 'fwd' or 'done'
+        if run_mode in ['fwd', 'adj']:
+            run_step = 'run'
+        elif run_mode in ['done']:
+            run_step = 'done'
+        elif run_mode in ['restart', 'setup']:
+            run_step = 'init'
+        else:
+            logging.error('Invalid run_mode passed to makeJobScript : %s'%run_mode)
+            raise
+
+        qcmd = self.job_submit_cmd # 'sbatch'
+        job_mod = self.job_modifier # '#SBATCH'
+
+        # First put the standard output and error files in the output folder
+        stdout_file = os.path.join(self.rcf.get('output.dir'), 'jb', 'stdout.%03i.%s'%(iter_num, run_mode))
+        self.rcf.replace_add('queue.%s.option.o'%qcmd, stdout_file)
+        stderr_file = os.path.join(self.rcf.get('output.dir'), 'jb', 'stderr.%03i.%s'%(iter_num, run_mode))
+        self.rcf.replace_add('queue.%s.option.e'%qcmd, stderr_file)
+
+        # Delete the log files, if they exist
+        if os.path.exists(stdout_file):
+            os.remove(stdout_file)
+        if os.path.exists(stderr_file):
+            os.remove(stderr_file)
+
+        # Now give the job a good name. I will make a name 'tracer-zoom-project_name-run_mode'.
+        self.rcf.replace_add('queue.%s.option.J.%s'%(qcmd, run_step), '%s-%s-%s-%s-%i'%\
+            (self.rcf.get('my.tracer.name'), self.rcf.get('my.zoom'), self.rcf.get('my.project'), run_mode, iter_num))
+
+        job_lines = ['#!/bin/bash --login\n\n']
+
+        # Get a list of all options. For each option, check whether this option is defined specifically for this
+        # run step. If not, then fill the option in from the generic list.
+        # First a list of all options, currently 'J N p t A o e'
+        all_options = self.rcf.get('queue.%s.options.default'%qcmd).split()
+        # Now a list of options for this specific run step
+        run_step_options = self.rcf.get('queue.%s.options.%s'%(qcmd, run_step), default='').split()
+        for step_option in run_step_options:
+            if not step_option in all_options:
+                all_options.append(step_option)
+
+        # The argument kwargs may contain a sequence of key=value pairs to override the SLURM arguments specified
+        # in the rc file. For example, say the rc file contains the specification 'queue.sbatch.option.A : co2'. Normally,
+        # this would result in a '#SBATCH -A co2' line in the job file. However, if we pass 'A=ch4' in kwargs, then the
+        # job file will have '#SBATCH -A ch4' instead.
+        for option in all_options:
+            opt_key = 'queue.%s.option.%s.%s'%(qcmd, option, run_step)
+            if not self.rcf.has_key(opt_key):
+                opt_key = 'queue.%s.option.%s'%(qcmd, option)
+            opt_string = self.rcf.get(opt_key)
+
+            if option in kwargs:
+                opt_string = kwargs[option]
+
+            # need to distinguish between a long option and a short option
+            if len(option) == 1:
+                job_lines.append('%s -%s %s\n'%(job_mod, option, opt_string))
+            else:
+                job_lines.append('%s --%s=%s\n'%(job_mod, option, opt_string))
+
+        job_lines.append('\n')
+        job_lines.append('%s\n'%cmd_line)
+        return job_lines
+
+    def submitJob(self, job_command, t_sleep=60, num_tries=10):
+
+        job_submitted = False
+        i_try = 0
+        while (not job_submitted) and (i_try <= num_tries):
+            p = subprocess.Popen(job_command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            out_string, err_string = p.communicate()
+            i_try = i_try + 1
+            if p.returncode == self.SLURM_OK:
+                job_submitted = True
+            else:
+                logging.error('sbatch failed with error :: %s'%err_string.strip())
+                time.sleep(t_sleep)
+
+        if job_submitted:
+            job_id = out_string.strip().split()[-1] # out_string will be something like 'Submitted batch job 1818625'
+            logging.debug('Job ID : %s'%job_id)
+            self.submitted_jobid = job_id
+
+        return job_submitted
+
+# Define aliases to import from other scripts
+JobUtils = SLURM_Utils
+JobSub = Sbatch

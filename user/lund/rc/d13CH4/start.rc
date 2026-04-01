@@ -1,0 +1,23 @@
+! starting fields
+!  1  coldstart with initial fields set to 0
+!  2  coldstart with initial fields computed
+!       in sr trace1 in sources_sinks...
+!  3  coldstart with initial
+!       fields read from model output (save file)
+!  4  coldstart with initial
+!       fields read from model output stored
+!       in mixing ratio (no slopes).
+!  5  coldstart with initial
+!       fields read from an mmix output file
+!       in mixing ratio (no slopes, missing field set to zero)
+!
+istart  : 2
+start.2.iniconc_from_file : T
+start.2.iniconcfile       : /home/gmonteil/input/start/base_20140531.nc4
+!ini_spinup_${my.zoom}.nc4
+!start.2.iniconcfile.CH4       : ${my.input.dir}/start/mix_spinup.nc4
+!start.2.iniconcfile.C13CH4       : ${my.input.dir}/start/mix_spinup.nc4
+
+! If istart=2 and start.2.iniconc_from_file=F, set the initial uniform mixing ratio
+start.2.iniconc.CH4 : 1750.0
+start.2.iniconc.C13CH4 : 18.53

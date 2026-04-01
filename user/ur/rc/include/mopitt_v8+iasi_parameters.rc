@@ -1,0 +1,22 @@
+CO.obs.sat.class                        : IASI_and_MOPITT
+CO.departures.sat.class                 : IASI_and_MOPITT
+
+CO.sat.instruments                      : MOPITT IASI
+CO.obs.MOPITT.class                     : MOPITT_V8
+CO.dep.MOPITT.class                     : MOPITT_V8
+CO.obs.IASI.class                       : IASI
+CO.dep.IASI.class                       : IASI
+
+CO.optimize.sat.bias.parameter          : F
+CO.sat.bias.num_params                  : 0
+
+output.satellite.meteo.CO               : T
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+! These must be the same for all instruments for one tracer
+output.satellite.split.period                   : d
+output.satellite.errors                         : 2d
+output.satellite.interpolation                  : 3
+
+#include mopitt_v8_parameters_include.rc
+#include iasi_parameters_include.rc

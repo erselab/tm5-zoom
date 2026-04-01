@@ -1,0 +1,30 @@
+! Since the multitracer VPP requires a different code, the line below points to
+! base/branches/var4d-mt/vpp
+vpp.home.dir        : ${my.home}/${my.tm5.base}/mpivpp
+vpp.data.dir        : ${vpp.home.dir}/data
+vpp.scratch.dir     : ${my.scratch}/vpp
+vpp.run.dir         : ${vpp.scratch.dir}/run
+vpp.corr.dir        : ${vpp.scratch.dir}/data
+vpp.output.dir      : ${vpp.scratch.dir}/output
+vpp.input.dir       : ${vpp.scratch.dir}/input
+vpp.rc.file         : ${vpp.home.dir}/rc/vpp_amdar.rc
+vpp.skeleton.file   : ${vpp.home.dir}/rc/vpp_amdar_skeleton.rc
+vpp.archive.dir     : ${archive.directory}/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/<Y1><m1><d1><H1>/<Y2><m2><d2><H2>/${my.project}
+vpp.agg.zoom.reg    : F
+vpp.job.template    : ${vpp.home.dir}/vpp_master.jb
+
+! Define the times over which to aggregate
+! Times can be specified as 'N years, M months, P days, Q hours' etc.
+CO2.vpp.time.sections       : 3
+
+CO2.vpp.spinup.time.01      : 181 days ! from 4-7-09 to 1-1-10
+CO2.vpp.spindown.time.01    : 3 months
+CO2.vpp.granularity.01      : 1 months
+
+CO2.vpp.spinup.time.02      : 59 days ! from 4-7-09 to 1-9-09
+CO2.vpp.spindown.time.02    : 1 months
+CO2.vpp.granularity.02      : 3 months
+
+CO2.vpp.spinup.time.03      : 181 days
+CO2.vpp.spindown.time.03    : 3 months
+CO2.vpp.granularity.03      : 12 months

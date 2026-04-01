@@ -1,0 +1,34 @@
+CO2.emission.class : CO2_Emissions
+
+! MiCASA file patterns
+MiCASA.CO2.3hourly.pattern : ${tm5.data.input.dir}/fluxes/CO2/MiCASA/v1/netcdf-0.5deg/3hrly/%Y/%m/MiCASA_v1_flux_x720_y360_3hrly_%Y%m%d.nc4
+MiCASA.CO2.daily.pattern   : ${tm5.data.input.dir}/fluxes/CO2/MiCASA/v1/netcdf-0.5deg/daily/%Y/%m/MiCASA_v1_flux_x720_y360_daily_%Y%m%d.nc4
+MiCASA.CO2.monthly.pattern : ${tm5.data.input.dir}/fluxes/CO2/MiCASA/v1/netcdf-0.5deg/monthly/%Y/MiCASA_v1_flux_x720_y360_monthly_%Y%m.nc4
+
+! Oceanic flux
+CO2.oceanic flux.routine : AOML_ocean
+CO2.oceanic flux.dailycycle : F
+CO2.AOML.file_pattern : ${tm5.data.input.dir}/fluxes/CO2/Ocean/wanninkhof/converted/aoml23_v1_x360_y180_monthly_%Y.nc4
+
+! NEE
+CO2.NEE.routine : MiCASA_NEE
+CO2.NEE.source.resolution.temporal : 10800
+CO2.NEE.dailycycle : T
+CO2.NEE.sep_error : T
+CO2.NEE.error.routine : MiCASA_FluxSum
+CO2.NEE.error.proxy : Rh
+CO2.NEE.error.proxy.factor : 0.5
+
+! Fossil fuel
+CO2.fossil fuel.routine : readFossil_regridded_ODIAC
+CO2.fossil fuel.source.resolution.temporal : 3600
+emission.CO2.regridded.odiac.patt : ${tm5.data.input.dir}/fluxes/CO2/FF/ODIAC/2023/distrib/%Y/%m/fossil_fuel_1x1_%Y%m%d.nc
+CO2.fossil fuel.dailycycle : T
+
+! Biomass burning
+CO2.biomass burning.routine : MiCASA_burn
+!CO2.biomass burning.source.resolution.temporal : 86400
+CO2.biomass burning.dailycycle : F
+
+CO2.dailycycle.prefix               : CO2_dailyCycle_
+CO2.dailycycle.type                 : 1

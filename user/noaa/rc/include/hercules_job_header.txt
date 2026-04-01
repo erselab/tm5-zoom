@@ -1,0 +1,7 @@
+module load intel-oneapi-mpi/2021.7.1
+
+# show job configuration
+scontrol show job ${SLURM_JOBID}
+
+# show MPI info, if we use MPI
+export I_MPI_DEBUG=50

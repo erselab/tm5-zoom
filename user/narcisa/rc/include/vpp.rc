@@ -1,0 +1,78 @@
+vpp.home.dir        : ${my.home}/vpp
+vpp.data.dir        : ${vpp.home.dir}/data
+vpp.scratch.dir     : ${my.scratch}/vpp
+vpp.run.dir         : ${vpp.scratch.dir}/run
+vpp.corr.dir        : ${vpp.scratch.dir}/data
+vpp.inversion.dir   : ${vpp.scratch.dir}/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/${my.project}/<Y1><m1><d1><H1>/<Y2><m2><d2><H2>
+vpp.output.dir      : ${vpp.inversion.dir}/output
+vpp.input.dir       : ${vpp.inversion.dir}/input
+vpp.rc.file         : ${vpp.home.dir}/rc/vpp_co2.rc
+vpp.skeleton.file   : ${vpp.home.dir}/rc/vpp_co2_skeleton.rc
+vpp.archive.dir     : ${archive.directory}/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/<Y1><m1><d1><H1>/<Y2><m2><d2><H2>/${my.project}
+vpp.agg.zoom.reg    : F
+vpp.job.template    : ${vpp.home.dir}/jb/vpp_master.jb
+vpp.nodes           : 30
+vpp.walltime        : 2:00:00
+
+! Define the times over which to aggregate
+! Times can be specified as 'N years, M months, P days, Q hours' etc.
+CO2_nat.vpp.time.sections       : 3
+
+CO2_nat.vpp.spinup.time.01      : 181 days ! from 4-7-09 to 1-1-10
+CO2_nat.vpp.spindown.time.01    : 3 months
+CO2_nat.vpp.granularity.01      : 1 months
+
+CO2_nat.vpp.spinup.time.02      : 59 days ! from 4-7-09 to 1-9-09
+CO2_nat.vpp.spindown.time.02    : 1 months
+CO2_nat.vpp.granularity.02      : 3 months
+
+CO2_nat.vpp.spinup.time.03      : 181 days
+CO2_nat.vpp.spindown.time.03    : 3 months
+CO2_nat.vpp.granularity.03      : 12 months
+
+CO2_ff.vpp.time.sections        : 3
+
+CO2_ff.vpp.spinup.time.01      : 181 days ! from 4-7-09 to 1-1-10
+CO2_ff.vpp.spindown.time.01    : 3 months
+CO2_ff.vpp.granularity.01      : 1 months
+
+CO2_ff.vpp.spinup.time.02      : 59 days ! from 4-7-09 to 1-9-09
+CO2_ff.vpp.spindown.time.02    : 1 months
+CO2_ff.vpp.granularity.02      : 3 months
+
+CO2_ff.vpp.spinup.time.03      : 181 days
+CO2_ff.vpp.spindown.time.03    : 3 months
+CO2_ff.vpp.granularity.03      : 12 months
+
+C_D14C.vpp.time.sections        : 2
+
+C_D14C.vpp.spinup.time.01       : 59 days ! from 4-7-09 to 1-9-09
+C_D14C.vpp.spindown.time.01     : 1 months
+C_D14C.vpp.granularity.01       : 3 months
+
+C_D14C.vpp.spinup.time.02       : 181 days ! from 4-7-09 to 1-1-10
+C_D14C.vpp.spindown.time.02     : 3 months
+C_D14C.vpp.granularity.02       : 12 months
+
+vpp.crosstrac.time.sections     : 2
+
+vpp.crosstrac.spinup.time.01    : 59 days ! from 4-7-09 to 1-9-09
+vpp.crosstrac.spindown.time.01  : 1 months
+vpp.crosstrac.granularity.01    : 3 months
+
+vpp.crosstrac.spinup.time.02    : 181 days ! from 4-7-09 to 1-1-10
+vpp.crosstrac.spindown.time.02  : 3 months
+vpp.crosstrac.granularity.02    : 12 months
+
+! Within-tracer correlations
+
+CO2_nat.n_corr_times            : 3
+CO2_nat.corr_time_01            : 2009-12-01 2010-03-01
+CO2_nat.corr_time_02            : 2010-06-01 2010-09-01
+CO2_nat.corr_time_03            : 2010-12-01 2011-03-01
+
+CO2_ff.n_corr_times             : 1
+CO2_ff.corr_time_01             : 2010-01-01 2011-01-01
+
+C_D14C.n_corr_times             : 1
+C_D14C.corr_time_01             : 2010-01-01 2011-01-01

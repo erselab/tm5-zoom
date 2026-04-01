@@ -1,0 +1,54 @@
+! Obspack data
+CO2.obspack.root                    : /work2/noaa/co2/input/co2_obs/obspacks_modified
+CO2.obspack.versions                : obspack_co2_1_GLOBALVIEWplus_v6.1_2021-03-01 obspack_co2_1_NRT_v6.1.1_2021-05-17 obspack_co2_1_LSCE_restricted_v1.0_2019-01-30 obspack_co2_1_NIES_Shipboard_v3.0_2020-11-10
+! The for loop below allows for potentially different data selection criteria for different obspack versions
+#for obspack_ver in ${CO2.obspack.versions}:
+CO2.obspack.selection.obspack_ver  : ${tm5.data.input.dir}/observations/point/co2/obspack/selection_list/obspack_data_selection_2022-11-18.csv
+#endfor
+
+CO2.obspack.site_id.offset          : -50
+CO2.obspack.sampling.strategy       : 3
+
+! For datasets where value_std_dev provides the uncertainty, set a minimum on the std dev
+CO2.obspack.value_std_dev.min       : 1.0
+
+!CO2.obspack.categories              : aircore aircraft-flask aircraft-insitu aircraft-pfp shipboard-flask shipboard-insitu surface-flask surface-insitu surface-pfp tower-insitu
+CO2.obspack.static_platforms        : surface-flask surface-insitu surface-pfp tower-insitu
+
+CO2.obspack.aircore.obs_type            : AC
+CO2.obspack.aircraft-flask.obs_type     : AR
+CO2.obspack.aircraft-insitu.obs_type    : AR
+CO2.obspack.aircraft-pfp.obs_type       : AR
+CO2.obspack.shipboard-flask.obs_type    : SH
+CO2.obspack.shipboard-insitu.obs_type   : SH
+CO2.obspack.surface-flask.obs_type      : FM
+CO2.obspack.surface-insitu.obs_type     : CM
+CO2.obspack.surface-pfp.obs_type        : FM
+CO2.obspack.tower-insitu.obs_type       : CM
+
+! What are the errors to assign to individual measurements?
+!CO2.obspack.aircore.sampling.error          : 0.5
+!CO2.obspack.aircraft-flask.sampling.error   : 0.2
+!CO2.obspack.aircraft-insitu.sampling.error  : 0.5
+!CO2.obspack.aircraft-pfp.sampling.error     : 0.2
+!CO2.obspack.shipboard-flask.sampling.error  : 0.2
+!CO2.obspack.shipboard-insitu.sampling.error : 0.5
+!CO2.obspack.surface-flask.sampling.error    : 0.2
+!CO2.obspack.surface-insitu.sampling.error   : 0.2
+!CO2.obspack.surface-pfp.sampling.error      : 0.2
+!CO2.obspack.tower-insitu.sampling.error     : 0.2
+
+! Some categories need a minimum specification of MDM
+CO2.obspack.aircraft-insitu.min.mdm         : 0.5
+CO2.obspack.shipboard-insitu.min.mdm        : 0.5
+CO2.obspack.surface-insitu.min.mdm          : 0.5
+CO2.obspack.tower-insitu.min.mdm            : 0.5
+CO2.obspack.surface-flask.min.mdm           : 0.1
+CO2.obspack.shipboard-flask.min.mdm         : 0.1
+CO2.obspack.aircraft-flask.min.mdm          : 0.1
+
+! What metadata about a site should we read in? These should be names of netcdf file attributes. However, if an attribute is
+! called 'site_latitude', we don't want the entry in the site dictionary to be called that. We would rather call it 'lat'.
+! Hence, this shall be a list of tuples, in the format name1,attr1 name2,attr2 ...
+CO2.obspack.site.metadata                   : name,site_name lab,lab_1_name lab_abbr,lab_1_abbr latitude,site_latitude \
+                                              longitude,site_longitude elevation,site_elevation country,site_country

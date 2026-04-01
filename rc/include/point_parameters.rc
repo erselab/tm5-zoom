@@ -1,0 +1,14 @@
+! 1 below means gridbox average, 2 means interpolation with slopes, 3 means 3D linear interpolation
+output.point.interpolation          : 3
+output.point.interpolate            : T
+! 1 below means gradient based, 2 means neighbor based
+output.point.errors                 : 1
+output.point.sample.parent          : T
+!output.point.meteo                  : F
+output.point.dryair.mixratio        : F
+output.point.dummy_tr.minerror      : 1.0   ! ppb
+output.point.timewindow             : 2 ! hours
+output.point.input.dir              : ${input.dir}/point
+output.point.site_id.dict           : ${output.point.input.dir}/site_codes.dict
+output.point.split.period           : a
+US.std.atmos.filename               : ${my.home}/input/US_std_atm.txt

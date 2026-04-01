@@ -1,0 +1,109 @@
+! commented out for an experiment
+CO2.obs.point.class                 : Validate_points   ! from Observations.py
+CO2.departures.point.class          : CT2013_CO2_dep    ! from PointObs.py
+my.postprocess.class                : Validate_points   ! from Postprocess.py
+
+! Should we take modeled gradients into account?
+point.CO2.only.obs.error            : T
+! If we do not want to assimilate CO2 observations, what error should we assign them?
+CO2.point.unassimilate.mdm          : 1.0e+10 ! ppm
+output.point.CO2.minerror           : 0.01 ! ppm
+! Model error based on neighbors
+output.point.errors.CO2             : 2
+
+CO2.point.validate.methods          : ATTO_CO2 ZOTTO_CO2 ACT_NA_CO2 ASCENDS_CO2 ATom_CO2 ATTREX_CO2 CONTRAIL_CO2 IPEN_CO2 ORCAS_CO2 JR_Station_CO2 Tambopatta_CO2
+
+ascends.co2.obspack.filename        : ${tm5.data.input.dir}/observations/point/aircraft/ASCENDS/obspack_co2_1_ascends-gsfc_v1.0_2017-04-25/data/nc/co2_gsfc_aircraft-insitu_430_allvalid.nc
+ascends.co2.sampling.strategy       : 3
+ascends.co2.site_id                 : 10
+ascends.co2.error                   : 1.0
+ascends.co2.extra.variables         : flight_id time_decimal
+
+attrex.co2.data.folder              : ${tm5.data.input.dir}/observations/point/aircraft/ATTREX
+attrex.co2.sampling.strategy        : 3
+attrex.co2.site_id                  : 20
+attrex.co2.error                    : 1.0
+
+atom.co2.obspack.filename           : ${tm5.data.input.dir}/observations/point/aircraft/ATom/obspack_co2_1_ATom_v2.0_2017-07-10/data/nc/co2_tom_aircraft-insitu_1_allvalid.nc
+atom.co2.sampling.strategy          : 3
+atom.co2.site_id                    : 30
+atom.co2.error                      : 1.0
+atom.co2.extra.variables            : profile_id flight_id time_decimal
+
+contrail.co2.obspack.filename       : ${tm5.data.input.dir}/observations/point/aircraft/CONTRAIL/obspack_co2_1_contrail_v1.0_2017-04-21/data/nc/co2_con_aircraft-insitu_20_allvalid.nc
+contrail.co2.sampling.strategy      : 3
+contrail.co2.site_id                : 40
+contrail.co2.error                  : 1.0
+contrail.co2.extra.variables        : time_decimal qcflag profile_id flight_id
+
+orcas.co2.obspack.filename          : ${tm5.data.input.dir}/observations/point/aircraft/ORCAS/obspack_co2_1_ORCAS_v2.0_2017-04-05/data/nc/co2_orc_aircraft-insitu_3_allvalid-merge10.nc
+orcas.co2.sampling.strategy         : 3
+orcas.co2.site_id                   : 50
+orcas.co2.error                     : 1.0
+orcas.co2.extra.variables           : time_decimal profile_id flight_id
+
+ipen.co2.data.folder                : ${tm5.data.input.dir}/observations/point/aircraft/IPEN
+ipen.co2.sites                      : alf man rba san tab tef
+ipen.co2.sampling.strategy          : 3
+ipen.co2.error                      : 1.0
+ipen.co2.alf.site_id                : 61
+ipen.co2.man.site_id                : 62
+ipen.co2.rba.site_id                : 63
+ipen.co2.san.site_id                : 64
+ipen.co2.tab.site_id                : 65
+ipen.co2.tef.site_id                : 66
+
+act_na.co2.obspack.dir              : ${tm5.data.input.dir}/observations/point/ObsPack/obspack_co2_1_NRT_v3.3_2017-04-19/data/nc
+act_na.co2.sampling.strategy        : 3
+act_na.co2.error                    : 1.0
+act_na.co2.instruments              : aircraft-pfp aircraft-insitu
+act_na.co2.aircrafts                : b200 c130
+act_na.aircraft-pfp.b200.site_id    : 71
+act_na.aircraft-pfp.c130.site_id    : 72
+act_na.aircraft-insitu.b200.site_id : 73
+act_na.aircraft-insitu.c130.site_id : 74
+
+jr_station.co2.obspack.dir          : ${tm5.data.input.dir}/observations/point/ObsPack/obspack_co2_1_JR_STATION_v2.0_2017-09-14/data/nc
+jr_station.co2.sampling.strategy    : 3
+jr_station.co2.error                : 1.0
+jr_station.co2.instruments          : tower-insitu
+jr_station.tower-insitu.sites       : azv brz dem igr krs noy svv vgn yak
+jr_station.tower-insitu.azv.site_id : 81
+jr_station.tower-insitu.brz.site_id : 82
+jr_station.tower-insitu.dem.site_id : 83
+jr_station.tower-insitu.igr.site_id : 84
+jr_station.tower-insitu.krs.site_id : 85
+jr_station.tower-insitu.noy.site_id : 86
+jr_station.tower-insitu.svv.site_id : 87
+jr_station.tower-insitu.vgn.site_id : 88
+jr_station.tower-insitu.yak.site_id : 89
+
+atto.co2.input.file                 : ${tm5.data.input.dir}/observations/point/Jena/ATTO/ATTO_Pic89_ir_r20171128a_f.dat
+atto.co2.sampling.strategy          : 3
+atto.co2.error                      : 1.0
+atto.co2.latitude                   : -2.1459
+atto.co2.longitude                  : -59.0056
+atto.co2.altitude                   : 321.0
+atto.co2.intake_heights             : CO2_1;79.0 CO2_3;53.0 CO2_4;38.0 CO2_5;24.0 CO2_6;4.0
+atto.co2.site_id.offset             : 90
+atto.co2.CO2_1.site_id              : 91
+atto.co2.CO2_2.site_id              : 92
+atto.co2.CO2_3.site_id              : 93
+atto.co2.CO2_4.site_id              : 94
+atto.co2.CO2_5.site_id              : 95
+atto.co2.CO2_6.site_id              : 96
+
+zotto.co2.data.folder               : ${tm5.data.input.dir}/observations/point/Jena/ZOTTO
+zotto.co2.latitude                  : 60.8
+zotto.co2.longitude                 : 89.4
+zotto.co2.altitude                  : 114.0
+zotto.co2.site_id.offset            : 100
+zotto.co2.sampling.strategy         : 2
+zotto.co2.error                     : 1.0
+
+tambopatta.co2.input.file           : ${tm5.data.input.dir}/observations/point/CCGG/co2/Tambopatta/tbp.filtered.prelim.20170922.co2
+tambopatta.co2.site_id              : 111
+tambopatta.co2.latitude             : -12.83
+tambopatta.co2.longitude            : -69.29
+tambopatta.co2.altitude             : 236.0
+tambopatta.co2.sampling.strategy    : 3

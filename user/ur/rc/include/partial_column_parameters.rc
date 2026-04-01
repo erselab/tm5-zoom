@@ -1,0 +1,16 @@
+CO2.obs.sat.class                           : PartialAircraftColumn
+CO2.departures.sat.class                    : OCO2
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+CO2.optimize.sat.bias.parameter             : F
+
+partial.column.CO2.sampling.strategy        : 3
+partial.column.CO2.input.folder             : ${tm5.data.input.dir}/observations/point/CCGG/co2/partial_columns
+
+output.satellite.meteo.CO2                  : F
+sat.CO2.only.obs.error                      : T
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period               : m
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3

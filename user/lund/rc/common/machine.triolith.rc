@@ -1,0 +1,47 @@
+! compiler information
+
+! template settings for IBM xlf compiler:
+#include common/compiler.ifort-13.0.1.rc
+
+! libraries
+compiler.lib.z.fflags         :
+compiler.lib.z.libs           : -lz
+
+compiler.lib.jpeg.fflags      :
+compiler.lib.jpeg.libs        : -ljpeg
+
+compiler.lib.sz.fflags        : -I/software/apps/szip/2.1/include
+compiler.lib.sz.libs          : -L/software/apps/szip/2.1/lib -lsz
+
+compiler.lib.hdf4.fflags      : -I${HDF4_DIR}/include
+compiler.lib.hdf4.libs        : -L${HDF4_DIR}/lib -lmfhdf -ldf
+
+compiler.lib.netcdf4.fflags   : -I${NETCDF_DIR}/include
+compiler.lib.netcdf4.libs     : -L${NETCDF_DIR}/lib -lnetcdff -lnetcdf
+
+compiler.lib.hdf5.fflags      : -I${HDF5_DIR}/include
+compiler.lib.hdf5.libs        : -L${HDF5_DIR}/lib -lhdf5_fortran -lhdf5
+
+compiler.lib.lapack.fflags    :
+compiler.lib.lapack.libs      : -lblas -llapack
+
+! ESSL library
+compiler.lib.essl.fflags    :
+compiler.lib.essl.libs      : -lessl
+
+! MKL library
+! Linker line from http://software.intel.com/en-us/articles/intel-mkl-link-line-advisor
+compiler.lib.mkl.fflags     : -I${MKLROOT}/include -I${MKLROOT}/include/intel64/lp64
+#if ${par.openmp}:
+compiler.lib.mkl.libs       : -L${MKLROOT}/lib/intel64 -lmkl_blas95_lp64 -lmkl_lapack95_lp64 -lmkl_intel_lp64 -lmkl_intel_thread -lmkl_core -lpthread -lm
+#else
+compiler.lib.mkl.libs       : -L${MKLROOT}/lib/intel64 -lmkl_blas95_lp64 -lmkl_lapack95_lp64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lpthread -lm
+#endif
+
+! make command:
+#if "${my.build.configure.flags}" == "scalasca"
+! scalasca cannot do parallel builds
+maker               :  make
+#else
+maker               :  gmake -j %{build.jobs}
+#endif

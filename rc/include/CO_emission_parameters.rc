@@ -1,0 +1,43 @@
+my.emission.class           : CO_Emissions
+emission.inputdir           : ${my.scratch_dir}/tm5_inputs/fluxes/CO
+!emission.bb.version         : GFED3.1
+emission.bb.version         : GFED3.1_daily
+!emission.bb.time_factor     : hodzic2007
+emission.bb.time_factor     : None
+emission.ant.version        : EDGAR4
+emission.nat.version        : natural_ocean_nmvoc_correct
+emission.rest.version       : EMISSION_rest_ANT_NAT_1x1.nc4
+emission.total.version      : ALL-from-inventory-2010_1x1.nc4
+emission.alanis.spih        : F
+emission.alanis.emisspih    : F
+emission.alanis.version     : emissionheight_spih.mergedba.no_peat.nc
+
+dry_deposition.store_vd     : T
+dry_deposition.store_vd.dir : ${my.run.dir}/diffusion
+dry_deposition.inputdir     : ${my.scratch_dir}/tm5_inputs/dry_dep_CO/
+tipp.bc.inputdir            : ${my.scratch_dir}/tm5_inputs/OH
+tipp.region.name            : glb100x100
+tipp.hybrid.name            : ml60
+
+! OH data
+!  OH_TM5 = 1
+!  OH_Bergamaschi = 2          # ${tipp.bc.inputdir}/k_CH4.hdf
+!  OH_Spivakovsky_Bruehl = 3
+oh.choice                   : 3
+oh.scale                    : 0.92
+oh.inputdir                 : ${my.scratch_dir}/tm5_inputs/OH
+
+! Vertical distribution of biomass burning
+fvert.inputdir              : ${my.scratch_dir}/tm5_inputs/FVERT
+fvert.bb                    : emission_info_glb6x4.nc4
+fvert.nmvoc                 : fvert_nmvoc_2005.nc4
+fvert.total                 : FVERT_ALL-from-inventory-2010_1x1.nc4
+fvert.rest                  : FVERT_rest_ANT_NAT_1x1.nc4
+ch4_daily.inputdir          : ${my.scratch_dir}/tm5_inputs/CH4_mmix_APOS/
+ch4_daily.prefix            : mmix_APOS_glb6x4_
+gfed.co.partitioning.folder : ${my.scratch_dir}/tm5_inputs/fluxes/CO/GFED/3.1/partitioning/CO
+
+! Some key values to convert CO emission over SE Asia to CO2 emission
+bbcoco2.source.folder       : /archive/sbasu/var4d/CO/se_asia/ml60/tropo25/%04i120100/%04i100100/IASI_try4/outputs/co2/
+bbcoco2.source.co2.file     : /archive/sbasu/var4d/CO2/glb6x4/ml60/tropo25/2009010100/2011100100/CT-for-GOSAT_2.1/outputs/optimized_state.nc4
+bbcoco2.target.co2.file     : /archive/sbasu/var4d/CO2/glb6x4/ml60/tropo25/2009010100/2011100100/CT-for-GOSAT_2.1/outputs/optimized_state_with_optim_bbco.nc4

@@ -1,0 +1,36 @@
+CO.obs.sat.class                        : MOPITT_V5
+CO.departures.sat.class                 : MOPITT_V5
+CO.optimize.sat.bias.parameter          : F
+CO.sat.bias.num_params                  : 0
+satellite.CO.only.obs.error             : F
+! Should we limit the observations based on the zoom definition?
+satellite.MOPITT.CO.limit_obs.by_region : T
+satellite.MOPITT.CO.obslimit.region     : ${my.region2}
+! Equatorial asia, including 3x2, for me
+!satellite.IASI.CO.minimum.latitude      : -22.0
+!satellite.IASI.CO.maximum.latitude      :  22.0
+!satellite.IASI.CO.minimum.longitude     :  78.0
+!satellite.IASI.CO.maximum.longitude     : 168.0
+! South-East Asia, with a buffer
+!satellite.IASI.CO.minimum.latitude      : -16.0
+!satellite.IASI.CO.maximum.latitude      :  40.0
+!satellite.IASI.CO.minimum.longitude     :  69.0
+!satellite.IASI.CO.maximum.longitude     : 159.0
+! Boreal Eurasia, including 3x2, for Maarten
+!satellite.IASI.CO.minimum.latitude      :  30.0
+!satellite.IASI.CO.maximum.latitude      :  78.0
+!satellite.IASI.CO.minimum.longitude     :   0.0
+!satellite.IASI.CO.maximum.longitude     : 174.0
+!satellite.IASI.CO.sampling.strategy     : 2
+! end portion for Maarten
+satellite.MOPITT.CO.sampling.strategy   : 3
+satellite.MOPITT.CO.data.folder         : ${tm5.data.input.dir}/observations/satellite/MOPITT/V5 L2 Subsetter
+satellite.MOPITT.CO.vertical.levels     : 10
+satellite.MOPITT.CO.filename.pattern    : %Y/MOP02J-%Y%m%d-L2V10.1.3.hdf_Subset.nc
+output.satellite.meteo.CO               : T
+CO.satellite.unassimilate.mdm           : 1e+50 ! molec/cm^2
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period                   : d
+output.satellite.errors                         : 2d
+output.satellite.interpolation                  : 3

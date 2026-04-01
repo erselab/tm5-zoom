@@ -1,0 +1,6 @@
+! Email of user
+my.email            : psomkuti@umd.edu
+! Where did we checkout the code?
+my.checkout_dir     : /discover/nobackup/projects/gmao/geos_carb/psomkuti/tm5-cy3_4dvar
+! Compute account
+discover.account    : s1460

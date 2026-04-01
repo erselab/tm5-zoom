@@ -1,0 +1,39 @@
+#include ${my.home}/rc/include/tm5_regions.rc
+
+! basic (coarsest) resolution in degrees for x and y (dz default 1.0)' )
+region.dx                   : 6.0
+region.dy                   : 4.0
+region.dz                   : 1.0
+
+regions                     : glb600x400
+my.reglist                  : ${regions}
+region.glb600x400.parent    : globe
+
+! for some reason, even for global zoom, we're supposed to supply three region names
+my.region1                  :  glb600x400
+my.region2                  :
+my.region3                  :
+my.region1s                 :  glb6x4
+my.region2s                 :
+my.region3s                 :
+
+! global 6x4
+region.glb600x400.xcyc               :     1
+region.glb600x400.touch_np           :     1
+region.glb600x400.touch_sp           :     1
+region.glb600x400.xbeg               :  -180
+region.glb600x400.xend               :   180
+region.glb600x400.ybeg               :   -90
+region.glb600x400.yend               :    90
+region.glb600x400.im                 :    60
+region.glb600x400.jm                 :    45
+region.glb600x400.xref               :     1
+region.glb600x400.yref               :     1
+region.glb600x400.zref               :     1
+region.glb600x400.tref               :     1
+! Reduced grid: maximum of 4 reduced rows at NH since eur3x2 is up to 74N
+! o boreal *runs upto 78
+region.glb600x400.redgrid.nh.n       :     3
+region.glb600x400.redgrid.nh.comb    :    60 20 10
+region.glb600x400.redgrid.sh.n       :     4
+region.glb600x400.redgrid.sh.comb    :    60 20 10 5

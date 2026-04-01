@@ -1,0 +1,7 @@
+CH4.iniconc.class       : IniConc_CT_CH4
+CD13C.iniconc.class     : IniConc_CT_CD13C
+
+CH4.iniconc.CT-CH4.folder   : ${orion.common.project.dir}/input/ch4c13/input_fields/CT-CH4/molefractions
+CH4.C13.MBL.surface.file    : ${orion.common.project.dir}/input/ch4c13/input_fields/dei/ext/ch4c13/web/results.web.2016-09/surface.mbl.ch4c13
+CH4.MBL.surface.file        : ${orion.common.project.dir}/input/ch4c13/input_fields/dei/ext/ch4/web/results.web.2018-06/surface.mbl.ch4
+CH4.C13.historic.averages   : ${orion.common.project.dir}/input/ch4c13/observations/point/Isotope_data_historic_ch4c13.csv

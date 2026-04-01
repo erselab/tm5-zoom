@@ -1,0 +1,3 @@
+input.tccon.filename    : ${my.home}/input/stationlist_TCCON_2011.dat
+output.tccon.verbose    : F
+output.tccon.meteo      : T

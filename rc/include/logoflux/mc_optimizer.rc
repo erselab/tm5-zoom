@@ -1,0 +1,21 @@
+my.optimizer.class                      : MC_conGrad
+optimize.optimizedstate                 : optimized_state.nc4
+#if "${my.tracer}" == "CO2" :
+optimize.precon.minimum.error           : 0.005
+optimize.precon.minimum.depends.average : F
+#elif "${my.tracer}" == "CO" :
+optimize.precon.minimum.error           : 2.5
+optimize.precon.minimum.depends.average : T
+#elif "${my.tracer}" == "dummy_tr":
+optimize.precon.minimum.error           : 0.0
+optimize.precon.minimum.depends.average : F
+#else
+#error "unsupported tracer for choice of minimum error : ${my.tracer}"
+#endif
+optimize.conGrad.exec                   : ${my.home}/base/branches/${my.branch}/optimizer/conjuGrad
+optimize.communication.file             : state_trajectory.nc4
+correlation.inputdir                    : ${my.home}/input/corr
+optimize.postprocess                    : T
+optimize.monitor.outputs                : T
+optimize.monitor.output.list            : satellite point station.timeseries
+optimize.mc.ensembles                   : 6

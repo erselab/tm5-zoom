@@ -1,0 +1,118 @@
+!
+! compiler information
+!
+
+! template settings for IBM xlf compiler:
+#include include/compiler.ifort-13.0.0.rc
+
+! OpenMP related settings:
+#if ${par.openmp} :
+
+! threads per task:
+par.nthread         : 12
+par.maxthreads      : 12
+
+#else
+
+! single 'thread' for non-openmp runs:
+par.nthread         :  1
+
+#endif
+
+! VPP is always run over multiple nodes and threads, so define that command here
+vpp.mpirun.command  : ${mpirun.command} -np ${vpp.nodes} omplace -nt ${par.maxthreads}
+
+!
+! libraries
+!
+
+! Z library (used for compression in HDF)
+compiler.lib.z.fflags         :
+compiler.lib.z.libs           : -lz
+
+! JPEG library (used for compression in HDF)
+compiler.lib.jpeg.fflags      :
+compiler.lib.jpeg.libs        : -ljpeg
+
+! SZ library (used for compression in HDF)
+compiler.lib.sz.fflags        : -I${SZIP_ROOT}/include
+compiler.lib.sz.libs          : -L${SZIP_ROOT}/lib -lsz
+
+! HDF4 library:
+!compiler.lib.hdf4.fflags      : -I${HDF4_ROOT}/include
+! The flag below, -Dmachine_noaa_zeus, is a temporary hack because the netcdf on zeus does not have one symbol
+compiler.lib.hdf4.fflags      : -I${HDF4_ROOT}/include -Dmachine_noaa_zeus
+compiler.lib.hdf4.libs        : -L${HDF4_ROOT}/lib -lmfhdf -ldf -ljpeg
+
+! NetCDF4 library:
+compiler.lib.netcdf4.fflags   : -I${NETCDF_FORTRAN_ROOT}/include
+compiler.lib.netcdf4.libs     : -L${NETCDF_FORTRAN_ROOT}/lib -lnetcdff -lnetcdf
+
+! HDF5 library:
+compiler.lib.hdf5.fflags      : -I${HDF5_ROOT}/include
+compiler.lib.hdf5.libs        : -L${HDF5_ROOT}/lib -lhdf5hl_fortran -lhdf5_hl -lhdf5_fortran -lhdf5 -lrt -ldl -lm
+
+
+! MPI library: automatically included using 'mpi'ifort
+compiler.lib.mpi.fflags       :
+compiler.lib.mpi.libs         :
+
+! GRIB library:
+compiler.lib.grib.fflags      :
+compiler.lib.grib.libs        :
+
+! Lapack library:
+compiler.lib.lapack.fflags    :
+compiler.lib.lapack.libs      : -lblas -llapack
+
+! ESSL library
+compiler.lib.essl.fflags    :
+compiler.lib.essl.libs      : -lessl
+
+! MKL library
+! Linker line from http://software.intel.com/en-us/articles/intel-mkl-link-line-advisor
+#if ${par.openmp}:
+compiler.lib.mkl.fflags     : -I${MKLROOT}/include/intel64/lp64 -mkl=parallel
+#else
+compiler.lib.mkl.fflags     : -I${MKLROOT}/include/intel64/lp64 -mkl=sequential
+#endif
+compiler.lib.mkl.libs       : -L${MKLROOT}/lib/intel64 -lmkl_blas95_lp64 -lmkl_lapack95_lp64 -lpthread -lm
+
+#include include/pycasso-queue-qsub-noaa-zeus.rc
+
+! make command:
+#if "${my.build.configure.flags}" == "scalasca"
+! scalasca cannot do parallel builds
+maker               :  make
+#else
+maker               :  gmake -j %{build.jobs}
+#endif
+
+!
+! MPI runner
+!
+
+! Parallel Operating Environment (POE)
+! Common arguments:
+!   -procs procs               # number of processors
+!   -cmdfile <commandfile>
+!   -hostfile <hostfile>
+!   -labelio {yes | no}        # label standard output lines with pe id
+!
+mpirun.command      :  mpiexec_mpt
+mpirun.args         :  -labelio yes -procs ${par.ntask} -cmdfile ${mpirun.cmdfile} -hostfile ${mpirun.hostfile}
+
+! name of command and host files (empty for not written):
+mpirun.cmdfile      :  ${my.basename}.cmdfile
+mpirun.hostfile     :  ${my.basename}.hostfile
+
+
+!
+! debugger
+!
+
+! debugger type: totalview | idb | kdbg
+debugger                      :  totalview
+
+! command for debugger:
+debugger.command              :  totalview -searchPath=${build.sourcedir}

@@ -1,0 +1,66 @@
+ECLEVS              : ml91
+ECL                 : L91
+
+my.tmm.define       : with_tmm_tm5
+my.meteo.class      : od_${ECL}
+my.meteo.prod       : tm5
+
+my.meteo.format     :  tm5-hdf    ! old HDF files
+!my.meteo.format     :  tm5-nc     ! NetCDF files
+
+! levels used in meteo.rc
+my.levs.out         :  ${LEVS}
+
+! region names for meteo input:
+region.glbsfc       :  glb100x100
+
+my.tmm.setup.apply  : F
+
+! use diffusion files ?
+diffusion.files     :  T
+
+! destination of diffusion files (relative to rundir):
+diffusion.dir       :  ${my.scratch}/diffusion/${my.zoom}/ec/${my.meteo.class}/${LEVS}
+
+! ensure that it is created;
+! include 'diffusion' in the 'install.tasks' list:
+diffusion.install.dir         :  ${diffusion.dir}
+
+#include include/pycasso-meteo-tm5.rc
+
+! keys for unpacking meteo from /archive/sbasu/meteo
+my.meteo.archive    : ${my.archive}/meteo/ec/${my.meteo.class}
+meteo.working.dir   : ${my.scratch_dir}/meteo
+
+! region name for meteo input
+#if "${my.meteo.resol}" == "glb100x100" :
+my.region1m         : glb100x100
+#if "${my.region2}" != "" :
+my.region2m         : glb100x100
+#else
+my.region2m         :
+#endif
+#if "${my.region3}" != "" :
+my.region3m         : glb100x100
+#else
+my.region3m         :
+#endif
+my.levs             :  all
+#elif "${my.meteo.resol}" == "coarsened" :
+my.region1m         : ${my.region1}
+my.region2m         : ${my.region2}
+my.region3m         : ${my.region3}
+my.levs             : ${my.levs.out}
+#else
+#error "unsupported meteo resolution : ${my.meteo.resol}"
+#endif
+
+! Keys to construct the names of all glb100x100 files
+my.meteo.time.resolution        : 00p03,00p06
+my.meteo.grids.00p03            : ${ECLEVS},sfc
+my.meteo.grids.00p06            : sfc
+my.meteo.vars.00p03.${ECLEVS}   : cld,mfuv,mfw,q,sp,sub,t,tsp
+! g10m is the 10 meter gust wind speed, which is not used by TM5
+!my.meteo.vars.00p03.sfc         : blh,ci,cp,d2m,ewss,g10m,lsp,nsss,sd,sf,skt,slhf,src,sshf,ssr,ssrd,sst,str,strd,swvl1,t2m,u10m,v10m
+my.meteo.vars.00p03.sfc         : blh,ci,cp,d2m,ewss,lsp,nsss,sd,sf,skt,slhf,src,sshf,ssr,ssrd,sst,str,strd,swvl1,t2m,u10m,v10m
+my.meteo.vars.00p06.sfc         : albedo,sr,veg,srols

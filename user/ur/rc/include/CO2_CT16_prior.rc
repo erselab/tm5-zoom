@@ -1,0 +1,29 @@
+CO2.emission.class                  : CO2_Emissions
+
+CO2.oceanic flux.routine            : Read_CT_2016_flux_oce
+CO2.terrestrial flux.routine        : readBioFireFlux
+CO2.fossil fuel.routine             : Read_CT_2016_flux_fossil
+CO2.biosphere flux.routine          : Read_CT_2016_flux_bio
+CO2.fire flux.routine               : Read_CT_2016_flux_fire
+
+CO2.oceanic flux.source.resolution.temporal     : 10800
+CO2.terrestrial flux.source.resolution.temporal : 10800
+CO2.fossil fuel.source.resolution.temporal      : 10800
+
+CO2.terrestrial flux.dailycycle     : T
+CO2.oceanic flux.dailycycle         : T
+CO2.fossil fuel.dailycycle          : T
+CO2.dailycycle.prefix               : CO2_dailyCycle_
+CO2.dailycycle.type                 : 1
+
+carbontracker.prior.folder          : ${tm5.data.input.dir}/fluxes/CO2/CT2016/apri/daily
+carbontracker.prior.ocean.variant   : oi
+carbontracker.prior.land.variant    : bc
+carbontracker.prior.fire.variant    : wc
+carbontracker.prior.fossil.variant  : fm
+
+CO2.terrestrial flux.sep_error          : T
+CO2.terrestrial flux.error.routine      : ReadGrossFlux_GFED_CMS_Ott
+CO2.terrestrial flux.error.proxy        : RH
+CO2.terrestrial flux.error.proxy.factor : 0.5
+CO2.CASA.gross_flux.pattern             : ${tm5.data.input.dir}/fluxes/CO2/GFED-CASA/2017/GFED_CMS/from_ott/GEOSCarb_CASAGFED3v2_Flux.Monthly.x720_y360.%Y.nc

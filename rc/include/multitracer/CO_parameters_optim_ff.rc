@@ -1,0 +1,64 @@
+CO.region1.categories   : 3
+CO.region1.category1    : natural         ;  20.0  ; 1500.0-e ; 3.00-e-monthly ; 1 ; def-def-0
+CO.region1.category2    : biomass burning ; 250.0  ;  200.0-e ; 0.10-e-daily+7 ; 0 ; land
+! The correlation length does not matter because we will use regionally coherent correlation
+CO.region1.category3    : anthropogenic   ;  30.0  ;   10.0-r ; 3.00-e-monthly ; 1 ; land
+
+anthropogenic.region.filename   : ${my.home}/input/CO_ff_regions.nc
+
+CO.anthropogenic.sep_error          : T
+CO.anthropogenic.err.routine        : Anthropogenic
+
+emission.error.CO.anthropogenic.num_scales      : 6
+
+emission.error.CO.anthropogenic.01.maskfile     : ${my.home}/input/CO_ff_regions.nc
+emission.error.CO.anthropogenic.01.region       : US/Canada
+emission.error.CO.anthropogenic.01.scale        : 15
+emission.error.CO.anthropogenic.01.varname      : mask
+emission.error.CO.anthropogenic.01.regionlist   : region_names
+
+emission.error.CO.anthropogenic.02.maskfile     : ${my.home}/input/CO_ff_regions.nc
+emission.error.CO.anthropogenic.02.region       : Europe
+emission.error.CO.anthropogenic.02.scale        : 20
+emission.error.CO.anthropogenic.02.varname      : mask
+emission.error.CO.anthropogenic.02.regionlist   : region_names
+
+emission.error.CO.anthropogenic.03.maskfile     : ${my.home}/input/CO_ff_regions.nc
+emission.error.CO.anthropogenic.03.region       : China
+emission.error.CO.anthropogenic.03.scale        : 200
+emission.error.CO.anthropogenic.03.varname      : mask
+emission.error.CO.anthropogenic.03.regionlist   : region_names
+
+emission.error.CO.anthropogenic.04.maskfile     : ${my.home}/input/CO_ff_regions.nc
+emission.error.CO.anthropogenic.04.region       : India
+emission.error.CO.anthropogenic.04.scale        : 200
+emission.error.CO.anthropogenic.04.varname      : mask
+emission.error.CO.anthropogenic.04.regionlist   : region_names
+
+emission.error.CO.anthropogenic.05.maskfile     : ${my.home}/input/CO_ff_regions.nc
+emission.error.CO.anthropogenic.05.region       : Africa
+emission.error.CO.anthropogenic.05.scale        : 45
+emission.error.CO.anthropogenic.05.varname      : mask
+emission.error.CO.anthropogenic.05.regionlist   : region_names
+
+emission.error.CO.anthropogenic.06.maskfile     : ${my.home}/input/CO_ff_regions.nc
+emission.error.CO.anthropogenic.06.region       : Australia
+emission.error.CO.anthropogenic.06.scale        : 15
+emission.error.CO.anthropogenic.06.varname      : mask
+emission.error.CO.anthropogenic.06.regionlist   : region_names
+
+! Try out nonlinear optimization
+!var4d.CO.total.optim_emis.type              : 3
+!var4d.CO.biomass burning.optim_emis.type    : 3
+
+emission.CO.${my.region1}.categories   : ${CO.region1.categories}
+emission.CO.${my.region1}.category1    : ${CO.region1.category1}
+emission.CO.${my.region1}.category2    : ${CO.region1.category2}
+emission.CO.${my.region1}.category3    : ${CO.region1.category3}
+
+emission.CO.${my.region2}.categories   : ${CO.region1.categories}
+emission.CO.${my.region2}.category1    : ${CO.region1.category1}
+emission.CO.${my.region2}.category2    : ${CO.region1.category2}
+emission.CO.${my.region2}.category3    : ${CO.region1.category3}
+
+my.postprocess.class    : Postprocess_CCGG_CO

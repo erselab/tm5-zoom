@@ -1,0 +1,7 @@
+Changes in PyShell base.
+
+2016-02-17, Arjo Segers, TNO
+  Cosmetic and small machine specific changes imported 
+  from 'code-0' repository, 'jrc' branch, 'user/jrc' directory.
+
+

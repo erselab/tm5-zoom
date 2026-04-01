@@ -1,0 +1,4 @@
+# Enter any lines you would want to include in a job file before invoking TM5 steps
+
+echo "Sourcing Peter's environment."
+source ~/tm5_env_no2.sh

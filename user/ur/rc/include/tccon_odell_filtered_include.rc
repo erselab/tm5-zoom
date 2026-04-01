@@ -1,0 +1,36 @@
+CO2.TCCON.instrument.group                  : 2
+
+TCCON.CO2.sampling.strategy                 : 3
+! The following is True by default in the python code, so only set it to False if required
+!TCCON.CO2.assimilate                        : T
+
+TCCON.version                               : tccon_timeaverages_R20250609
+!TCCON.version                               : downloaded_20211217
+!TCCON.version                               : downloaded_20210708
+!TCCON.version				     : downloaded_20200816
+!TCCON.version                               : downloaded_20190916
+!TCCON.version                               : downloaded_20180924
+!TCCON.version                               : downloaded_20180111
+!TCCON.version                               : downloaded_20170706
+!TCCON.version                               : downloaded_20161117
+
+TCCON.CO2.folder                            : ${tm5.data.input.dir}/observations/remote_sens/TCCON/ODell_non_public/${TCCON.version}
+TCCON.CO2.max.sza                           : 80.0
+TCCON.CO2.min.error                         : 0.5
+
+! What portion of the data are public?
+TCCON.CO2.release_lag.file                  : ${TCCON.CO2.folder}/TCCON_release_lag.txt
+
+! The index of which files have data on which day
+TCCON.CO2.files_by_date.index               : ${TCCON.CO2.folder}/data_by_day.pickle
+
+! What should the chunking be?
+TCCON.CO2.time.average                      : T
+TCCON.CO2.time.average.span                 : half hour
+TCCON.CO2.time.average.min.samples          : 1
+
+! Once averaged, we could store the TCCON soundings somewhere
+TCCON.CO2.averaged.folder                   : ${tm5.data.input.dir}/observations/remote_sens/TCCON/time_averaged/${TCCON.version}
+TCCON.CO2.try.precomputed                   : T
+
+satellite.CO2.TCCON.agg_file.aux_vars.input : sza obs_num public

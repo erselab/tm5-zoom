@@ -1,0 +1,120 @@
+! commented out for an experiment
+CO2.obs.point.class                 : ObsPack_OCO2_MIP_2019 ! from Observations.py
+CO2.departures.point.class          : CT2013_CO2_dep ! from PointObs.py
+
+! Should we take modeled gradients into account? Set this to true. If there is a CT_MDM in the obspack,
+! that should be used as the total error. If there is no CT_MDM, then we are not going to assimilate
+! that dataset anyway, at least for this OCO2 MIP experiment.
+point.CO2.only.obs.error            : T
+
+! Convert from X2019 to X2007
+CO2.obspack.convert.X2019.to.X2007  : F
+
+! Obspack data
+CO2.obspack.root                    : ${tm5.data.input.dir}/observations/point/ObsPack/OCO2_MIP/2024
+CO2.obspack.versions                : obspack_co2_1_GLOBALVIEWplus_v9.1_2023-12-08 obspack_co2_1_NRT_v9.2_2024-03-25
+
+CO2.obspack.site_id.offset          : -50
+CO2.obspack.sampling.strategy       : 3
+! echo `find -L . -type f -name '*.nc' -exec sh -c "basename {} | cut -d_ -f3" \; | sort | uniq`
+CO2.obspack.categories              : aircore aircraft-flask aircraft-insitu aircraft-pfp shipboard-flask shipboard-insitu surface-flask surface-insitu surface-pfp tower-insitu
+CO2.obspack.static_platforms        : surface-flask surface-insitu surface-pfp tower-insitu
+
+CO2.obspack.aircore.obs_type            : AC
+CO2.obspack.aircraft-flask.obs_type     : AR
+CO2.obspack.aircraft-insitu.obs_type    : AR
+CO2.obspack.aircraft-pfp.obs_type       : AR
+CO2.obspack.shipboard-flask.obs_type    : SH
+CO2.obspack.shipboard-insitu.obs_type   : SH
+CO2.obspack.surface-flask.obs_type      : FM
+CO2.obspack.surface-insitu.obs_type     : CM
+CO2.obspack.surface-pfp.obs_type        : FM
+CO2.obspack.tower-insitu.obs_type       : CM
+
+! In the OCO2 MIP, we read all datasets, and whether to assimilate or not is fixed by the presence of CT_assim
+! In this experiment, we exclude all aircraft measurements from assimilation
+CO2.obspack.aircore.unassim_sites         : aircorenoaa:1
+! echo `find -L . -type f -name '*_aircraft-flask_*.nc' | awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2":"$4}'`
+CO2.obspack.aircraft-flask.unassim_sites  : sgp:1 aia:2 con:42 aoa:19 iagos-caribic:457 cob:1
+! echo `find -L . -type f -name '*_aircraft-insitu_*.nc' | awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2":"$4}'`
+CO2.obspack.aircraft-insitu.unassim_sites : acg:1 above:1 discover-aq:428 trace-p:428 arctas:428 calnex2010:114 trace-p:428 act:428 orc:3 act:428 dc3:428 eco:1 moya:58 cob2004:59 intex-b:428 seac4rs:59 korus-aq:428 cob:59 ugd:1 seac4rs:428 man:1 arcpac2008:114 tom:1 hip:59 iagos-caribic:457 con:42 texaqs2006:114 songnex2015:114 cob2003b:59 iagos-core:45 intex-na:428 discover-aq:428 start08:59 gsfc:430 brz:20 dc3:428 flagg-md:705 senex2013:114 discover-aq:428 discover-aq:428 ajax:429
+! echo `find -L . -type f -name '*_aircraft-pfp_*.nc' | awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2":"$4}'`
+CO2.obspack.aircraft-pfp.unassim_sites    : lef:1 inx:1 rba-b:433 pfa:1 hil:1 alf:433 car:1 wbi:1 act:1 act:1 ftl:1 esp:1 oil:1 san:1 tab:433 cob:1 crv:1 mrc:1 sgp:1 haa:1 tef:433 mci:1 fwi:1 ulb:1 bgi:1 acg:1 etl:1 aao:1 sca:1 san:433 hfm:1 rta:1 cma:1 above:1 tgc:1 dnd:1 bne:1 pan:433 nha:1 sam:1 thd:1 lef:1 pfa:1 hil:1 car:1 wbi:1 esp:1 sgp:1 acg:1 etl:1 sca:1 rta:1 cma:1 tgc:1 nha:1 thd:1
+
+! find -L . -type f -name '*_aircore_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2}'
+CO2.obspack.aircore.sites               : aircorenoaa
+! find -L . -type f -name '*_aircore_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $(NF-1)}'
+CO2.obspack.aircore.accept              : allvalid
+
+! echo `find -L . -type f -name '*_aircraft-flask_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2}' | sort | uniq`
+CO2.obspack.aircraft-flask.sites        : aia aoa cob con iagos-caribic sgp
+! echo `find -L . -type f -name '*_aircraft-flask_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $5}' | sort | uniq`
+CO2.obspack.aircraft-flask.accept       : allvalid representative
+
+! echo `find -L . -type f -name '*_aircraft-insitu_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2}' | sort | uniq`
+CO2.obspack.aircraft-insitu.sites       : above acg act ajax arcpac2008 arctas brz calnex2010 cob cob2003b cob2004 con dc3 discover-aq eco flagg-md gsfc hip iagos-caribic iagos-core intex-b intex-na korus-aq man moya orc seac4rs senex2013 songnex2015 start08 texaqs2006 tom trace-p ugd
+! echo `find -L . -type f -name '*_aircraft-insitu_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $5}' | sort | uniq`
+CO2.obspack.aircraft-insitu.accept      : allvalid allvalid-b200 allvalid-c130 allvalid-c130-co allvalid-dc8 allvalid-ER2 allvalid-falcon allvalid-merge10 allvalid-p3b allvalid-p3b-ca allvalid-p3b-co allvalid-p3b-tx
+
+! echo `find -L . -type f -name '*_aircraft-pfp_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2}' | sort | uniq`
+CO2.obspack.aircraft-pfp.sites          : aao above acg act alf bgi bne car cma cob crv dnd esp etl ftl fwi haa hfm hil inx lef mci mrc nha oil pan pfa rba-b rta sam san sca sgp tab tef tgc thd ulb wbi
+! echo `find -L . -type f -name '*_aircraft-pfp_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $5}' | sort | uniq`
+CO2.obspack.aircraft-pfp.accept         : allvalid allvalid-b200 allvalid-c130 representative
+
+! echo `find -L . -type f -name '*_shipboard-flask_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2}' | sort | uniq`
+CO2.obspack.shipboard-flask.sites       : drp poc scs wpc
+! echo `find -L . -type f -name '*_shipboard-flask_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $5}' | sort | uniq`
+CO2.obspack.shipboard-flask.accept      : representative
+
+! echo `find -L . -type f -name '*_shipboard-insitu_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2}' | sort | uniq`
+CO2.obspack.shipboard-insitu.sites      : ah2 ftw ftws gould gw ham nc2 px rvnbp rvrb rvsik sk tf1 tf5
+! echo `find -L . -type f -name '*_shipboard-insitu_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $5}' | sort | uniq`
+CO2.obspack.shipboard-insitu.accept     : allvalid
+
+! echo `find -L . -type f -name '*_surface-flask_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2}' | sort | uniq`
+CO2.obspack.surface-flask.sites         : abp akd alt ams amy ara asc ask avi azr bal bcs bgu bhd bik bkt bme bmw bnt brw bsc cba cfa cgo chr cib cmo cpa cpt cri crz cvo cya dsi eic ell esp fan fkl gmi goz gpa gvn hba hpb hsu hun ice izo jfj jsa key kjn kum kzd kzm lef ljo llb lln lmp lpo maa mbc mex mhd mid mkn mlo mqa nam nat nmb nwr obn opw ota oxk pal pdm psa pta rk1 rpb sdz sey sgi sgp shm sis smo spo stc stm stp sum syo tac tap thd tik ush uta uum vrs wis wlg xgl zep zot
+! echo `find -L . -type f -name '*_surface-flask_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $5}' | sort | uniq`
+CO2.obspack.surface-flask.accept        : marine representative
+
+! echo `find -L . -type f -name '*_surface-insitu_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2}' | sort | uniq`
+CO2.obspack.surface-insitu.sites        : aac abt acr acv alt ame ams amy aoz bck bhd bis blk bra brw bu buc carl cby cdl cgo chl chm cit cmn cps cpt crp cvo dec dnh eec egb ena ers esp est etl fkl fne fort fpk fsd ghg03 ghg06 ghg09 ghg10 gic gif gsn hct hdp hei hel hkg hnp inu inx01 inx02 inx03 inx04 inx05 inx06 inx07 inx08 inx09 inx10 inx11 inx12 inx13 inx14 inx15 ivi izo jfj kas lan lew lfs lhw llb lmp lmu lut malj mbo mhd mkn mko mlh mlo mnc mnm mvy ndao notr nwr ofr oli omp omt ong owa oyq pal pdm prs puy pv rba rce rgv ric rkw rmm rrl run ryo sdz sgc sgp sig smo snj snp spl spo ssc syo thd tik tpd uld uny uto vac wao wes wsa xgl xic yon zep zsf
+! echo `find -L . -type f -name '*_surface-insitu_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $5}' | sort | uniq`
+CO2.obspack.surface-insitu.accept       : allhours allhours-10magl allhours-121magl allhours-125magl allhours-130magl allhours-136magl allhours-200magl allhours-20magl allhours-21magl allhours-39magl allhours-40magl allhours-41magl allhours-54magl allhours-58magl allhours-60magl allhours-70magl allhours-75magl allhours-76magl allhours-87magl allvalid allvalid-10magl allvalid-11magl allvalid-128magl allvalid-134magl allvalid-17magl allvalid-21magl allvalid-5magl allvalid-60magl allvalid-91magl allvalid-9magl baseline continental marine nonlocal representative
+
+! echo `find -L . -type f -name '*_surface-pfp_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2}' | sort | uniq`
+CO2.obspack.surface-pfp.sites           : amt bao crv inx lef lew mbo mrc msh mwo nwr sct sgp str wbi wgc wkt
+! echo `find -L . -type f -name '*_surface-pfp_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $5}' | sort | uniq`
+CO2.obspack.surface-pfp.accept          : allvalid-107magl allvalid-116magl allvalid-11magl allvalid-121magl allvalid-122magl allvalid-125magl allvalid-129magl allvalid-130magl allvalid-137magl allvalid-232magl allvalid-244magl allvalid-300magl allvalid-305magl allvalid-32magl allvalid-379magl allvalid-396magl allvalid-39magl allvalid-3magl allvalid-40magl allvalid-457magl allvalid-46magl allvalid-484magl allvalid-54magl allvalid-60magl allvalid-89magl allvalid-95magl allvalid-east allvalid-south
+
+! echo `find -L . -type f -name '*_tower-insitu_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $2}' | sort | uniq`
+CO2.obspack.tower-insitu.sites          : amt azv bao bik bir brm brz bsd cbw cop cra crv dem dvv gat gci01 gci02 gci03 gci04 gci05 hfm hpb htm hun igr ipr jar jfj jue kcmp kit kre krs lef lin mrc nor noy ohp ope osi oxk pui rgl roc sac sct smr sno ssl ste svb svv tac toh trn tta utdbk utimc utmsa utmur utrpk utsug utsun utuou vgn wbi wgc wkt wsd yak
+! echo `find -L . -type f -name '*_tower-insitu_*.nc' |  awk -F'/' '{print $NF}' | awk -F'[_.]' '{print $5}' | sort | uniq`
+CO2.obspack.tower-insitu.accept         : allhours allhours-200magl allhours-269magl allhours-31magl allvalid allvalid-100magl allvalid-107magl allvalid-108magl allvalid-10magl allvalid-110magl allvalid-115magl allvalid-11magl allvalid-120magl allvalid-122magl allvalid-125magl allvalid-127magl allvalid-12magl allvalid-131magl allvalid-132magl allvalid-13magl allvalid-140magl allvalid-147magl allvalid-150magl allvalid-15magl allvalid-163magl allvalid-16magl allvalid-17magl allvalid-180magl allvalid-185magl allvalid-187magl allvalid-2 allvalid-200magl allvalid-207magl allvalid-20magl allvalid-212magl allvalid-216magl allvalid-21magl allvalid-222magl allvalid-22magl allvalid-23magl allvalid-244magl allvalid-248magl allvalid-24magl allvalid-250magl allvalid-252magl allvalid-25magl allvalid-27magl allvalid-29magl allvalid-300magl allvalid-305magl allvalid-30magl allvalid-31magl allvalid-32magl allvalid-341magl allvalid-35magl allvalid-379magl allvalid-396magl allvalid-40magl allvalid-42magl allvalid-43magl allvalid-44magl allvalid-457magl allvalid-45magl allvalid-47magl allvalid-484magl allvalid-48magl allvalid-50magl allvalid-52magl allvalid-54magl allvalid-58magl allvalid-5magl allvalid-60magl allvalid-61magl allvalid-62magl allvalid-63magl allvalid-67magl allvalid-70magl allvalid-72magl allvalid-75magl allvalid-76magl allvalid-77magl allvalid-80magl allvalid-82magl allvalid-84magl allvalid-85magl allvalid-89magl allvalid-90magl allvalid-93magl allvalid-98magl allvalid-99magl allvalid-9magl allvalid-south
+
+! Which types of sites need to be sub-sampled according to time of day? Not relevant here because we are not doing data selection
+CO2.obspack.time_of_day.subsample       :
+
+! What are the errors to assign to individual measurements?
+CO2.obspack.aircore.sampling.error          : 0.5
+CO2.obspack.aircraft-flask.sampling.error   : 0.2
+CO2.obspack.aircraft-insitu.sampling.error  : 0.5
+CO2.obspack.aircraft-pfp.sampling.error     : 0.2
+CO2.obspack.shipboard-flask.sampling.error  : 0.2
+CO2.obspack.shipboard-insitu.sampling.error : 0.5
+CO2.obspack.surface-flask.sampling.error    : 0.2
+CO2.obspack.surface-insitu.sampling.error   : 0.2
+CO2.obspack.surface-pfp.sampling.error      : 0.2
+CO2.obspack.tower-insitu.sampling.error     : 0.2
+
+! What metadata about a site should we read in? These should be names of netcdf file attributes. However, if an attribute is
+! called 'site_latitude', we don't want the entry in the site dictionary to be called that. We would rather call it 'lat'.
+! Hence, this shall be a list of tuples, in the format name1,attr1 name2,attr2 ...
+CO2.obspack.site.metadata                   : name,site_name lab,lab_1_name lab_abbr,lab_1_abbr latitude,site_latitude \
+                                              longitude,site_longitude elevation,site_elevation country,site_country
+
+! If we do not want to assimilate CO2 observations, what error should we assign them?
+CO2.point.unassimilate.mdm          : 1.0e+30 ! ppm
+
+output.point.CO2.minerror           : 0.01 ! ppm
+! Model error based on neighbors
+output.point.errors.CO2             : 2

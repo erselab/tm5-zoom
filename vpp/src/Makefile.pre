@@ -1,0 +1,18 @@
+#
+# Makefile for TM# emission preprocessor
+#
+
+# --- help --------------------------------------
+
+help:
+	@echo " "
+	@echo " usage:"
+	@echo " "
+	@echo "   make vpp.exe        # compile executable"
+	@echo " "
+	@echo "   make clean          # remove vpp objects"
+	@echo "   make clean-all      # idem, plus all tmkit objects"
+	@echo " "
+
+# --- compiler and flags ------------------------
+

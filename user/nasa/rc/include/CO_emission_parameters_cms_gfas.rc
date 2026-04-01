@@ -1,0 +1,70 @@
+CO.emission.class           : CO_Emissions
+CO.emission.inputdir        : ${tm5.data.input.dir}/fluxes/CO
+
+CO.production.routine       : CO_prod_IMAGES
+CO.global surface.routine   : Global_surface
+CO.fossil fuel.routine      : MACCity
+CO.biomass burning.routine  : GFASv12_daily
+CO.natural.routine          : Surface_other
+
+! Sometimes we just want the total biomass burning in a period, and not three hourly emissions
+CO.bb.agg.routine           : BiomassBurning_GFASv12
+
+NMVOC.IMAGES.inputdir       : ${tm5.data.input.dir}/chemistry/IMAGES/poste
+CO.IMAGES.production.file   : ${NMVOC.IMAGES.inputdir}/pCO_vmrHCHO_IMAGES_%Y%m.nc
+
+CO.oceanic.POET.file        : ${CO.emission.inputdir}/POET_oceanic_CO_1990_33877.nc
+CO.biogenic.MEGANv2.file    : ${CO.emission.inputdir}/MEGANv2_biogenic_CO_2000_32123.nc
+
+CO.emission.MACCity.file    : ${CO.emission.inputdir}/MACCity_anthro_CO_2000-2020_14664.nc
+
+CO.NMVOC.production.choice  : 4
+CO.NMVOC.contains.CH4       : T
+
+! GFED4.1 keys
+GFED41s.CO.dry_matter.file  : ${tm5.data.input.dir}/fluxes/GFED/4.1s/GFED4.1s_%Y.hdf5
+GFED41s.CO.emission_factors : ${tm5.data.input.dir}/fluxes/GFED/4.1s/ancill/GFED4_Emission_Factors.txt
+GFED41s.CO.subs_types       : SAVA     BORF     TEMF     DEFO     PEAT     AGRI
+
+CO.production.dailycycle        : T
+CO.biomass burning.dailycycle   : T
+CO.dailycycle.prefix            : CO_dailyCycle_
+
+CO.production.source.resolution.temporal        : 86400
+CO.biomass burning.source.resolution.temporal   : 86400
+
+CO.biomass burning.sep_error    : T
+CO.biomass burning.err.routine  : BiomassBurning_hybrid_spread
+CO.bb.err_spread.routines       : BiomassBurning_FINN GFED41s BiomassBurning_GFASv12
+CO.biomass.unc.factor.diff      : 1.0
+CO.biomass.unc.factor.avg       : 1.0
+
+! FINN keys
+FINN.CO.emission.file       : ${CO.emission.inputdir}/FINN/FINNv15_global_%Y_CO_0.5x0.5.nc
+FINN.CO.add.trash.emission  : F
+FINN.CO.trash_burning.file  : ${CO.emission.inputdir}/FINN/ALL_Emiss_04282014.nc
+
+! GFAS keys
+GFAS.CO.emission.file       : ${CO.emission.inputdir}/GFAS/v1.0/GFASv1.0_biomassBurning_CO_2003-2013_4114.nc
+GFAS.v12.emission.file      : ${CO.emission.inputdir}/GFAS/v1.2/1x1/%Y/%m/gfas_%Y%m%d.nc
+
+! Vertical distribution of biomass burning
+IS4FIRES.profile.inputdir       : ${CO.emission.inputdir}/IS4FIRES/profiles
+! profile_IS4FIRES_daynight = 1
+! profile_IS4FIRES_mean = 2
+! profile_Freitas = 10 (not yet implemented, no plan in the near future)
+CO.bb.injection.profile.choice  : 1
+
+!fvert.inputdir                  : ${CO.emission.inputdir}/profiles
+!fvert.nmvoc                     : fvert_nmvoc_2005.nc4
+!fvert.total                     : FVERT_ALL-from-inventory-2010_1x1.nc4
+!fvert.rest                      : FVERT_rest_ANT_NAT_1x1.nc4
+
+!! CH4 fields
+!ch4_daily.inputdir          : ${tm5.data.input.dir}/CH4_mmix_APOS/
+!ch4_daily.prefix            : mmix_APOS_glb6x4_
+!ch4.inputdir                : ${tm5.data.input.dir}/molefractions/Houweling/CH4
+!! Choose the CH4 field to use, 1 being Sander's posterior field
+!ch4.choice                  : 1
+!! Where to store the coarsened CH4 fields?
+!CH4.Houweling.storedir      : ${my.run.dir}/CH4/Houweling

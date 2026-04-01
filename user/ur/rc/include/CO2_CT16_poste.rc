@@ -1,0 +1,19 @@
+CO2.emission.class                  : CO2_Emissions
+
+CO2.oceanic flux.routine            : ReadCTFlux_oce
+CO2.terrestrial flux.routine        : readBioFireFlux
+CO2.fossil fuel.routine             : ReadCTFlux_fossil
+CO2.biosphere flux.routine          : ReadCTFlux_bio
+CO2.fire flux.routine               : ReadCTFlux_fire
+
+CO2.oceanic flux.source.resolution.temporal     : 10800
+CO2.terrestrial flux.source.resolution.temporal : 10800
+CO2.fossil fuel.source.resolution.temporal      : 10800
+
+CO2.terrestrial flux.dailycycle     : T
+CO2.oceanic flux.dailycycle         : T
+CO2.fossil fuel.dailycycle          : T
+CO2.dailycycle.prefix               : CO2_dailyCycle_
+CO2.dailycycle.type                 : 1
+
+carbontracker.output.file.pattern   : ${tm5.data.input.dir}/fluxes/CO2/CT2016/apos/daily/CT2016.flux1x1.%Y%m%d.nc

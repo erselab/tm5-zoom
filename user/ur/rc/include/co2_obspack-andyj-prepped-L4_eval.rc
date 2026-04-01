@@ -1,0 +1,27 @@
+CO2.obs.point.class                 : ObsPack_AndyJ_prepped_OCO2    ! from Observations.py
+CO2.departures.point.class          : CT2013_CO2_dep                ! from PointObs.py
+
+! Should we take modeled gradients into account?
+point.CO2.only.obs.error            : T
+
+! Obspack data
+CO2.obspack.root                    : ${tm5.data.input.dir}/observations/point/AndyJ_prepped
+CO2.obspack.versions                : L4_eval
+
+CO2.obspack.sampling.strategy       : 3
+CO2.obspack.static_platforms        : surface-flask surface-insitu surface-pfp tower-insitu
+! For the static platforms, we should try to match the sampling locations with those defined in the station list file
+CO2.obspack.surface-flask.obs_type  : FM
+CO2.obspack.surface-insitu.obs_type : CM
+CO2.obspack.surface-pfp.obs_type    : TM
+CO2.obspack.tower-insitu.obs_type   : CM
+
+! If we do not want to assimilate CO2 observations, what error should we assign them?
+CO2.point.unassimilate.mdm          : 1.0e+30 ! ppm
+
+output.point.CO2.minerror           : 0.01 ! ppm
+! Model error based on neighbors
+output.point.errors.CO2             : 2
+
+! Should we add Luciana Gatti's data over the Amazon?
+CO2.add.gatti.data                  : F

@@ -1,0 +1,42 @@
+CO.obs.sat.class                        : IASI
+CO.departures.sat.class                 : IASI
+CO.optimize.sat.bias.parameter          : F
+CO.sat.bias.num_params                  : 0
+satellite.CO.only.obs.error             : T
+! Should we limit the observations based on the zoom definition?
+satellite.IASI.CO.limit_obs.by_region   : T
+satellite.IASI.CO.obslimit.region       : ${my.region2}
+
+! taa inner region
+!satellite.IASI.CO.minimum.latitude      : -32.0
+!satellite.IASI.CO.maximum.latitude      :   8.0
+!satellite.IASI.CO.minimum.longitude     : -75.0
+!satellite.IASI.CO.maximum.longitude     :  51.0
+
+satellite.IASI.CO.sampling.strategy     : 3
+satellite.IASI.CO.data.folder           : ${tm5.data.input.dir}/observations/IASI/DATA
+satellite.IASI.CO.vertical.levels       : 19
+! The file name changed in Sep 2014, so now I create symlinks of the following pattern to point to the correct file on each day
+satellite.IASI.CO.filename.pattern      : %Y/iasi_CO_LATMOS_ULB_%Y%m%d.txt
+satellite.IASI.CO.grid.observations     : F
+
+! The following is historical (does not work)
+!satellite.IASI.CO.url.pattern           : http://ether.ipsl.jussieu.fr/ether/pubipsl/iasiaco/v20100815/%Y/%m/iasi_CO_LATMOS_ULB_%Y%m%d_v20100815.txt
+! The following is from their documentation (does not work either)
+!satellite.IASI.CO.url.pattern           : http://www.pole-ether.fr/iasiaco/v20100815/%Y/%m/iasi_CO_LATMOS_ULB_%Y%m%d_v20100815.txt
+! The following is by copying a link from their calendar, up to September 29, 2014
+!satellite.IASI.CO.url.pattern           : http://ether.ipsl.jussieu.fr/ether/pubipsl/iasiaco/v20100815/%Y/%m/iasi_CO_LATMOS_ULB_%Y%m%d_v20100815.txt
+! From September 30, 2014 onward, the file name pattern is
+satellite.IASI.CO.url.pattern           : http://ether.ipsl.jussieu.fr/ether/pubipsl/iasiaco/v20140922/%Y/%m/iasi_CO_LATMOS_ULB_%Y%m%d_v20140922.txt
+
+output.satellite.meteo.CO               : T
+! The following is to optionally de-weight IASI total columns in favor of in situ CO observations
+satellite.IASI.CO.error.inflation       : 50.0
+
+CO.satellite.unassimilate.mdm           : 1e+50 ! molec/cm^2
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period                   : d
+! The following key is irrelevant, because we are only using the obs error (satellite.CO.only.obs.error = T)
+output.satellite.errors                         : 2d
+output.satellite.interpolation                  : 3

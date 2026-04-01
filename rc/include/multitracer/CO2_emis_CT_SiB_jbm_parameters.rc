@@ -1,0 +1,18 @@
+!CO2.emission.class              : SiB_CT2011
+CO2.emission.class              : Miller_CO2
+emission.CO2.fire.version       : GFED3
+emission.CO2.fossil.version     : ODIAC
+emission.CO2.biosphere.version  : CASA-GFED2
+emission.CO2.ocean.version      : Jacobson
+emission.CO2.CT2011.dir         : ${tm5.data.input.dir}/fluxes/CO2/CT2011/prior fluxes
+emission.CO2.SiB.dir            : ${tm5.data.input.dir}/fluxes/CO2/SiB fluxes/hourly
+
+emission.CO2.miller.input.dir   : ${tm5.data.input.dir}/fluxes/CO2/Miller/%Y/%m
+
+CO2.emission.dailycycle         : T
+CO2.dailycycle.type             : 1 ! 0 for scaling, 1 for adding
+CO2.dailycycle.prefix           : CO2_dailyCycle_
+
+optimize.CO2.precon.minimum.error           : 0.005
+optimize.CO2.precon.minimum.depends.average : F
+optimize.CO2.precon.enforce.minimum.error   : T

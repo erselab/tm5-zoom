@@ -1,0 +1,69 @@
+CH4.obs.point.class                 : ObsPack
+CD13C.obs.point.class               : ObsPack_ch4c13
+
+my.postprocess.class                : CH4_C13_ObsPack
+
+CH4.departures.point.class          : CH4_tot_dep
+CD13C.departures.point.class        : CH4_C13_dep
+
+#for tracer in CH4 CD13C :
+! Should we take modeled gradients into account? 'T' means 'No'.
+point.tracer.only.obs.error         : F
+! Parameters for user_output_flask
+point.tracer.sampling.strategy      : 3
+! If we do not want to assimilate some observations, what error should we assign them?
+tracer.point.unassimilate.mdm       : 1.0e+30
+! For which labs do we respect the qcflag? Only NOAA (1) and INSTAAR (7) for now
+tracer.respect.qcflag.labs          : 1 7
+#endfor
+
+output.point.CH4.minerror           : 0.01
+output.point.CD13C.minerror         : 0.001
+
+CH4.obspack.versions  : obspack_ch4_1_GLOBALVIEWplus_v6.0_2023-12-01 obspack_ch4_1_test_carbontracker_ch4_v2.0_2024-07-11 obspack_ch4_1_test_niwa_2024-08-07 obspack_ch4_1_test_uu_2024-08-07 obspack_ch4_1_test_noaa_flask_2024-08-07 obspack_ch4_1_test_act_2024-08-13 obspack_ch4_1_test_tu_ch4_2024-08-14
+CH4.obspack.root      : ${GCPROJ}/observations/point/ObsPack
+
+#for obspack_ver in ${CH4.obspack.versions} :
+CH4.obspack.selection.obspack_ver :  ${CH4.obspack.root}/obspack_ver/obspack_ver_data_selection.csv
+#endfor
+
+#for tracer in CH4 CD13C :
+tracer.obspack.static_platforms        : surface-flask surface-insitu surface-pfp tower-insitu
+tracer.obspack.surface-flask.obs_type  : FM
+tracer.obspack.surface-insitu.obs_type : CM
+tracer.obspack.surface-pfp.obs_type    : FM
+tracer.obspack.tower-insitu.obs_type   : CM
+#endfor
+
+CH4.obspack.sampling.strategy : ${point.CH4.sampling.strategy}
+CH4.obspack.value_std_dev.min : 0.5
+
+CH4.obspack.site.metadata     : name,site_name latitude,site_latitude longitude,site_longitude elevation,site_elevation country,site_country
+
+CD13C.obspack.versions : obspack_ch4c13_1_test_ch4_isotope_2024-08-08 obspack_ch4_1_test_act_2024-08-13
+CD13C.obspack.root     : ${GCPROJ}/observations/point/ObsPack
+
+CD13C.obspack.sampling.strategy : ${point.CH4.sampling.strategy}
+
+#for obspack_ver in ${CD13C.obspack.versions} :
+CD13C.obspack.selection.obspack_ver :  ${CD13C.obspack.root}/obspack_ver/obspack_ver_data_selection.csv
+#endfor
+
+! if a ch4 obs is not assimilated, should the corresponding c13 obs be assimilated?
+CD13C.assim.follows.CH4 : F
+
+! provide matching CH4 obspack files for those C13 files where automatic matching does not work
+CD13C.to.CH4.map.ch4c13_syo_surface-flask_8_allvalid.nc       : ch4_syo_surface-insitu_8_representative.nc
+CD13C.to.CH4.map.ch4c13_arh_surface-flask_15_baseline.nc      : ch4_arh_surface-insitu_15_baseline.nc
+CD13C.to.CH4.map.ch4c13_bhd_surface-flask_15_baseline.nc      : ch4_bhd_surface-insitu_15_baseline.nc
+CD13C.to.CH4.map.ch4c13_con_aircraft-flask_8_allvalid.nc      : ch4_con_aircraft-flask_42_allvalid.nc
+CD13C.to.CH4.map.ch4c13_inx_surface-pfp_7_allvalid.nc         : ch4_inx_surface-pfp_1_allvalid-121magl.nc
+CD13C.to.CH4.map.ch4c13_sur_aircraft-flask_8_allvalid.nc      : ch4_sur_aircraft-flask_20_allvalid.nc
+CD13C.to.CH4.map.ch4c13_kco_surface-flask_7_representative.nc : ch4_kco_surface-flask_1_allvalid.nc
+CD13C.to.CH4.map.ch4c13_nya_surface-flask_8_allvalid.nc       : ch4_nya_surface-flask_8_allvalid.nc
+
+! define tolerances for matching d13C to CH4 obs
+ch4c13_krk_surface-insitu_118_allvalid.nc.d13c_to_ch4.matching.tolerance : dt=20
+ch4c13_oxk_surface-flask_45_representative.nc.d13c_to_ch4.matching.tolerance : dt=30
+ch4c13_sis_surface-flask_45_representative.nc.d13c_to_ch4.matching.tolerance : dt=5
+ch4c13_nya_surface-flask_8_allvalid.nc.d13c_to_ch4.matching.tolerance : dt=60

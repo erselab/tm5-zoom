@@ -1,0 +1,4 @@
+noaa.aircraft.data.folder       : ${my.home}/input/ccg/co2/aircraft
+noaa.aircraft.sampling.strategy : 3
+noaa.aircraft.sampling.error    : 1.0
+noaa.aircraft.campaign.list     : ${noaa.aircraft.data.folder}/co2_aircraft_locations.txt

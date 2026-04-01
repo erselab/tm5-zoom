@@ -1,0 +1,21 @@
+CO2.obs.sat.class                           : OCO2_LMT_Kulawik_b10
+CO2.departures.sat.class                    : OCO2_LMT_Kulawik_b10
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+CO2.OCO2.optim.bias_param                   : T
+CO2.sat.bias.num_params                     : 10
+CO2.optimize.sat.bias.parameter             : ${CO2.OCO2.optim.bias_param}
+parameter.apri.filename                     : ${output.satellite.output.directory}/parameter_apri.nc
+parameter.scratch.filename                  : parameter_current.nc
+adjoint.parameter.filename                  : adj_parameter_current.nc
+
+#include include/oco2_parameters_LMT_include.rc
+
+output.satellite.meteo.CO2                  : F
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3

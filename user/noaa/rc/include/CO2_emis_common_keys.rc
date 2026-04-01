@@ -1,0 +1,54 @@
+! Locations of CO2 flux files
+emission.CO2_nat.bio.input.dir      : ${tm5.data.input.dir}/fluxes/CO2/CT2013/CASA GFED 3.1/ei-const
+emission.CO2_nat.bio.input.file     : fluxes_%Y%m.nc
+emission.CO2_nat.fire.input.dir     : ${tm5.data.input.dir}/fluxes/CO2/GFED3.1
+emission.CO2_nat.fire.monthly.file  : GFED3.1_%Y%m_CO2.txt
+emission.CO2_nat.fire.daily.file    : daily/%Y/fraction_emissions_%Y%m%d.nc
+emission.CO2_nat.fire.hourly.file   : 3-hourly/%Y/fraction_emissions_%Y%m.nc
+emission.CO2_nat.ocean.input.dir    : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu/%Y/%m
+emission.CO2_nat.sibcasa.dir        : ${tm5.data.input.dir}/fluxes/CO2/gfed4_daily_sibcasa_3hr
+
+! Where are John Miller's latest 1x1 fluxes?
+emissions.miller.input.dir              : ${CO2}/john/ct13_c14basev7c/eic-b2oifmf/output/fluxes
+emissions.miller.output.dir             : ${tm5.data.input.dir}/fluxes/CO2/Miller/ct13_c14basev7c
+emissions.miller.annual.output.dir      : ${CO2}/john/ct13_c14basev7c/eic-b2oifmf/output/fluxes/yearly
+emissions.miller.annual.file.pattern    : ${emissions.miller.annual.output.dir}/flux1x1_%Y.nc
+! The following lines are for making 1x1 hourly fluxes for the OCO2 folks
+emissions.miller.output.basename        : fossil_fluxes_1x1.nc
+emissions.miller.input.categories       : fossil_flux_imp fossil_flux_b fossil_flux_c
+emissions.miller.output.categories      : flux_a flux_b flux_c
+emissions.miller.input.category.01.name : Miller CO2 (standard CT2013)
+emissions.miller.input.category.02.name : ODIAC
+emissions.miller.input.category.03.name : Miller CO2, distributed according to Vulcan
+
+emission.CO2_ff.fossil.input.dir    : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu/%Y/%m
+
+consolidated.flux.output.dir        : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu
+
+! Ray Nassar's hourly scaling
+CO2_ff.daily.scaling.factor         : ${tm5.data.input.dir}/fluxes/CO2/diurnal_scale_factors.nc
+CO2_ff.weekly.scaling.factor        : ${tm5.data.input.dir}/fluxes/CO2/weekly_factors_scale_China.nc
+CO2_ff.emission.weeklycycle         : F
+
+! EDGAR-specific keys
+emissions.EDGAR.CO2.dir             : ${tm5.data.input.dir}/fluxes/CO2/EDGARv4.2FT2010
+emissions.EDGAR.CO2.fossil_sectors  : 1A1a 1A1c_2G 1A2 1A3a 1A3b 1A3c_e 1A3d 1A4 1B2a 2A 2B_3 2C 7A
+emissions.EDGAR.CO2.growth_rates    : ${tm5.data.input.dir}/fluxes/CO2/BP_flux1x1_annual_1992_2013.nc
+
+! FFDAS-specific keys
+emissions.FFDAS.CO2.file_pattern    : ${tm5.data.input.dir}/fluxes/CO2/FFDAS/yearly/ffdas_flux_%Y.nc
+emission.CO2.regridded.ffdas.patt   : ${tm5.data.input.dir}/fluxes/CO2/FFDAS/distrib/%Y/%m/fossil_fuel_1x1_%Y%m%d.nc
+
+! ODIAC-specific keys
+emissions.ODIAC.CO2.file_pattern    : ${tm5.data.input.dir}/fluxes/CO2/ODIAC/2016/odiac2016_1x1d_%Y.nc
+emission.CO2.regridded.odiac.patt   : ${tm5.data.input.dir}/fluxes/CO2/ODIAC/2018/distrib/%Y/%m/fossil_fuel_1x1_%Y%m%d.nc
+
+! Keys for the trend detection OSSE
+emissions.CO2.trend_simul.bau_table         : ${my.home_dir}/Code/Radiocarbon/Emission scenarios/business_as_usual.txt
+emissions.CO2.trend_simul.indc_table        : ${my.home_dir}/Code/Radiocarbon/Emission scenarios/paris_indc.txt
+emissions.CO2.trend_simul.country_mask_file : ${my.home}/vpp/data/gadm28_adm0_180x360.nc
+EU-15.constituent.countries                 : Austria, Belgium, Denmark, Finland, France, Germany, Greece, Ireland, Italy, Luxembourg, Netherlands, Portugal, Spain, Sweden, United Kingdom
+
+! Keys for reading John Miller's CT2015 FF emissions, from the files he gave Andy
+emissions.CO2.ff.miller.ct2015.filename : ${tm5.data.input.dir}/fluxes/CO2/Miller/ct_miller_20160701/co2ff.country_cdiac_bp.seasnameuras.1x1.%Y.nc
+emissions.CO2.ff.miller.ct2015.var_pfx  : ff_country_new2016a_pro201607011938_

@@ -1,0 +1,6 @@
+my.instrument.point                 : CMDL_CO2
+my.network.point.class              : CT2011 ! could be NOAA_CO2, NOAA_CCG or CT2011
+my.postprocess.class                : Postprocess_CT2011
+point.ct2011.co2.data.folder        : ${my.home}/input/CT2011
+point.ct2011.co2.afternoon.samples  : F
+point.ct2011.co2.station.list       : ${input.dir}/stationlist_CT2011.dat

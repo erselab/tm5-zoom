@@ -1,0 +1,66 @@
+! common folders common to all SpeeDVar runs
+my.home_dir         : /home/${USER}
+my.scratch_dir      : ${SCRATCH}
+my.branch           : var4d-mt
+my.scratch          : ${my.scratch_dir}/${my.branch}
+my.log.dir          : ${my.scratch_dir}/${my.branch}/logs
+! NOAA does not have the nice archiving system of Surfsara, so keep stuff on the 'permanent scratch'
+!my.archive          : /archive/${USER}
+my.archive          : ${my.scratch_dir}/archive
+archive.directory   : ${my.archive}/${my.branch}
+runid               : ${my.branch}
+my.home             : ${my.home_dir}/TM5
+! We should be able to have different executables if we change the source projects, which can happen between different projects
+my.run.dir          : ${my.scratch}/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}
+my.output.dir       : ${my.run.dir}/${my.project}/output
+input.dir           : ${my.run.dir}/${my.project}/input
+my.basename         : tm5-${runid}
+tm5.data.input.dir  : ${my.scratch_dir}/tm5_inputs
+
+my.meteo.source.dir : ${CO2}/METEO
+tmm.output.dir      : ${my.scratch}/tm5_meteo_out/${my.meteo.format}
+
+#if "${meteo.coarsened}" == "F"
+my.meteo.dir        : ${my.meteo.source.dir}
+#else
+my.meteo.dir        : ${tmm.output.dir}
+#endif
+
+my.meteo.unpacked   : F
+! The following keys have no meaning on zeus
+my.meteo.search     :
+
+! basic list of projects for all pyshell runs
+my.proj.root        : proj
+my.tm5.base         : base
+my.projects.basic   : ${my.tm5.base} \
+                      ${my.proj.root}/levels/${ECLEVS} \
+                      ${my.proj.root}/levels/${ECLEVS}/${LEVS} \
+                      ${my.proj.root}/donners \
+                      ${my.proj.root}/restart \
+                      ${my.proj.root}/no_convec \
+                      ${my.proj.root}/linalg/${my.linalg.lib} \
+                      ${my.proj.root}/tracer/${my.tracer.name}
+
+my.projects.output  : ${my.proj.root}/output/all_split
+
+! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+! main output directory
+! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+! destination of output files:
+output.dir          : ${my.output.dir}/<Y1><m1><d1><H1>-<Y2><m2><d2><H2>
+
+! Submit script could replace the 'output.dir' by adding a number
+! of subdirecties. Provide the base path and a list with keys
+! for the subdirectories; the base is ignored if the list is empty.
+! Supported values :
+!   <jobstep>     : jobstep number
+!   <timerange>   : timerange  yyyymmdd_hhmnss__yyyymmdd_hhmnss
+!   runid or other valid rcfile key
+! Note that for standard model runs a new jobstep implies a new timerange only,
+! for 4d-var the jobstep implies a new iteration number.
+!
+output.dir.base         : ${output.dir}
+output.dir.extensions   :
+mass.output.subdir      : mass

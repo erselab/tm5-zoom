@@ -1,0 +1,68 @@
+my.tmm.setup.apply  : F
+my.meteo_id         : I3c ! same as interp3, except that convec files are aver3
+timestep.read       : 10800
+
+!okdebug.tmm         : T
+! okdebug.tmm is False by default
+
+ECLEVS              : ml60
+ECL                 : L60
+
+my.tmm.define       : with_tmm_tm5
+my.meteo.class      : ei
+my.meteo.prod       : tm5
+
+my.meteo.format     :  tm5-hdf    ! old HDF files
+!my.meteo.format     :  tm5-nc     ! NetCDF files
+
+! levels used in meteo.rc
+my.levs.out         :  ${LEVS}
+
+! region names for meteo input:
+region.glbsfc       :  glb100x100
+region.glbml        :  glb100x100
+
+! use diffusion files ?
+diffusion.files     :  T
+
+! Should the diffusion files be compressed? Compression level 1 does most of the work, without significant slowdown.
+diffusion.files.deflate.level   : 1
+
+! destination of diffusion files:
+diffusion.dir       :  ${my.scratch}/dkg/${my.meteo.format}/ec/${my.meteo.class}/${ECLEVS}/${LEVS}
+
+! ensure that it is created;
+! include 'diffusion' in the 'install.tasks' list:
+diffusion.install.dir         :  ${diffusion.dir}
+
+#include ${my.home}/rc/include/pycasso-meteo-tm5.rc
+!#include ${my.home}/proj/nc_meteo/rc/pycasso-meteo-tm5.rc
+
+!!... this is machine dependend ..
+!! keys for unpacking meteo from /archive/sbasu/meteo
+!my.meteo.archive    : /archive/sbasu/meteo/ec/ei
+!meteo.working.dir   : ${my.scratch_dir}/meteo
+!...
+
+! region name for meteo input
+#if "${my.meteo.resol}" == "glb100x100" :
+my.region1m         : glb100x100
+#if "${my.region2}" != "" :
+my.region2m         : glb100x100
+#else
+my.region2m         :
+#endif
+#if "${my.region3}" != "" :
+my.region3m         : glb100x100
+#else
+my.region3m         :
+#endif
+my.levs             :  all
+#elif "${my.meteo.resol}" == "coarsened" :
+my.region1m         : ${my.region1}
+my.region2m         : ${my.region2}
+my.region3m         : ${my.region3}
+my.levs             : ${my.levs.out}
+#else
+#error "unsupported meteo resolution : ${my.meteo.resol}"
+#endif

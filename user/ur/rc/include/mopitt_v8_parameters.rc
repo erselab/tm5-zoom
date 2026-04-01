@@ -1,0 +1,14 @@
+CO.obs.sat.class                        : MOPITT_V8
+CO.departures.sat.class                 : MOPITT_V8
+CO.optimize.sat.bias.parameter          : F
+CO.sat.bias.num_params                  : 0
+
+output.satellite.meteo.CO               : F
+CO.satellite.unassimilate.mdm           : 1e+50 ! molec/cm^2
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period           : d
+output.satellite.errors                 : 2d
+output.satellite.interpolation          : 3
+
+#include mopitt_v8_parameters_include.rc

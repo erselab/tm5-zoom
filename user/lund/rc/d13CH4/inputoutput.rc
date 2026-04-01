@@ -1,0 +1,41 @@
+! outputs and adjoint inputs
+
+output.mix.tstep            : 10800 
+output.mix.filename.prefix  : mix_
+
+output.mix                 : F
+output.mix.zoom            : T
+output.point               : T
+output.satellite           : F
+output.station.timeseries  : T
+output.totalcol            : F
+output.tccon               : F
+
+output.point.infile        : ${output.dir}/point_input.nc4
+output.point.interpolate   : T
+output.point.timewindow    : 2 ! hours
+output.point.verbose       : F
+output.point.meteo         : F
+output.point.errors        : gradient
+output.point.sample.parent : T
+output.point.dryair.mixratio : F
+output.point.CH4.minerror  : 2.4
+output.point.C13CH4.minerror  : 2.4
+output.point.interpolation : 3 ! 1: gridbox, 2: slopes, 3: linear
+input.station.filename     : ${my.input.dir}/stationlist_CH4_selection.dat
+output.station.timeseries.filename : ${my.input.dir}/stationlist_CH4_selection.dat
+output.station.verbose     : F
+output.station.meteo       : T
+
+CH4.obs.point.class        : ch4_obs
+C13CH4.obs.point.class     : c13ch4_obs
+
+point.noaa.ch4.data.folder : /archive/houwelng/INPUT/OBSERVATIONS/NOAA/event
+point.noaa.ch4.sampling.strategy : 3
+
+adjoint.input.satellite    : F
+adjoint.input.point        : T
+
+! keys added for compatibility with cy3 pyshell
+output.point.input.dir     : ${output.dir}
+output.point.split.period  : a   ! a / m / d

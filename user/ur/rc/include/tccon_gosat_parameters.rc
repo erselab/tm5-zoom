@@ -1,0 +1,47 @@
+CO2.obs.sat.class                           : OCO2_and_TCCON
+CO2.departures.sat.class                    : OCO2_and_TCCON
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+CO2.sat.instruments                         : GOSAT_ACOS GOSAT_RemoTeC TCCON
+
+CO2.obs.TCCON.class                         : TCCON_ODell_filtered
+CO2.dep.TCCON.class                         : TCCON
+#include tccon_odell_filtered_include.rc
+
+CO2.obs.GOSAT_ACOS.class                    : GOSAT_ACOS
+CO2.dep.GOSAT_ACOS.class                    : GOSAT_ACOS
+#include gosat_acos_include.rc
+
+CO2.obs.GOSAT_RemoTeC.class                 : GOSAT_RemoTeC
+#if "${optimize.parameter}" == "T":
+CO2.dep.GOSAT_RemoTeC.class                 : GOSAT_RemoTeC_land_ocean_bc
+parameter.apri.filename                     : ${output.satellite.output.directory}/parameter_apri.nc
+parameter.scratch.filename                  : parameter_current.nc
+adjoint.parameter.filename                  : adj_parameter_current.nc
+CO2.sat.bias.num_params                     : 2
+#else
+CO2.dep.GOSAT_RemoTeC.class                 : GOSAT_RemoTeC
+#endif
+#include gosat_remotec_include.rc
+
+satellite.CO2.daily.summary.files           : T
+satellite.daily.summary.species             : CO2
+! No need to summarize TCCON into aily files, since another routine classifies them by site
+satellite.CO2.daily.summary.instruments     : GOSAT_ACOS GOSAT_RemoTeC
+
+CO2.optimize.sat.bias.parameter             : ${optimize.parameter}
+CO2.GOSAT_RemoTeC.optim.bias_param          : ${optimize.parameter}
+
+! TCCON calculation needs the model water
+output.satellite.meteo.CO2                  : T
+! We need to read in the suggested model error and use that if the following is T
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+! Since TCCON, GOSAT and OCO2 all have their own summary files, no need to add them to the aggregated obs file as well
+summary.includes.sat.obs                    : F
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period               : m
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3

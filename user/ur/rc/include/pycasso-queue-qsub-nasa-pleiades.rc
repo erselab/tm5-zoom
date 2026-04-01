@@ -1,0 +1,173 @@
+!
+! settings for QSUB queue on Pleiades
+!
+
+! queue system (bsub,loadleveler)
+queue                   : qsub
+queue.qsub.job_modifier : #PBS
+
+! header and footer files
+queue.qsub.pleiades.job.header.file : ${my.home}/user/nasa/rc/include/pleiades_job_header.txt
+
+! passed directly:
+queue.qsub.submit.options   :
+
+queue.qsub.name.append.jobstep  : T
+
+! list of queue options (same for each step):
+! this should contain all options, including those not specified in this file
+!queue.qsub.options.default  : A q r j W m M v l N o e
+queue.qsub.options.default  : q r j W m M v l N o e k
+! For VPP, we want the option of being able to specify some job parameters in the rc file, so we put here only a subset of keys
+!queue.qsub.options.vpp      : A q W m M N v l
+queue.qsub.options.vpp      : q W m M N v l
+
+! We can define step-specific options with queue.qsub.options.init, etc. For each step, the options
+! below are added to the list specified by queue.qsub.options.default
+!queue.qsub.options.init     : l N
+!queue.qsub.options.run      : l N
+!queue.qsub.options.done     : l N
+
+! These are options to pass to qsub. For example, one option of qsub is 'qsub -N jobname'.
+! If we define a queue.qsub.option.N, then that will be passed to qsub, prepended by '-N'.
+
+! -A account
+!    Declares an account to charge the run to. On pleiades, the way to charge to a specific project is NOT to use the -A flag,
+!    but to use -W group_list flag. Therefore, this flag will not be used.
+
+!queue.qsub.option.A         : ${pleiades.account}
+
+! -N name
+!    Declares a name for the job.  The name specified may be up to and including 15 characters in length.
+!    It must consist of printable, non white space characters with the first character alphabetic.
+!    If the -N option is not specified, the job name will be the base name of the job script file specified on
+!    the command line.  If no script file name was specified and the script was read from the standard input,
+!    then the job name will be set to STDIN.
+
+queue.qsub.option.N.init    :  ${job.name}.i
+queue.qsub.option.N.run     :  ${job.name}.r
+queue.qsub.option.N.done    :  ${job.name}.d
+queue.qsub.option.N.dep     :  ${job.name}.h
+queue.qsub.option.N.vpp     :  vpp-${my.project}
+
+! -v variable_list
+!    Expands the list of environment variables that are exported to the job.
+!    In addition to the variables described in the "Description" section above, variable_list names environment
+!    variables from the qsub command environment which are made available to the job when it executes.  The
+!    variable_list is a comma separated list of strings of the form variable or variable=value. These variables
+!    and their values are passed to the job.
+
+queue.qsub.option.v         : OMP_NUM_THREADS=${par.nthread},KMP_STACKSIZE=512M,KMP_AFFINITY=scatter,HDF5_USE_FILE_LOCKING=FALSE
+queue.qsub.option.v.dep     : OMP_NUM_THREADS=1,KMP_STACKSIZE=256M,KMP_AFFINITY=scatter
+queue.qsub.option.v.done    : OMP_NUM_THREADS=${par.maxthreads},KMP_AFFINITY=scatter,HDF5_USE_FILE_LOCKING=FALSE
+queue.qsub.option.v.vpp     : MPI_BUFS_PER_PROC=256,KMP_STACKSIZE=512M,MPI_DSM_DISTRIBUTE=0,KMP_AFFINITY=disabled,MPI_DSM_VERBOSE=1,MPI_LAUNCH_TIMEOUT=60
+
+! -p priority
+!    Defines the priority of the job. Values can range from -1024 and +1023, with 0 being the default. This
+!    defines the ranking of different jobs for one user; only the admin can rank jobs across users.
+
+!queue.qsub.option.p         : 0
+
+! -d path
+!    Defines the working directory path to be used for the job.  If the -d option is not specified, the default
+!    working directory is the home directory. This option sets the environment variable PBS_O_INITDIR.
+
+!queue.qsub.option.d         : ${my.run.dir}
+
+! -q destination
+!    Defines the destination of the job.  The destination names a queue, a server, or a queue at a server.
+
+queue.qsub.option.q         : normal
+queue.qsub.option.q.done    : long
+
+! queue and number of processors
+!
+!  Modify as appropriate for your particular run.
+!  See function QueueOptions_QSub in base/trunk/bin/submit_tm5_tools.py
+!  to see for how init/run/done steps are implemented.
+!
+! -l resource_list
+!    Defines the resources that are required by the job and establishes a limit to the amount of resource that
+!    can be consumed.  If not set for a generally available resource, such as CPU time, the limit is infinite.
+!    The resource_list argument is of the form:
+!    resource_name[=[value]][,resource_name[=[value]],...]
+!    For qsub, 'walltime' can be specified as HH:MM:SS, or integer seconds. However, queue_utils.py/modifyResList cannot
+!    distinguish between colons that separate attributes, such as "select=1:model=ivy:ompthreads=20", from colons that are
+!    inside a single value, such as "walltime=8:00:00". For that reason, in the rc file we will specify walltime in integer seconds.
+
+! The init option for 4DVAR is only used for 4DVAR 'initiate' and 'restart'
+queue.qsub.option.l.init    :  select=1:ncpus=${par.nthread}:model=${queue.cpu.model}:ompthreads=${par.nthread},walltime=7200,site=${site.requirements.nasa.nas}
+queue.qsub.option.l.run     :  select=${par.ntask}:ncpus=${par.nthread}:model=${queue.cpu.model}:ompthreads=${par.nthread},walltime=24000,site=${site.requirements.nasa.nas}
+
+! Calculation of departures is fast, and when it's not we will specify the wall clock time on the command line
+queue.qsub.option.l.dep     :  select=1:ncpus=${par.workers}:model=${queue.cpu.model}:ompthreads=1,walltime=3600,site=${site.requirements.nasa.nas}
+
+! For 4DVAR, there is some expensive computation at the end for transforming eigenvectors to model space
+! which is very parallelizable. So we use the full 12 threads and the full 8 hours. Now we even have MPI
+! capability, so we'll use multiple nodes. But the number of nodes will be determined at runtime.
+queue.qsub.option.l.done    :  select=1:ncpus=${par.maxthreads}:model=${queue.cpu.model}:ompthreads=${par.maxthreads},walltime=86400,site=${site.requirements.nasa.nas}
+
+! For VPP, we use many nodes and the maximum number of threads possible per node
+queue.qsub.option.l.vpp     :  walltime=${vpp.walltime},select=${vpp.nodes}:mpiprocs=${vpp.procs_per_node}:ompthreads=${vpp.nthread}:model=${vpp.cpu.model},site=${site.requirements.vpp.nasa.nas}
+
+! -r y|n
+!    Declares whether the job is rerunable.  See the qrerun command.  The option argument is a single character,
+!    either y or n. If the argument is "y", the job is rerunable.  If the argument is "n", the job is not
+!    rerunable.  The default value is ’y’, rerunable.
+
+queue.qsub.option.r         :  n
+
+! -j join
+!    Declares if the standard error stream of the job will be merged with the standard output stream of the job.
+!    An option argument value of oe directs that the two streams will be merged, intermixed, as standard output.
+!    An option argument value of eo directs that the two streams will be merged, intermixed, as standard error.
+!    If the join argument is n or the option is not specified, the two streams will be two separate files.
+
+queue.qsub.option.j         :  oe
+
+! -m mail_options
+!    Defines the set of conditions under which the execution server will send a mail message about the job.  The
+!    mail_options argument is a string which consists of either the single character "n", or one or more of the
+!    characters "a", "b", and "e". If the -m option is not specified, mail will be sent if the job is aborted.
+!
+!    If the character "n" is specified, no mail will be sent.
+!    For the letters "a", "b", and "e":
+!    a  mail is sent when the job is aborted by the batch system.
+!    b  mail is sent when the job begins execution.
+!    e  mail is sent when the job terminates.
+
+queue.qsub.option.m         : a
+
+! -M user_list
+!    Declares the list of users to whom mail is sent by the execution server when it sends mail about the job.
+!    The user_list argument is of the form: user[@host][,user[@host],...]
+!    If unset, the list defaults to the submitting user at the qsub host, i.e. the job owner.
+
+queue.qsub.option.M         : ${my.email}
+
+! Charge to the correct project
+queue.qsub.option.W         : umask=33,group_list=${pleiades.account}
+
+! -o path
+! -e path
+!    Defines the path to be used for the standard output and standard error streams of the batch job.  The path
+!    argument is of the form:
+!        [hostname:][path_name]
+!    where  hostname  is  the  name of a host to which the file will be returned and path_name is the path name
+!    on that host in the syntax recognized by POSIX.
+!queue.qsub.option.o         : ${output.dir}/stdout.${jobstep}
+!queue.qsub.option.e         : ${output.dir}/stderr.${jobstep}
+! Both of the above will be filled in by the python script making the job script
+
+! -k <discard>
+! Specifies whether and which of the standard output and standard error streams is left behind on the execution host, or written to their final destination.  Sets
+! the job's Keep_Files attribute to discard.  Overrides default path names for these streams.  Overrides -o and -e options.
+! Default: n; neither is retained, and files are not written to their final destinations.
+! In  the  case  where  output  and/or  error  is retained on the execution host in a job-specific staging and execution directory created by PBS, these files are
+! deleted when PBS deletes the directory.
+! -k e       The standard error stream is retained on the execution host, in the job's staging and execution directory.  The filename is <job name>.e<sequence number>
+! -k o       The standard output stream is retained on the execution host, in the job's staging and execution directory.  The filename is <job name>.o<sequence number>
+! -k eo, oe  Both standard output and standard error streams are retained on the execution host, in the job's staging and execution directory.
+! -k d       Output and/or error are written directly to their final destination.  Overrides action of leaving files on execution host.
+! -k n       Neither stream is retained.
+queue.qsub.option.k : od

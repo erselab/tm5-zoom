@@ -1,0 +1,57 @@
+#include ${my.home}/rc/include/tm5_regions.rc
+
+! basic (coarsest) resolution in degrees for x and y (dz default 1.0)' )
+region.dx                   : 3.0
+region.dy                   : 2.0
+region.dz                   : 1.0
+
+regions                     : ${my.region1} ${my.region2}
+my.reglist                  : ${my.region1}-${my.region2}
+region.glb300x200.parent    : globe
+region.sam100x100.parent    : glb300x200
+
+! for some reason, even for global zoom, we're supposed to supply three region sames
+my.region1                  :  glb300x200
+my.region2                  :  sam100x100
+my.region3                  :
+my.region1s                 :  glb3x2
+my.region2s                 :  sam1x1
+my.region3s                 :
+
+! global 6x4
+region.glb300x200.xcyc               :     1
+region.glb300x200.touch_np           :     1
+region.glb300x200.touch_sp           :     1
+region.glb300x200.xbeg               :  -180
+region.glb300x200.xend               :   180
+region.glb300x200.ybeg               :   -90
+region.glb300x200.yend               :    90
+region.glb300x200.im                 :   120
+region.glb300x200.jm                 :    90
+region.glb300x200.xref               :     1
+region.glb300x200.yref               :     1
+region.glb300x200.zref               :     1
+region.glb300x200.tref               :     1
+region.glb300x200.redgrid.nh.n       :    11
+region.glb300x200.redgrid.nh.comb    :   120 120 60 60 30 30 10 10 5 5 5
+region.glb300x200.redgrid.sh.n       :    11
+region.glb300x200.redgrid.sh.comb    :   120 120 60 60 30 30 10 10 5 5 5
+
+! Zoom over North America
+region.sam100x100.xcyc               :     0
+region.sam100x100.touch_np           :     0
+region.sam100x100.touch_sp           :     0
+region.sam100x100.xbeg               :   -78
+region.sam100x100.xend               :   -36
+region.sam100x100.ybeg               :   -30
+region.sam100x100.yend               :    10
+region.sam100x100.im                 :    42
+region.sam100x100.jm                 :    40
+region.sam100x100.xref               :     3
+region.sam100x100.yref               :     2
+region.sam100x100.zref               :     1
+region.sam100x100.tref               :     2
+region.sam100x100.redgrid.nh.n       :     0
+region.sam100x100.redgrid.nh.comb    :
+region.sam100x100.redgrid.sh.n       :     0
+region.sam100x100.redgrid.sh.comb    :

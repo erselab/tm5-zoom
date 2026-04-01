@@ -1,0 +1,19 @@
+!my.instrument.satellite                     : CarbonSAT_create
+!my.instrument.satellite                     : CarbonSAT_assim
+my.instrument.satellite                     : CarbonSAT_assim_MC
+satellite.CarbonSAT.CO2.data.folder         : ${my.archive}/CarbonSAT/cs_orbits/V1.2
+satellite.CarbonSAT.CO2.version             : v01
+satellite.CarbonSAT.CO2.posterior.filter    : T
+satellite.CarbonSAT.CO2.split.days          : 6
+satellite.CarbonSAT.CO2.sampling.strategy   : 3
+satellite.CarbonSAT.CO2.prior.mixing        : 390.0
+output.satellite.split.period               : d
+! The following two were problems with earlier versions, fixed later
+!satellite.CarbonSAT.CO2.MODIS.times         : T
+!satellite.CarbonSAT.CO2.quality.flag        : T
+satellite.CarbonSAT.CO2.MODIS.times         : F
+satellite.CarbonSAT.CO2.quality.flag        : F
+
+satellite.CarbonSAT.new.error.param         : T
+satellite.CarbonSAT.verification.file       : CS_L2e_v01_2008176_1125_24Jun.veri_qf
+satellite.CarbonSAT.CO2.add.syst_err        : T

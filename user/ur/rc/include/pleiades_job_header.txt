@@ -1,0 +1,7 @@
+module unload tm5-stack
+module load tm5-stack/py3.11
+
+ulimit -c unlimited
+#echo ==============================================
+#/usr/local/bin/nas_dl
+#echo ==============================================

@@ -1,0 +1,7 @@
+output.satellite.output.directory : ${input.dir}/satellites
+output.satellite.ipfile.prefix    : inputfile_
+output.satellite.sample.parent    : T
+output.satellite.interpolate      : T
+!output.satellite.errors           : neighbors
+!output.satellite.meteo            : F
+!output.satellite.dryair.mixratio  : F

@@ -1,0 +1,11 @@
+SF6.emission.class          : SF6_NOAA
+SF6.topo_file               : ${my.home}/input/gtopo30_025x025.nc
+SF6.total.dailycycle        : F
+SF6.total.routine           : Monthly_SF6
+
+SF6.total.source.resolution.temporal    : 86400
+SF6.monthly.file.NOAA       : ${tm5.data.input.dir}/fluxes/SF6/NOAA/sf6.edgar_noaa.mon.1x1.%Y.nc
+
+! Also put the iniconc related keys here, since there are so few SF6 keys
+SF6.iniconc.class           : SF6_NOAA
+SF6.iniconc.miller.folder   : ${SCRATCH}/colleagues/John/ct13_c14basev7a/eic-b2oifmf/sf6_only/glb3x2/%Y/%m

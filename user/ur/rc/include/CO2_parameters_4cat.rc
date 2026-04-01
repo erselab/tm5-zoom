@@ -1,0 +1,28 @@
+CO2.categories  : 4
+
+CO2.category1   : oceanic flux    ; 80.0  ; 1000.0-e ; 3.0-e-daily+7 ; 1 ; ocean
+CO2.category2   : NEE             ;  0.0  ;  250.0-e ; 1.0-e-daily+7 ; 1 ; land
+CO2.category3   : fossil fuel     ;  0.0  ;    1.0-r ; 3.0-e-monthly ; 0 ; land
+CO2.category4	: biomass burning ;  0.0  ;    1.0-r ; 3.0-e-monthly ; 0 ; land
+
+emission.CO2.${my.region1}.categories   : ${CO2.categories}
+emission.CO2.${my.region1}.category1    : ${CO2.category1}
+emission.CO2.${my.region1}.category2    : ${CO2.category2}
+emission.CO2.${my.region1}.category3    : ${CO2.category3}
+emission.CO2.${my.region1}.category4    : ${CO2.category4}
+
+#if "${my.region2}" != "" :
+emission.CO2.${my.region2}.categories   : ${CO2.categories}
+emission.CO2.${my.region2}.category1    : ${CO2.category1}
+emission.CO2.${my.region2}.category2    : ${CO2.category2}
+emission.CO2.${my.region2}.category3    : ${CO2.category3}
+emission.CO2.${my.region2}.category4    : ${CO2.category4}
+#endif
+
+#if "${my.region3}" != "" :
+emission.CO2.${my.region3}.categories   : ${CO2.categories}
+emission.CO2.${my.region3}.category1    : ${CO2.category1}
+emission.CO2.${my.region3}.category2    : ${CO2.category2}
+emission.CO2.${my.region3}.category3    : ${CO2.category3}
+emission.CO2.${my.region3}.category4    : ${CO2.category4}
+#endif

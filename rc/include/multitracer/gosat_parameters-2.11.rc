@@ -1,0 +1,23 @@
+CO2.obs.sat.class                               : RemoTeC_2_11
+CO2.departures.sat.class                        : RemoTeC_2_11_biasOptim
+CO2.optimize.sat.bias.parameter                 : T
+satellite.GOSAT.SRON.CO2.data.folder            : ${tm5.data.input.dir}/observations/GOSAT/SRON/V2.11
+satellite.GOSAT.SRON.CO2.inputfile.pattern      : %Y/%m/%Y_%m_%d_RemoTeC-GOSAT.nc
+satellite.GOSAT.SRON.CO2.errors.inflate         : T
+satellite.GOSAT.SRON.CO2.binning.time           : 2700.0
+satellite.GOSAT.SRON.CO2.binning.length         : 280.0
+satellite.GOSAT.SRON.CO2.posterior.filters      : T
+! Do we copy over fields such as L1B_NAME and ACOSID that uniquely identify each sounding?
+satellite.GOSAT.SRON.CO2.unique.id              : T
+! sampling strategy
+! 2 for instantaneous, 3 for symmetric
+satellite.GOSAT.SRON.CO2.sampling.strategy      : 3
+! Should we use medium gain soundings (better not)
+satellite.GOSAT.SRON.CO2.exclude.mediumgain     : F
+satellite.GOSAT.SRON.CO2.exclude.sunglint       : F
+! The key below controls whether we read the bias-corrected XCO2 or the uncorrected XCO2
+! Since we optimize the bias correction parameters, we should read the uncorrected XCO2
+satellite.GOSAT.SRON.CO2.bias.correct           : F
+! We want to correct a land-sea bias, and some aerosol-dependent biases
+CO2.sat.bias.num_params                         : 5
+output.satellite.meteo.CO2                      : F

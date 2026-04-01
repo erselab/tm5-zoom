@@ -1,0 +1,8 @@
+CO2.obs.point.class         : HIPPO_CO2
+HIPPO.CO2.data.folder       : ${tm5.data.input.dir}/observations/HIPPO
+! sampling strategy
+! 1 => moving time window around each sample (length defined in point_parameters.rc)
+! 2 => instantaneous, one sample counts during one dynamic timestep
+! 3 => one sample counts during an entire ndyn_max/tref(region) timestep
+HIPPO.CO2.sampling.strategy : 3
+HIPPO.CO2.sampling.error    : 1.0

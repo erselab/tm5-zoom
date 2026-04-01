@@ -1,0 +1,16 @@
+#
+# Makefile for LOTOS-EUROS run directory.
+#
+
+help:
+	@echo " "
+	@echo "  usage:"
+	@echo "    make clean         # remove output and error files"
+	@echo " "
+
+clean:
+	/bin/rm -f *.jb *.out *.err *.info
+	/bin/rm -f *_[0-9][0-9][0-9].r?
+	/bin/rm -f tm5.ok
+	/bin/rm -f tm5_runtime.rc
+

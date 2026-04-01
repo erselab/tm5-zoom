@@ -1,0 +1,16 @@
+CO2.obs.sat.class                           : createACOSInputFile_b34_r03
+CO2.departures.sat.class                    : GOSAT_ACOS_b34_r03_biasOptim
+CO2.optimize.sat.bias.parameter             : T
+CO2.sat.bias.num_params                     : 10
+
+satellite.GOSAT.ACOS.CO2.data.folder        : ${tm5.data.input.dir}/observations/GOSAT/ACOS/b3.4/r03
+satellite.GOSAT.ACOS.CO2.filename.pattern   : acos_b34_L2lite_%Y%m%d_r03c.nc
+satellite.GOSAT.ACOS.CO2.exclude.sunglint   : F
+satellite.GOSAT.ACOS.CO2.binning.time       : 2700.0
+satellite.GOSAT.ACOS.CO2.binning.length     : 280.0
+satellite.GOSAT.ACOS.CO2.exclude.mediumgain : F
+satellite.GOSAT.ACOS.CO2.errors.inflate     : T
+satellite.GOSAT.ACOS.CO2.bias.corrected     : F ! bias correction will be optimized
+satellite.GOSAT.ACOS.CO2.sampling.strategy  : 3
+
+output.satellite.meteo.CO2                  : F

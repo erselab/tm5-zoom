@@ -1,0 +1,7 @@
+my.instrument.point             : CONTRAIL
+CONTRAIL.CO2.data.folder        : ${my.home}/input/CONTRAIL
+! sampling strategy
+! 1 => moving time window around each sample (length defined in point_parameters.rc)
+! 2 => instantaneous, one sample counts during one dynamic timestep
+! 3 => one sample counts during an entire ndyn_max/tref(region) timestep
+CONTRAIL.CO2.sampling.strategy  : 3

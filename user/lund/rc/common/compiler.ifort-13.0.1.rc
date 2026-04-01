@@ -1,0 +1,61 @@
+!
+! compiler specific settings : IBM XLF v13.1
+!
+
+!
+! the compiler names will be set to:
+!  [mpi]ifort
+! where the optial parts are:
+!   mp   : for MPI runs
+!
+
+#if "${my.build.configure.flags}" == "scalasca"
+compiler.fc                         :  scalasca -instrument ifort
+#else
+compiler.fc                         :  ifort
+#endif
+
+! idem with openmp enabled:
+compiler.fc.openmp                  :  ${compiler.fc}
+
+! compilers for MPI programs:
+mpi.compiler.fc                     :  mpi${compiler.fc}
+mpi.compiler.fc.openmp              :  mpi${compiler.fc.openmp}
+
+! to define macro's:
+compiler.defineflag                 :  -D
+
+compiler.flags.default.fflags       :  -cpp -fPIC -fp-model strict -fomit-frame-pointer -m64 -warn align
+compiler.flags.default.ldflags      :
+
+compiler.flags.real8.fflags         :  -r8
+compiler.flags.real8.ldflags        :
+
+compiler.flags.mpi.fflags           :
+compiler.flags.mpi.ldflags          :
+
+compiler.flags.openmp.fflags        : -openmp
+compiler.flags.openmp.ldflags       : -openmp
+
+compiler.flags.optim-none.fflags    : -O0
+compiler.flags.optim-none.ldflags   :
+
+! Us the same flags as Maarten
+compiler.flags.optim-fast.fflags    : -O3 -align -ipo -xSSE4.2 -parallel
+compiler.flags.optim-fast.ldflags   : -O3 -align -ipo -xSSE4.2 -parallel
+
+! For profiling
+compiler.flags.scalasca.fflags      : -O3 -align -ipo -xSSE4.2 -parallel
+compiler.flags.scalasca.ldflags     : -O3 -align -ipo -xSSE4.2 -parallel
+
+compiler.flags.optim-vfast.fflags   : -fast
+compiler.flags.optim-vfast.ldflags  : -fast
+
+compiler.flags.check-all.fflags     : -C -O0
+compiler.flags.check-all.ldflags    :
+
+compiler.flags.debug.fflags         : -O2 -g -traceback -fpe0 -ftrapuv
+compiler.flags.debug.ldflags        :
+
+compiler.flags.profile.fflags       : -O3 -pg -qarch=auto -qtune=auto -qstrict -qunroll=yes
+compiler.flags.profile.ldflags      : -O3 -pg -qarch=auto -qtune=auto -qstrict -qunroll=yes

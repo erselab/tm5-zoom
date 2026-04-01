@@ -1,0 +1,7 @@
+! this refers to all bias parameters from all satellites, although right now there
+! is only one satellite, GOSAT, with bias correction
+adjoint.parameter.filename                      : parameter_adjoint.txt
+parameter.correlation.filename                  : ${output.satellite.output.directory}/parameter_correlation.txt
+parameter.prior.error.filename                  : ${output.satellite.output.directory}/parameter_std_apri.txt
+parameter.apri.filename                         : ${output.satellite.output.directory}/parameter_apri.txt
+parameter.scratch.filename                      : parameter_current.txt

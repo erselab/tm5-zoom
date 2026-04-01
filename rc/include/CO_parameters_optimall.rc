@@ -1,0 +1,45 @@
+CO.region1.categories   : 1
+CO.region1.category1    : total           ; 250.0  ; 1000.0-e ; 0.50-e-daily+7 ; 1 ; def-def-0
+CO.region2.categories   : 3
+CO.region2.category1    : natural         ;  50.0  ; 1000.0-e ; 9.50-e-monthly ; 0 ; def-def-0
+CO.region2.category2    : biomass burning ; 250.0  ;  200.0-e ; 0.03-e-daily   ; 1 ; def-def-0
+CO.region2.category3    : anthropogenic   ;  50.0  ; 2000.0-e ; 1.00-e-monthly ; 1 ; def-def-0
+CO.region3.categories   : 3
+CO.region3.category1    : natural         ;  50.0  ; 1000.0-e ; 9.50-e-monthly ; 0 ; def-def-0
+CO.region3.category2    : biomass burning ; 250.0  ;  200.0-e ; 0.03-e-daily   ; 1 ; def-def-0
+CO.region3.category3    : anthropogenic   ;  50.0  ; 2000.0-e ; 1.00-e-monthly ; 1 ; def-def-0
+
+emission.${my.region1}.categories   : ${CO.region1.categories}
+emission.${my.region1}.category1    : ${CO.region1.category1}
+emission.${my.region2}.categories   : ${CO.region2.categories}
+emission.${my.region2}.category1    : ${CO.region2.category1}
+emission.${my.region2}.category2    : ${CO.region2.category2}
+emission.${my.region2}.category3    : ${CO.region2.category3}
+emission.${my.region3}.categories   : ${CO.region3.categories}
+emission.${my.region3}.category1    : ${CO.region3.category1}
+emission.${my.region3}.category2    : ${CO.region3.category2}
+emission.${my.region3}.category3    : ${CO.region3.category3}
+
+!emission.glb600x400.categories  : ${CO.region1.categories}
+!emission.glb600x400.category1   : ${CO.region1.category1}
+
+!emission.eqa300x200.categories  : ${CO.region2.categories}
+!emission.eqa300x200.category1   : ${CO.region2.category1}
+!emission.eqa300x200.category2   : ${CO.region2.category2}
+!emission.eqa100x100.categories  : ${CO.region3.categories}
+!emission.eqa100x100.category1   : ${CO.region3.category1}
+!emission.eqa100x100.category2   : ${CO.region3.category2}
+
+!emission.sea300x200.categories  : ${CO.region2.categories}
+!emission.sea300x200.category1   : ${CO.region2.category1}
+!emission.sea300x200.category2   : ${CO.region2.category2}
+!emission.sea100x100.categories  : ${CO.region3.categories}
+!emission.sea100x100.category1   : ${CO.region3.category1}
+!emission.sea100x100.category2   : ${CO.region3.category2}
+
+!emission.nam300x200.categories  : ${CO.region2.categories}
+!emission.nam300x200.category1   : ${CO.region2.category1}
+!emission.nam300x200.category2   : ${CO.region2.category2}
+!emission.nam100x100.categories  : ${CO.region3.categories}
+!emission.nam100x100.category1   : ${CO.region3.category1}
+!emission.nam100x100.category2   : ${CO.region3.category2}

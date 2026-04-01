@@ -1,0 +1,135 @@
+CO2_nat.obs.point.class             : ObsPack_CO2_nat ! from Observations.py
+CO2_nat.departures.point.class      : CO2_nat_dep ! from PointObs.py
+
+CO2_ff.obs.point.class              : ObsPack_CO2_ff ! from Observations.py
+CO2_ff.departures.point.class       : CO2_ff_dep ! from PointObs.py
+
+C_D14C.obs.point.class              : CCGG_D14C
+C_D14C.departures.point.class       : CD14C_dep
+
+! Should we take modeled gradients into account?
+point.CO2_ff.only.obs.error         : F
+point.CO2_nat.only.obs.error        : F
+point.C_D14C.only.obs.error         : F
+
+! If we don't want to assimilate a particular tracer, what should be the error?
+CO2.point.unassimilate.mdm          : 1.0E10
+C_D14C.point.unassimilate.mdm       : 1.0E10
+
+! Obspack data
+CO2.obspack.root                    : ${tm5.data.input.dir}/observations/ObsPack/obspack_co2_1_PROTOTYPE_v1.0.4b_2014-02-13
+CO2.obspack.data.dir                : ${CO2.obspack.root}/data/nc
+CO2.obspack.site_id.offset          : -50
+CO2.obspack.sampling.strategy       : 3
+CO2.obspack.categories              : aircraft-pfp aircraft-flask shipboard-flask surface-flask surface-insitu surface-pfp tower-insitu
+CO2.obspack.static_platforms        : surface-flask surface-insitu surface-pfp tower-insitu
+! For the static platforms, we should try to match the sampling locations with those defined in the station list file
+! Update 30-08-2015: Instead of looking up the locations etc. from the station list file, we will create a station list file from ObsPack
+CO2.obspack.surface-flask.obs_type  : FM
+CO2.obspack.surface-insitu.obs_type : CM
+CO2.obspack.surface-pfp.obs_type    : FM
+CO2.obspack.tower-insitu.obs_type   : CM
+
+! Which aircraft sites to assimilate? Not HIPPO, also not ULB, and certainly not CONTRAIL
+CO2.obspack.aircraft-pfp.sites      : bgi bne car cma dnd esp etl ftl fwi haa hfm hil lef nha oil pfa rta san sca sgp tgc thd wbi
+CO2.obspack.aircraft-pfp.accept     : allvalid representative
+
+CO2.obspack.aircraft-flask.sites    : aia aoa orl
+CO2.obspack.aircraft-flask.accept   : allvalid representative
+
+CO2.obspack.shipboard-flask.sites   : drp poc
+CO2.obspack.shipboard-flask.accept  : representative
+
+! This list is made by going into the obspack/data/nc folder and issuing
+! for i in `ls co2_*surface-flask*.nc | cut -d '_' -f 2 | uniq`; do echo -n $i" " ; done
+! and then taking out sites we do not want, e.g.,
+! surface flasks at IZO are/were taken in the morning, not a good time, so do not use
+! surface flasks at MLO are/were taken in the morning, not a good time, so do not use
+CO2.obspack.surface-flask.sites     : abp alt ara asc ask azr bal bgu bhd bkt bme bmw brw bsc cba cfa cgo chr cib cpt cri crz cya \
+                                      eic esp fik gmi gpa hba hpb hun ice key kum kzd kzm ljo llb lmp lpo maa mex mhd mid mkn \
+                                      mqa nat nmb nwr obn ota oxk pal pdm psa pta rpb sey sgp shm sis smo spo stm sum syo tap \
+                                      tdf thd uta uum wis wlg zep
+CO2.obspack.surface-flask.accept    : representative marine
+
+CO2.obspack.surface-insitu.sites    : alt bck bra brw cby cdl chm cps cpt egb esp est etl fns fsd hdp hei inu izo jfj llb lut mlo \
+                                      mnm nwr pal rba ryo wgp smo spl spo syo tot wsa yon
+CO2.obspack.surface-insitu.accept   : afternoon representative nighttime marine nonlocal
+
+CO2.obspack.surface-pfp.sites       : amt bao lef sct str wbi wgc wkt
+CO2.obspack.surface-pfp.accept      : afternoon
+
+CO2.obspack.tower-insitu.sites      : amt bao hun lef sct snp trn wbi wgc wkt
+CO2.obspack.tower-insitu.accept     : afternoon-300magl afternoon-115magl afternoon-396magl afternoon-305magl afternoon-17magl \
+                                      afternoon afternoon-379magl afternoon-483magl afternoon-457magl afternoon-107magl
+
+! Which types of sites need to be sub-sampled according to time of day?
+CO2.obspack.time_of_day.subsample   : surface-flask surface-insitu surface-pfp tower-insitu
+
+! Some sites are mountaintop sites and should be sampled at night
+! look into hpb, oxk
+! ask and sum are high, but not mountaintop, because they're elevated by the surrounding plateau
+CO2.obspack.mountaintop.sites       : hdp izo jfj mex mkn mlo nwr pdm rba spl wlg
+! Some sites can be modeled during the entire day, not just nighttime or daytime. Or, we just don't have samples at the "right"
+! times of the day, so we use what we can get. Also, Ed says that some sites are sampled for background conditions, so I don't
+! need to do further time-of-day filtering.
+CO2.obspack.allday.sites            : abp alt ara asc ask azr bal bgu bhd bkt bme bmw brw bsc cba cfa cgo chr cib cpt cri crz cya \
+                                      eic fik gmi gpa hba hun ice key kum kzd kzm ljo lmp lpo maa mhd mid mnm mqa nat nmb ota oxk \
+                                      pal psa pta rpb ryo sey sgp shm smo spo stm sum syo tap tdf thd uta wis yon zep
+
+! What are the errors to assign to individual measurements?
+CO2.obspack.aircraft-pfp.sampling.error     : 0.2
+CO2.obspack.aircraft-flask.sampling.error   : 0.2
+CO2.obspack.shipboard-flask.sampling.error  : 0.2
+CO2.obspack.surface-flask.sampling.error    : 0.2
+CO2.obspack.surface-insitu.sampling.error   : 0.2
+CO2.obspack.surface-pfp.sampling.error      : 0.2
+CO2.obspack.tower-insitu.sampling.error     : 0.2
+
+CO2.obspack.site.metadata           : name,site_name lab,lab_name lab_abbr,lab_abbr latitude,site_latitude \
+                                        longitude,site_longitude elevation,site_elevation country,site_country
+
+! Should we add NIES data? Which ones?
+CO2.add.nies.data                   : F
+nies.tower.data                     : F
+nies.aircraft.data                  : F
+
+!! The NIES tower data over Russia
+!nies.aircraft.data.folder           : ${tm5.data.input.dir}/observations/NIES/Sasakawa/aircraft/CO2/in-situ/AMES
+!nies.tower.data.folder              : ${tm5.data.input.dir}/observations/NIES/Sasakawa/towers/CO2/AMES
+!nies.insitu.sampling.strategy       : 3
+!nies.insitu.sampling.error          : 1.5
+!nies.co2.site_id.offset             : -500
+
+! Should we add Luciana Gatti's data over the Amazon?
+CO2.add.gatti.data                  : F
+
+!! Should we assimilate them, or merely cosample?
+!gatti.co2.assimilate                : T
+!gatti.co2.data.folder               : ${tm5.data.input.dir}/observations/Gatti
+!gatti.co2.profile.sites             : alf rba san tab
+!gatti.co2.site_names                : ${gatti.co2.data.folder}/site.key
+!gatti.co2.sampling.strategy         : 3
+!! Start counting the site ID from this number
+!gatti.co2.site_id.offset            : -300
+!! The sampling errors should be according to altitude
+!! The syntax is 'alt1,err1;alt2,err2,...', meaning that 0-alt1 has err1, alt1-alt2 has err2, etc.
+!gatti.co2.sampling.error            : 1500.0,1.0;20000.0,0.5
+
+! CCGG C14 data
+radiocarbon.station.list            : ${my.home}/input/stationlist_NOAA_2010.dat
+point.ccgg.flask.data.folder        : ${tm5.data.input.dir}/observations/CCGG/c14o2
+point.ccgg.flask.lowalt.sampling    : 1
+point.ccgg.flask.highalt.sampling   : 3
+point.ccgg.flask.sampling.error     : 0.692 ! in ppm per mil, without the factor of 1000
+point.ccgg.flask.dummy.mixing       : 0.0 ! junk value
+
+output.point.CO2_nat.minerror       : 0.01 ! ppm
+output.point.CO2_ff.minerror        : 0.01 ! ppm
+output.point.C_D14C.minerror        : 0.0001 ! ppm
+
+! UCI C14 data from Barrow
+point.C_D14C.add.UCI.barrow         : T
+ccgg.co2.brw.hourlyavg.output       : ${tm5.data.input.dir}/observations/UCI/brw_insitu_co2_hourly.txt
+uci.14co2.brw.xiaomei.data          : ${tm5.data.input.dir}/observations/UCI/brw.uci.co2c14_v2.txt
+
+mc.4dvar.radio_co2.obs_correlation  : ${my.home_dir}/Code/Radiocarbon/correlation_seasonal.nc

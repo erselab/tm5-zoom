@@ -1,0 +1,24 @@
+!vpp.home.dir        : ${my.home}/${my.proj.root}/vpp
+vpp.home.dir        : ${my.home}/vpp
+vpp.data.dir        : ${vpp.home.dir}/data
+vpp.scratch.dir     : ${my.scratch}/VPP
+vpp.run.dir         : ${vpp.scratch.dir}/run
+vpp.output.dir      : ${vpp.scratch.dir}/output
+vpp.input.dir       : ${vpp.scratch.dir}/input ! this changes from inversion to inversion
+vpp.corr.dir        : ${vpp.scratch.dir}/data  ! this does not
+vpp.rc.file         : ${vpp.home.dir}/vpp_biomass_burning_co.rc
+vpp.skeleton.file   : ${vpp.home.dir}/vpp_co_skeleton.rc
+vpp.master.file     : ${vpp.home.dir}/vpp_master
+vpp.archive.dir     : ${archive.directory}/${my.tracer}/${my.zoom}/${ECLEVS}/${LEVS}/<Y1><m1><d1><H1>/<Y2><m2><d2><H2>/${my.project}
+! how many different types of temporal aggregation do we need?
+vpp.time.sections       : 2
+! each section specifies a time granularity over which to integrate
+vpp.time.01.unit        : days
+vpp.spinup.time.01      : 30
+vpp.spindown.time.01    : 30
+vpp.granularity.01      : 3
+
+vpp.time.02.unit        : months
+vpp.spinup.time.02      : 0
+vpp.spindown.time.02    : 1
+vpp.granularity.02      : 3

@@ -1,0 +1,128 @@
+! common folders for this tree
+#include include/multitracer/folders-sb.rc
+
+! common job characteristics
+#include include/multitracer/jobs.rc
+
+! variables unique to this run
+my.project  : remotec_iasi_noBiasOptim
+my.runmode  : 1 ! 1 for RUN_FORWARD, 2 for RUN_BACKWARD
+par.openmp  : True
+
+! base and projects
+my.source.dirs  : ${my.projects.basic} ${my.projects.output} ! proj/fix_phlb
+
+! outputs and adjoint inputs
+output.satellite                    : T
+adjoint.input.satellite             : T
+output.satellite.verbose            : F
+#include include/multitracer/satellite_parameters.rc
+#include include/multitracer/iasi_parameters.rc
+#include include/multitracer/remotec_parameters-2.11-noBiasOptim.rc
+#include include/multitracer/sat_bias_parameters.rc
+! The following is to optionally de-weight IASI total columns in favor of in situ CO observations
+satellite.IASI.CO.error.inflation   : 50.0
+
+output.point                        : F
+adjoint.input.point                 : F
+output.point.verbose                : F
+
+#include include/multitracer/point_parameters_split.rc
+#include include/multitracer/ccgg_co_flask_parameters.rc
+#include include/multitracer/co2_ct13_obs_parameters.rc
+output.station.timeseries           : F
+output.station.verbose              : F
+#include include/station_parameters.rc
+output.totalcol                     : F
+#include include/totalcol_parameters.rc
+output.tccon                        : F
+#include include/tccon_station_parameters.rc
+output.mix                          : F
+#include include/mix_output_parameters.rc
+
+! tracer parameters that are not changed from run to run
+my.tracer           : CO,CO2
+my.tracer.name      : COCO2
+#include include/multitracer/CO_parameters.rc
+#include include/multitracer/CO2_parameters.rc
+
+! emission
+emissions.source        :  PyShell
+#include include/multitracer/pyshell_emission.rc
+#include include/multitracer/CO_emission_parameters.rc
+#include include/multitracer/CT_SiB_parameters.rc
+
+! optimizer, preconditioner and gradient test
+optimize.emission                       : T
+optimize.initialconcentration           : F
+optimize.parameter                      : F
+optimize.gradient.norm.reduction        : 1e6
+optimize.maximum.iterations             : 200
+optimize.fixed.iterations               : 120 ! the number of iterations after which we want to say 'converged'
+optimize.alpha.start                    : 1.0 ! for the gradient test
+optimize.alpha.decrement                : 0.1
+optimize.alpha.minimum                  : 1e-16
+#include include/multitracer/optimizer.rc
+
+! postprocessing
+#include include/multitracer/vpp.rc
+
+! machine-specific settings, some for compiling
+my.machine                  : zeus
+my.build.configure.flags    : optim-fast
+!my.build.configure.flags    : debug
+#include include/machine.${my.machine}.rc
+#include include/tm5-expert.rc
+
+! meteo
+! read coarsened meteo, or from the original archive?
+meteo.coarsened     : T
+! write coarsened meteo?
+tmm.output          : F
+
+! The following block will be obsoleted
+#if "${meteo.coarsened}" == "T"
+my.meteo.resol      : coarsened
+#else
+my.meteo.resol      : glb100x100
+#endif
+
+#include include/meteo-ei-convec-sb.rc
+!#include include/meteo-ei.rc
+
+! model geometry, region definition and settings
+my.nlay             : 25
+LEVS                : tropo${my.nlay}
+my.zoom             : se_asia
+#include include/zoom-${my.zoom}.rc
+! description of grid:
+my.hgrid_id                   :  ${my.zoom}
+
+! special: single cell global region:
+region.globe                  :  globe
+
+! dims_grid file style: 1 (cy1, release/1.0)
+region.dims_grid.style        :  1
+
+! starting fields
+!  1  coldstart with initial fields set to 0
+!  2  coldstart with initial fields computed
+!       in sr trace1 in sources_sinks...
+!  3  coldstart with initial
+!       fields read from model output (save file)
+!  4  coldstart with initial
+!       fields read from model output stored
+!       in mixing ratio (no slopes).
+!  5  coldstart with initial
+!       fields read from an mmix output file
+!       in mixing ratio (no slopes, missing field set to zero)
+!
+istart  : 3
+start.2.iniconc_from_file : F
+! If istart=2 and start.2.iniconc_from_file=F, set the initial uniform mixing ratio
+start.2.iniconc.CO  : 150.0
+start.2.iniconc.CO2 : 380.0
+! If istart=2 and start.2.iniconc_from_file=T, set the initial mixing ratio from a file
+start.2.iniconcfile : ${my.home}/input/starting_fields/Optim_StartField_${my.reglist}_${LEVS}_2009010100.nc4
+! Start from the end of 2011, since right now we just want to check CO and not CO2
+start.3.filename : /scratch2/portfolios/BMC/co2/Sourish.Basu/tm5_inputs/starting_fields/COCO2/se_asia/ml60/tropo25/save_201101010000.nc4

@@ -1,0 +1,29 @@
+wetl.obs.point.class                : CH4_NOAA_IDS_wetlands
+geo.obs.point.class                 : CH4_NOAA_IDS_geologic
+onat.obs.point.class                : CH4_NOAA_IDS_termite
+oilgas.obs.point.class              : CH4_NOAA_IDS_oilgas
+coal.obs.point.class                : CH4_NOAA_IDS_coal
+waste.obs.point.class               : CH4_NOAA_IDS_waste
+rum.obs.point.class                 : CH4_NOAA_IDS_ruminant
+rice.obs.point.class                : CH4_NOAA_IDS_rice
+bburn.obs.point.class               : CH4_NOAA_IDS_biomass
+indus.obs.point.class               : CH4_NOAA_IDS_energy
+biof.obs.point.class                : CH4_NOAA_IDS_biofuel
+bgrnd.obs.point.class               : CH4_NOAA_IDS_bg
+
+my.postprocess.class                : CH4_NOAA_IDS
+
+#for comp in wetl geo onat oilgas coal waste rum rice bburn indus biof bgrnd :
+comp.departures.point.class         : CH4_IDS_comp_dep
+! Should we take modeled gradients into account? 'T' means 'No'.
+point.comp.only.obs.error           : T
+! Parameters for user_output_flask
+!point.comp.obs.error                : 0.3
+point.comp.sampling.strategy        : 3
+output.point.comp.minerror          : 0.01
+! If we do not want to assimilate some observations, what error should we assign them?
+comp.point.unassimilate.mdm         : 1.0e+10
+#endfor
+
+schwietzke.ids.obs.folder           : ${tm5.data.input.dir}/observations/point/IDS/v_20190204
+schwietzke.ids.static.platforms     : surface

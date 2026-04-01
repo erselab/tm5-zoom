@@ -1,0 +1,34 @@
+CO2.obs.sat.class                           : OCO2_and_TCCON
+CO2.departures.sat.class                    : OCO2_and_TCCON
+
+! No need to summarize OCO2 obs in aggregated_obs.nc4 because the daily summary files will do that
+output.satellite.summarize.instr.excl       : 3
+
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+CO2.optimize.sat.bias.parameter             : ${CO2.OCO2.optim.bias_param}
+
+output.satellite.meteo.CO2                  : T
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+
+! We want to include OCO2 and TCCON soundings, without re-coding everything. So we need to specify the names of
+! the classes that can process OCO2 and TCCON obs.
+CO2.sat.instruments                         : OCO2 TCCON
+CO2.obs.OCO2.class                          : OCO2_Baker_Common
+CO2.dep.OCO2.class                          : OCO2_F2PY
+CO2.OCO2.optim.bias_param                   : F
+#include include/oco2_parameters_baker_common_include.rc
+
+CO2.obs.TCCON.class                         : TCCON_ODell_filtered
+CO2.dep.TCCON.class                         : TCCON
+CO2.TCCON.optim.bias_param                  : F
+#include include/tccon_odell_filtered_include.rc
+
+! Do not consider ocean glint soundings above airmass 2.4
+satellite.OCO2.ACOS.ocean glint.restrict.vars       : Sounding/airmass
+satellite.OCO2.ACOS.ocean glint.restrict.airmass    : 0.0 2.4

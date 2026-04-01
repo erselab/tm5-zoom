@@ -1,0 +1,95 @@
+coal.emission.class     : Schwietzke_coal
+geo.emission.class      : Schwietzke_geologic
+oilgas.emission.class   : Schwietzke_oilgas
+indus.emission.class    : Schwietzke_energy
+rice.emission.class     : Schwietzke_rice
+rum.emission.class      : Schwietzke_ruminant
+biof.emission.class     : Schwietzke_biofuel
+waste.emission.class    : Schwietzke_waste
+wetl.emission.class     : Schwietzke_wetland_perturbed
+!wetl.emission.class     : Schwietzke_wetland
+bburn.emission.class    : Schwietzke_biomass
+onat.emission.class     : Schwietzke_termite
+bgrnd.emission.class    : Schwietzke_bg
+
+#for comp in wetl geo onat oilgas coal waste rum rice bburn indus biof bgrnd :
+comp.topo_file                          : ${my.home}/input/gtopo30_025x025.nc
+comp.total.routine                      : ReadEmis
+comp.total.source.resolution.temporal   : 86400
+#endfor
+
+! Define a scenario in the main rc file, called ch4.flux.scenario. Scenario S6 has Lori's wetlands,
+! all others have Qianlai's wetlands.
+#if "${ch4.flux.scenario}" == "S6" :
+ch4.soil_sink.type                  : lori
+#else
+ch4.soil_sink.type                  : qianlai
+ch4.soil_sink.qianlai.min_year      : 1984
+ch4.soil_sink.qianlai.max_year      : 2016
+#endif
+
+schwietzke.ids.flux.folder          : ${tm5.data.input.dir}/fluxes/CH4/IDS/v5/${ch4.flux.scenario}/Fluxes
+schwietzke.ids.isotope.folder       : ${tm5.data.input.dir}/fluxes/CH4/IDS/v5/Isotopes_${ch4.flux.scenario}
+
+schwietzke.ids.oilgas.pattern       : Oil_gas/flux_ONG_oil_ref_transf_%Y.txt Other_energy_and_industry/flux_other_energy_and_industry_%Y.txt
+schwietzke.ids.oilgas.isotope       : isotopes_oil_gas.txt isotopes_other_energy_and_industry.txt
+
+schwietzke.ids.coal.pattern         : Coal/flux_coal_%Y.txt
+schwietzke.ids.coal.isotope         : isotopes_coal.txt
+
+schwietzke.ids.geologic.pattern     : Geologic_seeps/flux_geologic_seeps.txt
+schwietzke.ids.geologic.scale       : 1.0E3
+schwietzke.ids.geologic.isotope     : isotopes_geologic_seeps.txt
+
+schwietzke.ids.rice.pattern         : Rice/flux_rice_%Y_%m.txt
+schwietzke.ids.rice.scale           : 12.0
+schwietzke.ids.rice.isotope         : isotopes_rice.txt
+
+schwietzke.ids.biomass.pattern      : Biomass_burning/flux_GFED_%Y_%m.txt
+schwietzke.ids.biomass.scale        : 12.0
+schwietzke.ids.biomass.isotope      : isotopes_biomass_burning_biofuels.txt
+
+schwietzke.ids.ruminant.pattern     : Ruminants/flux_ruminants_%Y.txt Wild_animals/flux_wild_animals_%m%d.txt
+schwietzke.ids.ruminant.scale       : 1.0 365.25
+schwietzke.ids.ruminant.isotope     : isotopes_ruminants_wild_animals.txt isotopes_ruminants_wild_animals.txt
+
+schwietzke.ids.biofuel.pattern      : Solid_biofuels/flux_solid_biofuel_%Y.txt
+schwietzke.ids.biofuel.isotope      : isotopes_biomass_burning_biofuels.txt
+
+schwietzke.ids.termite.pattern      : Termites/flux_termites_%m%d.txt
+schwietzke.ids.termite.scale        : 365.25
+schwietzke.ids.termite.isotope      : isotopes_termites.txt
+
+schwietzke.ids.waste.pattern        : Waste_landfills/flux_waste_landfill_%Y.txt
+schwietzke.ids.waste.isotope        : isotopes_waste.txt
+
+#if "${ch4.soil_sink.type}" == "lori" :
+schwietzke.ids.wetland.pattern      : Wetland/flux_wetland_%m%d.txt
+schwietzke.ids.wetland.scale        : 365.25
+ch4.soil_sink.pattern               : ${schwietzke.ids.flux.folder}/Soil_sink/flux_soil_sink_%m%d.txt
+#elif "${ch4.soil_sink.type}" == "qianlai" :
+schwietzke.ids.wetland.pattern      : Wetland/flux_wetland_%Y_%m.txt
+schwietzke.ids.wetland.scale        : 1.20E10
+ch4.soil_sink.pattern               : ${schwietzke.ids.flux.folder}/Soil_sink/flux_soil_sink_%Y_%m.txt
+#else
+#error "ch4_emission_parameters_v5.rc :: Soil sink type ${ch4.soil_sink.type} not known"
+#endif
+!#if "${ch4.flux.scenario}" == "S12" :
+schwietzke.ids.wetland.isotope      : isotopes_wetland_Ganesan.txt
+!#else
+!schwietzke.ids.wetland.isotope      : isotopes_wetland.txt
+!#endif
+
+ch4loss.inputdir            : ${tm5.data.input.dir}/chemistry/CH4_loss_rate
+oh.inputdir                 : ${tm5.data.input.dir}/chemistry/OH
+cl.inputdir                 : ${tm5.data.input.dir}/chemistry/Cl
+oh.gph.inputdir		    : ${tm5.data.input.dir}/chemistry/OH/gph
+
+#if "${cl.trop.sink.apply}" == "T" :
+oh.scale            : 0.901
+#elif "${cl.trop.sink.apply}" == "F" :
+oh.scale            : 0.9255
+#else
+#error "ch4_emission_parameters_v4.rc :: ${cl.trop.sink.apply} must be either T or F"
+#endif
+

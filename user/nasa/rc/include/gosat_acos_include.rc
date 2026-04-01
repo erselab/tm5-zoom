@@ -1,0 +1,21 @@
+ACOS.GOSAT.CO2.instrument.group             : 4
+CO2.GOSAT_ACOS.instrument.group		    : ${ACOS.GOSAT.CO2.instrument.group}
+ACOS.GOSAT.CO2.sampling.strategy            : 3
+
+ACOS.GOSAT.CO2.data.folder        : ${tm5.data.input.dir}/observations/satellite/GOSAT/ACOS/b9r
+ACOS.GOSAT.CO2.level1.versions    : v205205 v210210
+ACOS.GOSAT.CO2.inputfile.prefix   : acos_LtCO2_
+ACOS.GOSAT.CO2.inputfile.suffix   : _B9213A.nc4
+ACOS.GOSAT.CO2.datetime.pattern   : %y%m%d_
+
+ACOS.GOSAT.CO2.quality_flag       : T
+ACOS.GOSAT.CO2.sample.all         : F
+
+ACOS.GOSAT.CO2.check.valid_vars       : latitude longitude Xco2 Xco2_err pres_levels surf_pres avg_kernel co2_apri
+ACOS.GOSAT.CO2.auxiliary.variables    : sounding_id xco2_quality_flag Retrieval/surface_type Sounding/gain
+
+satellite.CO2.GOSAT_ACOS.agg_file.aux_vars.input : surface_type gain sounding_id xco2_quality_flag
+
+! for the daily summary files
+satellite.CO2.GOSAT_ACOS.xgas_var : column_mixing
+satellite.CO2.GOSAT_ACOS.xgas_error_var : sigma_column_mixing

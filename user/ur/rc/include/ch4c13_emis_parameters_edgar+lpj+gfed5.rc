@@ -1,0 +1,98 @@
+CH4.emission.class      : CH4_emis_GSFC
+CD13C.emission.class    : CD13C_emis_GSFC
+
+CH4.fossil.routine      : Fossil
+CH4.microbial.routine   : Microbial
+CH4.pyrogenic.routine   : Pyrogenic
+CD13C.fossil.routine    : Fossil
+CD13C.microbial.routine : Microbial
+CD13C.pyrogenic.routine : Pyrogenic
+
+emission.CH4.round_below : 1.0E-6 ! kg CH4/cell/second
+emission.CD13C.round_below : 1.0E-8 ! kg CD13C/cell/second
+
+! scales to match the atmospheric mean trend 2018-2022
+!scale.fossil.prior    : 1.62
+!scale.microbial.prior : 0.97
+!scale.pyrogenic.prior : 0.65
+
+#for tracer in CH4 CD13C
+tracer.topo_file                        : ${my.home}/input/gtopo30_025x025.nc
+#for cat in microbial fossil pyrogenic
+tracer.cat.source.resolution.temporal   : 86400
+#endfor
+#endfor
+
+EDGAR.2024.monthly.file_pattern     : ${GCPROJ}/fluxes/CH4/2024.1_unscaled/EDGAR_2024/EDGAR-2024-emis_ch4.x3600_y1800.%Y%m.nc
+EDGAR.2024.annual.folder            : ${GCPROJ}/fluxes/CH4/EDGAR/2024/original/annual
+
+CH4.LPJ-EOSIM.variant               : MERRA2
+CH4.LPJ-EOSIM.pattern.MERRA2        : /discover/nobackup/projects/GHGC/LPJ_data_releases/GMAO/CH4/%Y/MERRA2_CH4_unperturbed_dch4e_%Y_%m.nc
+CH4.LPJ-EOSIM.pattern.ERA5          : /discover/nobackup/projects/GHGC/LPJ_data_releases/GMAO/CH4/%Y/ERA5_CH4_unperturbed_dch4e_%Y_%m.nc
+CH4.LPJ-EOSIM.pattern.JRA3Q         : /discover/nobackup/projects/GHGC/LPJ_data_releases/GMAO/CH4/%Y/JRA3Q_CH4_unperturbed_dch4e_%Y_%m.nc
+
+GFED5.daily.file_pattern            : ${GCPROJ}/fluxes/GFED/5_Beta/GFED5_Beta_daily_emissions/GFED5_Beta_daily_%Y%m.nc
+
+climatological.soilsink.source.folder   : ${my.run.dir}/CT-CH4/inversion-EDGAR8-LPJ-Hmiel-WangCl-precon_dec_2024
+climatological.soilsink.input.folder    : ${climatological.soilsink.source.folder}/input
+climatological.soilsink.output.folder   : ${climatological.soilsink.source.folder}/output/1997010100-2024010100
+climatological.soilsink.average.years   : 2000 2022
+
+ch4.soil_sink.type                  : qianlai
+ch4.soil_sink.min_year              : 1980
+ch4.soil_sink.max_year              : 2030
+ch4.soil_sink.rate_constant         : 0.0002
+
+schwietzke.ids.flux.folder          : ${tm5.data.input.dir}/fluxes/CH4/IDS/v6/T/Fluxes
+schwietzke.ids.isotope.folder       : ${tm5.data.input.dir}/fluxes/CH4/IDS/v6/T/Isotopes
+
+schwietzke.ids.wildanimals.pattern  : Wild_animals/flux_wild_animals_%m%d.txt
+schwietzke.ids.wildanimals.scale    : 365.25
+schwietzke.ids.wildanimals.isotope  : isotopes_ruminants_wild_animals_%Y.txt
+
+schwietzke.ids.termite.pattern      : Termites/flux_termites_%m%d.txt
+schwietzke.ids.termite.scale        : 365.25
+schwietzke.ids.termite.isotope      : isotopes_termites.txt
+
+schwietzke.ids.geologic.pattern     : Geologic_seeps/flux_geologic_seeps.txt
+schwietzke.ids.geologic.scale       : 42.65 ! 42.65 = 0.04265 x 1000, where the 0.04265 is to make the total 1.6 Tg/year
+schwietzke.ids.geologic.isotope     : isotopes_geologic_seeps.txt
+
+! isotopes for those sectors whose fluxes come from elsewhere
+schwietzke.ids.energy.isotope       : isotopes_other_energy_and_industry.txt
+schwietzke.ids.oilgas.isotope       : Isotopes_oil_gas_new/isotopes_oil_gas_%Y.txt
+schwietzke.ids.coal.isotope         : isotopes_coal.txt
+schwietzke.ids.rice.isotope         : isotopes_rice.txt
+schwietzke.ids.biomass.isotope      : isotopes_biomass_burning_biofuels.txt
+schwietzke.ids.ruminant.isotope     : isotopes_ruminants_wild_animals_%Y.txt
+schwietzke.ids.biofuel.isotope      : isotopes_biomass_burning_biofuels.txt
+schwietzke.ids.waste.isotope        : isotopes_waste.txt
+schwietzke.ids.wetland.isotope      : isotopes_wetland_Ganesan.txt
+
+ch4loss.inputdir            : ${tm5.data.input.dir}/chemistry/CH4_loss_rate
+oh.inputdir                 : ${tm5.data.input.dir}/chemistry/OH
+spivakovsky.oh.file         : ${oh.inputdir}/OH_troposphere-Spivakovsky-2000-${ECLEVS}-glb100x100.nc
+cl.inputdir                 : ${tm5.data.input.dir}/chemistry/Cl
+oh.gph.inputdir             : ${oh.inputdir}/gph/${my.meteo.class}
+
+tropospheric.chlorine.sink  : wang
+
+#if "${cl.trop.sink.apply}" == "T" :
+
+#if "${tropospheric.chlorine.sink}" == "hossaini" :
+trop.cl.filename    : ${cl.inputdir}/fin2_glo304_t042_2008_cl.nc
+oh.scale            : 0.901
+#elif "${tropospheric.chlorine.sink}" == "wang" :
+trop.cl.filename    : ${cl.inputdir}/Cl_2016.nc
+oh.scale            : 0.918
+#else
+#error "ch4c13_emis_tropcl_parameters.rc :: tropospheric.chlorine.sink must be either wang or hossaini"
+#endif
+
+#elif "${cl.trop.sink.apply}" == "F" :
+oh.scale            : 0.9255
+
+#else
+#error "ch4c13_emis_tropcl_parameters.rc :: cl.trop.sink.apply must be either T or F"
+
+#endif

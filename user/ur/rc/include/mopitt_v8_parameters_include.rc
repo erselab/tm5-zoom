@@ -1,0 +1,12 @@
+satellite.CO.MOPITT.only.obs.error      : F
+CO.MOPITT.instrument.group              : 5
+
+! Should we limit the observations based on the zoom definition?
+satellite.MOPITT.CO.limit_obs.by_region : F
+satellite.MOPITT.CO.obslimit.region     : ${my.region2}
+
+satellite.MOPITT.CO.sampling.strategy   : 3
+satellite.MOPITT.CO.data.folder         : ${tm5.data.input.dir}/observations/satellite/MOPITT/MOP02J.008
+satellite.MOPITT.CO.filename.pattern    : ${satellite.MOPITT.CO.data.folder}/%Y/MOP02J-%Y%m%d-L2V18.0.3.he5_Subset.hdf5
+
+CO.satellite.unassimilate.mdm.MOPITT    : 1e+30 ! molec/cm^2

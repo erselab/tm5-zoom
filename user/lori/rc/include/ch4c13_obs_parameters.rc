@@ -1,0 +1,30 @@
+CH4.obs.point.class                 : CH4_tot
+CD13C.obs.point.class               : CH4_C13
+
+my.postprocess.class                : CH4_C13_IDS
+
+CH4.departures.point.class          : CH4_tot_dep
+CD13C.departures.point.class        : CH4_C13_dep
+
+#for tracer in CH4 CD13C :
+! Should we take modeled gradients into account? 'T' means 'No'.
+point.tracer.only.obs.error         : F
+! Parameters for user_output_flask
+point.tracer.sampling.strategy      : 3
+! If we do not want to assimilate some observations, what error should we assign them?
+tracer.point.unassimilate.mdm       : 1.0e+30
+#endfor
+
+output.point.CH4.minerror           : 0.01
+output.point.CD13C.minerror         : 0.001
+
+schwietzke.ids.obs.folder           : ${tm5.data.input.dir}/observations/point/IDS/v_20190204
+schwietzke.ids.static.platforms     : surface
+
+! Which sites with hourly measurements to filter for local time?
+timefreq.to_filter.local_time       : hourly
+hourly.continental.sites            : BAO BRW CHS CRV LEF SCT WGC
+hourly.mountaintop.sites            : MLO
+
+! Which sites to exclude?
+exclude.sites.surface.event			: INX OTC SPF GRF

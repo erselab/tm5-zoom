@@ -1,0 +1,84 @@
+#include include/tm5_regions.rc
+
+! basic (coarsest) resolution in degrees for x and y (dz default 1.0)' )
+region.dx                   : 6.0
+region.dy                   : 4.0
+region.dz                   : 1.0
+
+regions                     : ${my.region1} ${my.region2} ${my.region3}
+my.reglist                  : ${my.region1}-${my.region2}-${my.region3}
+region.glb600x400.parent    : globe
+region.sam300x200.parent    : glb600x400
+region.sam100x100.parent    : sam300x200
+
+! for some reason, even for global zoom, we're supposed to supply three region names
+my.region1                  :  glb600x400
+my.region2                  :  sam300x200
+my.region3                  :  sam100x100
+my.region1s                 :  glb6x4
+my.region2s                 :  sam3x2
+my.region3s                 :  sam1x1
+
+! global 6x4
+region.glb600x400.xcyc               :     1
+region.glb600x400.touch_np           :     1
+region.glb600x400.touch_sp           :     1
+region.glb600x400.xbeg               :  -180
+region.glb600x400.xend               :   180
+region.glb600x400.ybeg               :   -90
+region.glb600x400.yend               :    90
+region.glb600x400.im                 :    60
+region.glb600x400.jm                 :    45
+region.glb600x400.xref               :     1
+region.glb600x400.yref               :     1
+region.glb600x400.zref               :     1
+region.glb600x400.tref               :     1
+! Reduced grid: maximum of 4 reduced rows at NH since eur3x2 is up to 74N
+! o boreal *runs upto 78
+region.glb600x400.redgrid.nh.n       :     3
+region.glb600x400.redgrid.nh.comb    :    60 20 10
+region.glb600x400.redgrid.sh.n       :     4
+region.glb600x400.redgrid.sh.comb    :    60 20 10 5
+
+region.sam300x200.xcyc               :     0
+region.sam300x200.touch_np           :     0
+region.sam300x200.touch_sp           :     0
+region.sam300x200.xbeg               :   -90
+region.sam300x200.xend               :   -24
+region.sam300x200.ybeg               :   -38
+region.sam300x200.yend               :    18
+region.sam300x200.im                 :    22
+region.sam300x200.jm                 :    28
+region.sam300x200.xref               :     2
+region.sam300x200.yref               :     2
+region.sam300x200.zref               :     1
+region.sam300x200.tref               :     2
+region.sam300x200.redgrid.nh.n       :     0
+region.sam300x200.redgrid.nh.comb    :
+region.sam300x200.redgrid.sh.n       :     0
+region.sam300x200.redgrid.sh.comb    :
+
+region.sam100x100.xcyc               :     0
+region.sam100x100.touch_np           :     0
+region.sam100x100.touch_sp           :     0
+region.sam100x100.xbeg               :   -78
+region.sam100x100.xend               :   -36
+region.sam100x100.ybeg               :   -30
+region.sam100x100.yend               :    10
+region.sam100x100.im                 :    42
+region.sam100x100.jm                 :    40
+region.sam100x100.xref               :     6
+region.sam100x100.yref               :     4
+region.sam100x100.zref               :     1
+region.sam100x100.tref               :     4
+region.sam100x100.redgrid.nh.n       :     0
+region.sam100x100.redgrid.nh.comb    :
+region.sam100x100.redgrid.sh.n       :     0
+region.sam100x100.redgrid.sh.comb    :
+
+! For this zoom region, we coarsen our own convective mass fluxes
+#if "${meteo.coarsened}" == "T"
+meteo.tinterp.convec             :  aver6
+#else
+meteo.tinterp.convec             :  aver3
+#endif

@@ -1,0 +1,125 @@
+!
+! compiler information
+!
+
+! template settings for IBM xlf compiler:
+#include include/compiler.ifort-15.0.0.rc
+
+! Sender of status messages
+my.email.sender     : ${USER}@cartesius.surfsara.nl
+
+! OpenMP related settings:
+#if ${par.openmp} :
+
+! threads per task:
+par.nthread         : 12
+par.maxthreads      : 24
+
+#else
+
+! single 'thread' for non-openmp runs:
+par.nthread         :  1
+
+#endif
+
+! What sort of nodes to use, Ivy Bridge or Haswell? Cartesius has 540 Ivy Bridge and 1080 Haswell nodes,
+! and the latter cost the same as the former (for now), but are 10-40% faster.
+my.processor.type   : haswell
+vpp.processor.type  : haswell
+
+!
+! libraries
+!
+
+! Z library (used for compression in HDF)
+compiler.lib.z.fflags         :
+compiler.lib.z.libs           : -lz
+
+! JPEG library (used for compression in HDF)
+compiler.lib.jpeg.fflags      :
+compiler.lib.jpeg.libs        : -ljpeg
+
+! SZ library (used for compression in HDF)
+compiler.lib.sz.fflags        : -I${SURFSARA_SZIP_INCLUDE}
+compiler.lib.sz.libs          : -L${SURFSARA_SZIP_LIB} -lsz
+
+! HDF4 library:
+compiler.lib.hdf4.fflags      : -I${SURFSARA_HDF4_INCLUDE}
+compiler.lib.hdf4.libs        : -L${SURFSARA_HDF4_LIB} -lmfhdf -ldf
+
+!! NetCDF4 library:
+compiler.lib.netcdf4.fflags   : -I${SURFSARA_NETCDFF_INCLUDE}
+compiler.lib.netcdf4.libs     : -L${SURFSARA_NETCDFF_LIB} -lnetcdff -lnetcdf -lnetcdf -L${SURFSARA_HDF5_LIB} -lhdf5_hl -lhdf5
+
+!! HDF5 library:
+compiler.lib.hdf5.fflags      : -I${SURFSARA_HDF5_INCLUDE}
+compiler.lib.hdf5.libs        : -L${SURFSARA_HDF5_LIB} -lhdf5hl_fortran -lhdf5_hl -lhdf5_fortran -lhdf5 -lz -lm
+
+
+! MPI library: automatically included using 'mpi'ifort
+compiler.lib.mpi.fflags       :
+compiler.lib.mpi.libs         :
+
+! GRIB library:
+compiler.lib.grib.fflags      :
+compiler.lib.grib.libs        :
+
+! Lapack library:
+compiler.lib.lapack.fflags    :
+compiler.lib.lapack.libs      : -lblas -llapack
+
+! ESSL library
+compiler.lib.essl.fflags    :
+compiler.lib.essl.libs      : -lessl
+
+! MKL library
+! Linker line from http://software.intel.com/en-us/articles/intel-mkl-link-line-advisor
+compiler.lib.mkl.fflags     : -I${SURFSARA_MKL_INCLUDE}/intel64/lp64 -mkl
+compiler.lib.mkl.libs       : -L${SURFSARA_MKL_LIB} -mkl -lmkl_blas95_lp64 -lmkl_lapack95_lp64 -lpthread -lm
+
+! udunits, need to install locally because the system library is only version 2, while we need version 1
+compiler.lib.udunits.fflags   : -I${HOME}/packages/include
+compiler.lib.udunits.libs     : -L${HOME}/packages/lib -ludunits
+
+#include include/pycasso-queue-slurm-sara.rc
+
+!
+! maker
+!
+
+! make command:
+#if "${my.build.configure.flags}" == "scalasca"
+! scalasca cannot do parallel builds
+maker               :  make
+#else
+maker               :  gmake -j %{build.jobs}
+#endif
+
+!
+! MPI runner
+!
+
+! Parallel Operating Environment (POE)
+! Common arguments:
+!   -procs procs               # number of processors
+!   -cmdfile <commandfile>
+!   -hostfile <hostfile>
+!   -labelio {yes | no}        # label standard output lines with pe id
+!
+mpirun.command      :  poe
+mpirun.args         :  -labelio yes -procs ${par.ntask} -cmdfile ${mpirun.cmdfile} -hostfile ${mpirun.hostfile}
+
+! name of command and host files (empty for not written):
+mpirun.cmdfile      :  ${my.basename}.cmdfile
+mpirun.hostfile     :  ${my.basename}.hostfile
+
+
+!
+! debugger
+!
+
+! debugger type: totalview | idb | kdbg
+debugger                      :  totalview
+
+! command for debugger:
+debugger.command              :  totalview -searchPath=${build.sourcedir}

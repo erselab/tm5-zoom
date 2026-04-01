@@ -1,0 +1,11 @@
+point.ccgg.flask.data.folder        : ${tm5.data.input.dir}/observations/CCGG
+point.ccgg.flask.sampling.strategy  : 3
+
+CO2.obs.point.class                 : CCGG_CO2 ! from Observations.py
+CO2.departures.point.class          : CCGG_CO2 ! from PointObs.py
+point.ccgg.flask.co2.sampling.error : 0.2
+
+14CO2.obs.point.class               : CCGG_14CO2 ! from Observations.py
+14CO2.departures.point.class        : CCGG_14CO2 ! from PointObs.py
+point.ccgg.flask.14co2.sampling.error   : 1.8 ! junk value
+point.ccgg.flask.14co2.dummy.mixing     : 0.0 ! junk value

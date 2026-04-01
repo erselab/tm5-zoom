@@ -1,0 +1,391 @@
+!====================================================
+! ~ get number of meteo levels, and set class variable for filenames
+!====================================================
+
+my.ecclass_ecl    : ${my.meteo.class}
+#if "${my.meteo.class}" == "ei" :
+! ~ era interim
+my.meteo.nlev   : 60
+my.meteo.pfx    : ec
+#elif "${my.meteo.class}" == "fc" :
+! ~ forecast meteo
+my.meteo.nlev   : 91
+my.meteo.pfx    : od
+#else
+#error "unsupported meteo class : ${my.meteo.class}"
+#endif
+
+!previously ECLEVS:
+my.eclevs : ml${my.meteo.nlev}
+
+!------------------------------
+! name for choice of number of model levels (previously LEVS)
+!------------------------------
+
+#if "${my.levs}" in ["all",""] :
+my.mlevs           : ml${my.meteo.nlev}
+#elif "${my.levs}" in ["tropo25","tropo34","tropo36","tropo60","ml40"] :
+my.mlevs           : ${my.levs}
+#else :
+#error "unsupported number of model levels : ${my.levs}"
+#endif
+
+! ** temporal interpolation
+! Temporal interpolation is defined first by general key:
+!   meteo.tinterp.*      :  const6
+! Optionally, different settings might be chosen for specific meteo:
+!   sp mflux_uv mflux_w temper humid cloud convec surf.inst surf.aver surf.day albedo sr
+! Possible time interpolations:
+!  o month      : constant in month
+!  o const      : constant
+!  o const24    : constant in 24hr intervals [00:00,24:00]
+!  o const6     : constant in 6hr intervals  [21:00,03:00]  [03:00,09:00]  ...
+!  o const3     : constant in 3hr intervals  [22:30,01:30]  [01:30,04:30] ...
+!  o interp6    : interpoloated between 00,     06,     12,     18
+!  o interp6_3  : interpoloated between     03,     09,     15,     21
+!  o interp3    : interpoloated between 00, 03, 06, 09, 12, 15, 18, 21
+!  o aver6      : time averages over intervals ]00,06], [06,12], ...
+!  o aver3      : time averages over intervals [00,03], [03,06], ...
+!  o aver24     : time averages over interval  [00,24]
+!  o aver24_3   : time averages over interval  [21,21]
+!
+! ~~~ meteo processed by TM5
+! switch ..
+!~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#if "${my.meteo_id}" in ["const6","C6"]
+!~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+! ~ read frequency of 6 hours ;
+!   keep 3D fields constant over [21,03], [03,09], ... ;
+!   surface pressure interpolated between 21, 03, 09, ...
+meteo.tinterp.*              :  const6
+meteo.tinterp.sp             :  interp6_3
+! ~ instant surface fields:
+meteo.tinterp.sfc.inst       :  const3
+! ~ accumulated surface fields:
+meteo.tinterp.sfc.aver       :  aver3
+! ~ an fields 6 hourly instantaneous,
+!   except oro and lsm which are constant:
+meteo.tinterp.sfc.an         :  const6
+
+!~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#elif "${my.meteo_id}" in ["interp3","I3","I3c"]
+!~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+! ~ fc fields are 3 hourly instantaneous,
+!   except for the accumulated fields which have been averaged over 3 hour:
+meteo.tinterp.*              :  interp3
+#if "${my.meteo_id}".endswith("c")
+meteo.tinterp.convec         :  aver3
+#endif
+meteo.tinterp.sfc.aver       :  aver3
+! ~ an fields 6 hourly instantaneous,
+!   except oro and lsm which are constant:
+meteo.tinterp.sfc.an         :  interp6
+
+!~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#else
+#error unsupported my.meteo_id "${my.meteo_id}"
+#endif
+!~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+! ~ constant
+meteo.tinterp.oro           :  const
+meteo.tinterp.lsm           :  const
+
+! ~ surface roughness Olsson/Ganzeveld is per month:
+meteo.tinterp.srols         :  month
+
+! ECMWF convec fields are always aver3, so I don't know what to do in case of 6-hourly interpolation
+
+!
+! ** source keys : how to form a file name ?
+!
+
+!
+! TMM requires keys on how to form a meteo filename.
+! A key should be defined for each region (names are in 'dims_grid.F90'):
+!
+!    tmm.sourcekey.glb600x400.*   : tmpp:class=od;type=fc;levs=ml60;grid=glb3x2;tres=_21p06
+!
+! Optionally, some specific fields might be read from a different set:
+!
+!    tmm.sourcekey.glb600x400.sp   : ecmwf:form=3hr;class=od;type=fc;nlev=60;sh=159;tres=_fc012up2tr3
+!
+! Possible specific fields:
+!
+!    sp mflux_uv mflux_w temper humid cloud convec
+!    surf oro lsm albedo sr
+!
+! Examples of source keys:
+!
+!   * tmpp:class=od;type=fc;levs=ml60;grid=glb3x2;tres=_21p06
+!
+!       Identifies the regular TMPP hdf files:
+!          xxxx/od-fc-2000-01-ml60-glb3x2-uvsp_20000101_21p06.hdf
+!             etc
+!
+!   * tmpp:class=od;type=fc;levs=ml60;grid=glb3x2;tres=_21p06;pathsep=\;namesep=\
+!
+!       Idem, but then for full Windows path names:
+!          xxxx\od\fc\2000\01\ml60\glb3x2\uvsp_20000101_21p06.hdf
+!             etc
+!
+!   * tm5:mdir=ec-fc012up2-ml60_tropo25-glb6x4;tres=_00p06
+!
+!   * msc-data:nlev=71;sh=47;mdir=cmam;type=iau;tres=_6hrly;sp_unit=hPa
+!
+!   * ncep-gfs:
+!   * ncep-cdc:
+!
+
+#if "${my.meteo.format}" in ["tm5-hdf", "tm5-nc"] :
+my.mext  : /<yyyy>/<mm>
+#else :
+my.mext  :
+#endif
+
+!
+! ~~~ TM5 produced
+!
+#if "${my.meteo.resol}" == "glb100x100" :
+! For all regions, 3D fields are read from glb100x100/ml60 (or ml91)
+tmm.sourcekey.*.ml              :  ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/${my.eclevs}/${region.glbml}${my.mext};tres=_00p03;namesep=/
+! Surface fields are also read from glb100x100
+tmm.sourcekey.*.sfc.fc          :  ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/sfc/${region.glbsfc}${my.mext};tres=_00p03;namesep=/
+tmm.sourcekey.*.sfc.an          :  ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${region.glbsfc}${my.mext};tres=_00p06;namesep=/
+tmm.sourcekey.*.sfc.const       :  ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${region.glbsfc};tres=_00p06;namesep=/
+
+#elif "${my.meteo.resol}" == "coarsened" :
+! Coarsened to zoom regions and combined layers:
+tmm.sourcekey.${my.region1}.ml        : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/${my.mlevs}/${my.region1m}${my.mext};tres=_00p03;namesep=/
+tmm.sourcekey.${my.region1}.sfc.fc    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/sfc/${my.region1m}${my.mext};tres=_00p03;namesep=/
+tmm.sourcekey.${my.region1}.sfc.an    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${my.region1m}${my.mext};tres=_00p06;namesep=/
+tmm.sourcekey.${my.region1}.sfc.const : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${my.region1m};tres=_00p06;namesep=/
+
+#if "${my.region2m}" != ""
+tmm.sourcekey.${my.region2}.ml        : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/${my.mlevs}/${my.region2m}${my.mext};tres=_00p03;namesep=/
+tmm.sourcekey.${my.region2}.sfc.fc    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/sfc/${my.region2m}${my.mext};tres=_00p03;namesep=/
+tmm.sourcekey.${my.region2}.sfc.an    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${my.region2m}${my.mext};tres=_00p06;namesep=/
+tmm.sourcekey.${my.region2}.sfc.const : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${my.region2m};tres=_00p06;namesep=/
+#endif
+
+#if "${my.region3m}" != ""
+tmm.sourcekey.${my.region3}.ml        : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/${my.mlevs}/${my.region3m}${my.mext};tres=_00p03;namesep=/
+tmm.sourcekey.${my.region3}.sfc.fc    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/sfc/${my.region3m}${my.mext};tres=_00p03;namesep=/
+tmm.sourcekey.${my.region3}.sfc.an    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${my.region3m}${my.mext};tres=_00p06;namesep=/
+tmm.sourcekey.${my.region3}.sfc.const : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${my.region3m};tres=_00p06;namesep=/
+#endif
+
+tmm.sourcekey.${region.glbsfc}.sfc.fc    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/sfc/${region.glbsfc}${my.mext};tres=_00p03;namesep=/
+tmm.sourcekey.${region.glbsfc}.sfc.an    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${region.glbsfc}${my.mext};tres=_00p06;namesep=/
+tmm.sourcekey.${region.glbsfc}.sfc.const : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${region.glbsfc};tres=_00p06;namesep=/
+
+#else
+#error "unsupported value of my.meteo.resol : ${my.meteo.resol}"
+#endif
+
+!tmm.sourcekey.*.sfc.fc          :  ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/sfc/${region.glbsfc}${my.mext};tres=_00p03;namesep=/
+!tmm.sourcekey.*.sfc.an          :  ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${region.glbsfc}${my.mext};tres=_00p06;namesep=/
+!tmm.sourcekey.glb1x1            :  ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/sfc/${region.glbsfc}${my.mext};tres=_00p03;namesep=/
+!tmm.sourcekey.glb1x1.an         :  ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${region.glbsfc}${my.mext};tres=_00p06;namesep=/
+
+! oro and lsm are constants, always read from glb100x100
+!tmm.sourcekey.*.oro             :  ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${region.glbsfc};tres=_00p06;namesep=/
+!tmm.sourcekey.*.lsm             :  ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${region.glbsfc};tres=_00p06;namesep=/
+
+!
+! ** install meteo files
+!
+
+! location of meteo files;
+! either a permanent archive, or a temporary scratch:
+tmm.dir        : ${my.meteo.dir}
+
+! Clean up the temporary meteo ?
+!  o Set the clean flag (T|F) such that files that have not been accessed
+!    for a long time are removed if a maximum buffer usage is exceeded.
+!  o specify a maximum size: 500k, 1M, 2G
+!
+tmm.dir.clean  : F
+tmm.dir.size   : 4G
+
+!
+! Meteo files could be setup before the actual program is started.
+! First set the main switch to apply this or not.
+! If to be applied, specify details for a number of sets;
+! each set can be applied by a seperate flag.
+!
+tmm.setup.apply        :  ${my.tmm.setup.apply}
+
+! display progress ?
+tmm.setup.verbose      :  T
+
+! file permission mode for newly created files:
+!  o user archive            : 644
+!  o archive shared by group : 664
+tmm.setup.mode         :  664
+
+! number of sets defined below:
+!tmm.setup.nset         :  5
+
+! ** TM5 produced hdf files:
+!
+tmm.setup.001.apply    :  T
+tmm.setup.001.files    :  oro lsm albedo sr srols veg
+tmm.setup.001.sources  :  ${my.meteo.format}:mdir=${my.meteo.pfx}-${my.ecclass_ecl}-an0tr6-sfc-${region.glbsfc}${my.mext};tres=_00p06
+tmm.setup.001.search   :  ${my.meteo.search}
+!
+tmm.setup.002.apply    :  T
+tmm.setup.002.files    :  ci cp d2m lsp sd skt blh slhf src sshf ssr sst ewss nsss swvl1 t2m u10m v10m
+tmm.setup.002.sources  :  ${my.meteo.format}:mdir=${my.meteo.pfx}-${my.ecclass_ecl}-fc012up2tr3-sfc-${region.glbsfc}${my.mext};tres=_00p03
+tmm.setup.002.search   :  ${my.meteo.search}
+!
+#if "${my.meteo.resol}" == "glb100x100" :
+!
+! number of sets defined below:
+tmm.setup.nset         :  3
+!
+tmm.setup.003.apply    :  T
+!tmm.setup.003.files    :  sp mfuv mfw t q cld sub
+tmm.setup.003.files    :  sp mfuv mfw t q cld convec
+tmm.setup.003.sources  :  ${my.meteo.format}:mdir=${my.meteo.pfx}-${my.ecclass_ecl}-fc012up2tr3-${my.eclevs}-glb100x100${my.mext};tres=_00p03
+tmm.setup.003.search   :  ${my.meteo.search}
+!
+#elif "${my.meteo.resol}" == "coarsened" :
+!
+! number of sets defined below:
+tmm.setup.nset         :  5
+!
+tmm.setup.003.apply    :  T
+!tmm.setup.003.files    :  sp mfuv mfw t q cld sub
+tmm.setup.003.files    :  sp mfuv mfw t q cld convec
+tmm.setup.003.sources  :  ${my.meteo.format}:mdir=${my.meteo.pfx}-${my.ecclass_ecl}-fc012up2tr3-${my.mlevs}-${my.region1m}${my.mext};tres=_00p03
+tmm.setup.003.search   :  ${my.meteo.search}
+!
+#if len("${my.region2m}") > 0 :
+tmm.setup.004.apply    :  T
+!tmm.setup.004.files    :  sp mfuv mfw t q cld sub
+tmm.setup.004.files    :  sp mfuv mfw t q cld convec
+tmm.setup.004.sources  :  ${my.meteo.format}:mdir=${my.meteo.pfx}-${my.ecclass_ecl}-fc012up2tr3-${my.mlevs}-${my.region2m}${my.mext};tres=_00p03
+tmm.setup.004.search   :  ${my.meteo.search}
+#else :
+tmm.setup.004.apply    :  F
+tmm.setup.004.files    :
+tmm.setup.004.sources  :
+tmm.setup.004.search   :
+#endif
+!
+#if len("${my.region3m}") > 0 :
+tmm.setup.005.apply    :  T
+!tmm.setup.005.files    :  sp mfuv mfw t q cld sub
+tmm.setup.005.files    :  sp mfuv mfw t q cld convec
+tmm.setup.005.sources  :  ${my.meteo.format}:mdir=${my.meteo.pfx}-${my.ecclass_ecl}-fc012up2tr3-${my.mlevs}-${my.region3m}${my.mext};tres=_00p03
+tmm.setup.005.search   :  ${my.meteo.search}
+#else :
+tmm.setup.005.apply    :  F
+tmm.setup.005.files    :
+tmm.setup.005.sources  :
+tmm.setup.005.search   :
+#endif
+!
+#else
+#error unsupported value of my.meteo.resol : ${my.meteo.resol}
+#endif
+
+
+!------------------------------
+! ** meteo output
+!------------------------------
+
+! Used by tmm.F90 (obsolete?) and tm5-tmm-store (still used in meteo
+! production) :
+
+! should meteo be put out ? (used in the storage script):
+! set in the main rc file
+tmm.output                  :  ${my.tmm.output}
+
+! By default, write all:
+tmm.output.*.*              :  ${my.tmm.output}
+!! ... except surface field which are available already:
+!tmm.output.*.sfc            :  T
+! ... but not oro or lsm
+!tmm.output.*.oro                : F
+!tmm.output.*.lsm                : F
+!tmm.output.${region.glbsfc}.* : F
+!
+!! ... and except the global fields if already done:
+!my.storeglb                      :  T
+!tmm.output.${my.region1}.*          :  ${my.storeglb}
+!tmm.output.${my.region1}.sfc        :  F
+
+#if "${tmm.output}" == "T" :
+! Define output format and/or first part of file name:
+!
+!   tmm.destkey.${my.region1}.*      :  tm5:mdir=ec-fc012up2-tropo25-glb6x4;tres=_00p06
+!
+! Optionally overwrite for special sets
+!
+!    sp mflux_w mflux_uv temper humid cloud convec albedo sr
+!
+! ** od/ei production
+!
+tmm.destkey.${my.region1}.ml        : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/${my.levs.out}/${my.region1}${my.mext};tres=_00p03;namesep=/
+tmm.destkey.${my.region1}.sfc.fc    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/sfc/${my.region1}${my.mext};tres=_00p03;namesep=/
+tmm.destkey.${my.region1}.sfc.an    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${my.region1}${my.mext};tres=_00p06;namesep=/
+tmm.destkey.${my.region1}.sfc.const : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${my.region1};tres=_00p06;namesep=/
+
+#if "${my.region2}" != "" :
+tmm.destkey.${my.region2}.ml        : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/${my.levs.out}/${my.region2}${my.mext};tres=_00p03;namesep=/
+tmm.destkey.${my.region2}.sfc.fc    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/sfc/${my.region2}${my.mext};tres=_00p03;namesep=/
+tmm.destkey.${my.region2}.sfc.an    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${my.region2}${my.mext};tres=_00p06;namesep=/
+tmm.destkey.${my.region2}.sfc.const : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${my.region2};tres=_00p06;namesep=/
+#endif
+
+#if "${my.region3}" != "" :
+tmm.destkey.${my.region3}.ml        : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/${my.levs.out}/${my.region3}${my.mext};tres=_00p03;namesep=/
+tmm.destkey.${my.region3}.sfc.fc    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/sfc/${my.region3}${my.mext};tres=_00p03;namesep=/
+tmm.destkey.${my.region3}.sfc.an    : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${my.region3}${my.mext};tres=_00p06;namesep=/
+tmm.destkey.${my.region3}.sfc.const : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${my.region3};tres=_00p06;namesep=/
+#endif
+!
+!tmm.destkey.${region.glbsfc}.sfc        :  ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/fc012up2tr3/sfc/glb100x100${my.mext};tres=_00p03;namesep=/
+!tmm.destkey.${region.glbsfc}.sfc.an     :  ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/glb100x100${my.mext};tres=_00p06;namesep=/
+
+!tmm.destkey.${region.glbsfc}.sfc.const  : ${my.meteo.format}:mdir=${my.meteo.pfx}/${my.ecclass_ecl}/an0tr6/sfc/${region.glbsfc};tres=_00p06;namesep=/
+#endif
+
+! TM5 writes new meteo files to:
+!tmm.output.dir      :  ${my.scratch}/tm5_meteo_out/${my.zoom}
+tmm.output.dir      :   ${my.scratch}/tm5_meteo_out
+
+! ensure creation via 'install' facilty:
+tmm.output.install.dir        :  ${tmm.output.dir}
+
+! Call storage script 'tm5-tmm-store' to store copies in archive ?
+! Specify one or more archives.
+! Files are stored in monthly tar files if an archive ends with '/*.tar';
+! large 3D files per 10 or 5 days for '/*.tar10' or '/*.tar5' .
+! Examples:
+!    ${SCRATCH}/TM/meteo_day
+!    ecfs:/nlh/TM/meteo/*.tar
+!    mos:umask=002%/fa/ks/meteo/*.tar
+! NOTE: files are removed from <tmm.output.dir> after storage ...
+tmm.output.store            :  F
+tmm.output.store.verbose    :  T
+#if "${my.meteo.format}" == "tm5-nc"
+tmm.output.store.archives   :  ecfs:umask=002%/nlh/TM/meteo-nc/*.tar
+#else
+!tmm.output.store.archives   :  ecfs:umask=002%/nlh/TM/meteo/*.tar
+tmm.output.store.archives   :  ${archive.directory}/tm5_meteo_out/*.tar
+#endif
+
+
+
+
+!------------------------------
+! ** CF conventions
+!------------------------------
+
+! file with standard name table:
+cf-standard-name-table        : ${my.home}/input/cf-standard-name-table-v15.xml

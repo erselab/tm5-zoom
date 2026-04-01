@@ -1,0 +1,56 @@
+CO2_nat.obs.point.class             : CT2013_CO2_nat ! from Observations.py
+CO2_nat.departures.point.class      : CO2_nat_dep ! from PointObs.py
+
+CO2_ff.obs.point.class              : CT2013_CO2_ff ! from Observations.py
+CO2_ff.departures.point.class       : CO2_ff_dep ! from PointObs.py
+
+C_D14C.obs.point.class              : CCGG_D14C
+C_D14C.departures.point.class       : CD14C_dep
+
+! Apply a large, uniform MDM for all CO2 observations
+CO2.force.uniform.MDM               : T
+CO2.uniform.mdm                     : 1000000.0 ! in ppm
+
+! CO2 observations assimilated in CT2013
+point.ct2013.flask.data.folder      : ${tm5.data.input.dir}/observations/CT2013
+point.ct2013.flask.input.file       : ${tm5.data.input.dir}/observations/CT2013/ct2013_obs_sorted.nc
+point.ct2013.sampling.strategy      : 3 ! symmetric
+
+! The NIES tower data over Russia
+nies.aircraft.data.folder           : ${tm5.data.input.dir}/observations/NIES/Sasakawa/aircraft/CO2/in-situ/AMES
+nies.tower.data.folder              : ${tm5.data.input.dir}/observations/NIES/Sasakawa/towers/CO2/AMES
+nies.insitu.sampling.strategy       : 3
+nies.insitu.sampling.error          : 0.5
+! Should we add NIES data? Which ones?
+CO2.add.nies.data             : T
+nies.tower.data                     : T
+nies.aircraft.data                  : F
+
+CO2.obspack.root                    : ${tm5.data.input.dir}/observations/ObsPack/obspack_co2_1_PROTOTYPE_v1.0.4_2013-11-25
+CO2.obspack.data.dir                : ${CO2.obspack.root}/data/nc
+CO2.obspack.sampling.error          : 0.5
+CO2.obspack.sampling.strategy       : 3
+CO2.obspack.categories              : aircraft-pfp aircraft-flask shipboard-flask
+! Which aircraft sites to assimilate? Not HIPPO, also not ULB, and certainly not CONTRAIL
+CO2.obspack.aircraft-pfp.sites      : pfa nha san sgp sca tgc rta dnd lef esp haa ftl bne oil wbi hil fwi bgi cma hfm car thd etl
+CO2.obspack.aircraft-flask.sites    : aia aoa orl
+CO2.obspack.shipboard-flask.sites   : drp poc
+! Should we assimilate ObsPack data not in CT2013?
+CO2.add.obspack.data                : T
+
+! CCGG C14 data
+point.ccgg.flask.data.folder        : ${tm5.data.input.dir}/observations/CCGG/c14o2
+point.ccgg.flask.lowalt.sampling    : 1
+point.ccgg.flask.highalt.sampling   : 3
+point.ccgg.flask.sampling.error     : 0.38 ! in ppm per mil, without the factor of 1000
+point.ccgg.flask.dummy.mixing       : 0.0 ! junk value
+
+output.point.CO2_nat.minerror       : 0.1 ! ppm
+output.point.CO2_ff.minerror        : 0.1 ! ppm
+output.point.C_D14C.minerror        : 0.001 ! ppm
+
+! UCI C14 data from Barrow
+uci.14co2.brw.datathief.output      : ${tm5.data.input.dir}/observations/UCI/brw_uci_14co2.txt
+ccgg.co2.brw.dailyavg.output        : ${tm5.data.input.dir}/observations/UCI/brw_insitu_co2_daily.txt
+ccgg.co2.brw.hourlyavg.output       : ${tm5.data.input.dir}/observations/UCI/brw_insitu_co2_hourly.txt
+uci.14co2.brw.xiaomei.data          : ${tm5.data.input.dir}/observations/UCI/brw.uci.co2c14_v2.txt

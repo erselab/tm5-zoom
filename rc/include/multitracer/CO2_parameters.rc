@@ -1,0 +1,59 @@
+CO2.categories  : 4
+
+! Damned sensitivity test for a referee
+CO2.category1   : oceanic flux    ;  60.0  ; 3000.0-e ; 6.0-e-monthly ; 1 ; ocean
+CO2.category2   : biosphere flux  ;  84.0  ;  500.0-e ; 3.0-e-monthly ; 1 ; land
+CO2.category3   : fire emissions  ;   6.0  ;  250.0-e ; 1.0-e-monthly ; 0 ; def-def-0
+CO2.category4   : fossil fuel     ;   6.0  ; 5000.0-e ; 3.0-e-monthly ; 0 ; def-def-0
+
+emission.CO2.${my.region1}.categories   : ${CO2.categories}
+emission.CO2.${my.region1}.category1    : ${CO2.category1}
+emission.CO2.${my.region1}.category2    : ${CO2.category2}
+emission.CO2.${my.region1}.category3    : ${CO2.category3}
+emission.CO2.${my.region1}.category4    : ${CO2.category4}
+
+#if "${my.region2}" != "" :
+emission.CO2.${my.region2}.categories   : ${CO2.categories}
+emission.CO2.${my.region2}.category1    : ${CO2.category1}
+emission.CO2.${my.region2}.category2    : ${CO2.category2}
+emission.CO2.${my.region2}.category3    : ${CO2.category3}
+emission.CO2.${my.region2}.category4    : ${CO2.category4}
+#endif
+
+#if "${my.region3}" != "" :
+emission.CO2.${my.region3}.categories   : ${CO2.categories}
+emission.CO2.${my.region3}.category1    : ${CO2.category1}
+emission.CO2.${my.region3}.category2    : ${CO2.category2}
+emission.CO2.${my.region3}.category3    : ${CO2.category3}
+emission.CO2.${my.region3}.category4    : ${CO2.category4}
+#endif
+
+! Make sure that zero emission gridboxes have zero prior error
+! This is a new thing I'm trying, starting from RemoTeC 2.1
+optimize.precon.enforce.minimum.error   : T
+
+! Testing constraints on total emissions
+! Apply additional constraints on emission totals
+emission.total.constraints              : 0
+
+emission.total.constraint.01.tracer     : CO2
+emission.total.constraint.01.categories : biosphere flux
+emission.total.constraint.01.time.start : 2010-02-20
+emission.total.constraint.01.time.end   : 2010-03-08
+emission.total.constraint.01.maskfile   : ${vpp.data.dir}/country_masks.nc
+emission.total.constraint.01.region     : United States
+emission.total.constraint.01.varname    : T3_REGION
+emission.total.constraint.01.regionlist : REGION_NAMES
+emission.total.constraint.01.total      : -6.92E+10  ! needs to be in Kg tracer
+emission.total.constraint.01.error      : 6.92E+9 ! needs to be in Kg tracer
+
+emission.total.constraint.02.tracer     : CO2
+emission.total.constraint.02.categories : oceanic flux
+emission.total.constraint.02.time.start : 2010-02-20
+emission.total.constraint.02.time.end   : 2010-03-07
+emission.total.constraint.02.maskfile   : ${vpp.data.dir}/t3_regions_extended.nc
+emission.total.constraint.02.region     : Global ocean
+emission.total.constraint.02.varname    : T3_REGION
+emission.total.constraint.02.regionlist : REGION_NAMES
+emission.total.constraint.02.total      : 4.44E+11  ! needs to be in Kg tracer
+emission.total.constraint.02.error      : 4.44E+10 ! needs to be in Kg tracer

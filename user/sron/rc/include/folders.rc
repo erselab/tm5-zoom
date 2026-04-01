@@ -1,0 +1,62 @@
+! Email of user
+my.email            : sourish.basu@noaa.gov
+
+! common folders common to all SpeeDVar runs
+my.home_dir         : /home/${USER}
+my.scratch_dir      : ${SCRATCH}
+my.branch           : var4d
+my.scratch          : ${my.scratch_dir}/${my.branch}
+my.log.dir          : ${my.scratch_dir}/${my.branch}/logs
+my.archive          : /archive/${USER}
+archive.directory   : ${my.archive}/${my.branch}
+runid               : ${my.branch}
+my.home             : ${my.home_dir}/TM5-Cy3-4DVAR
+! We should be able to have different executables if we change the source projects, which can happen between different projects
+my.run.dir          : ${my.scratch}/${my.tracer.name}/${my.zoom}/${my.meteo.class}/${LEVS}
+my.output.dir       : ${my.run.dir}/${my.project}/output
+input.dir           : ${my.run.dir}/${my.project}/input
+my.basename         : tm5-${runid}
+tm5.data.input.dir  : /projects/0/tm54dvar
+
+my.meteo.source.dir : /projects/0/tm5meteo/${my.meteo.format}
+
+#if "${my.meteo.resol}" == "glb100x100"
+my.meteo.dir        : ${my.meteo.source.dir}
+#elif "${my.meteo.resol}" == "coarsened"
+my.meteo.dir        : ${tmm.output.dir}
+#endif
+
+my.meteo.unpacked   : T
+my.meteo.search     :
+
+! basic list of projects for all pyshell runs
+my.proj.root        : proj
+my.tm5.base         : base
+my.projects.basic   : ${my.tm5.base} \
+                      ${my.proj.root}/levels/${ECLEVS} \
+                      ${my.proj.root}/levels/${ECLEVS}/${LEVS} \
+                      ${my.proj.root}/linalg/${my.linalg.lib} \
+                      ${my.proj.root}/donners \
+                      ${my.proj.root}/tracer/${my.tracer.name} \
+                      ${my.proj.root}/output
+
+! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+! main output directory
+! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+! destination of output files:
+output.dir          : ${my.output.dir}/<Y1><m1><d1><H1>-<Y2><m2><d2><H2>
+
+! Submit script could replace the 'output.dir' by adding a number
+! of subdirecties. Provide the base path and a list with keys
+! for the subdirectories; the base is ignored if the list is empty.
+! Supported values :
+!   <jobstep>     : jobstep number
+!   <timerange>   : timerange  yyyymmdd_hhmnss__yyyymmdd_hhmnss
+!   runid or other valid rcfile key
+! Note that for standard model runs a new jobstep implies a new timerange only,
+! for 4d-var the jobstep implies a new iteration number.
+!
+output.dir.base         : ${output.dir}
+output.dir.extensions   :
+mass.output.subdir      : mass

@@ -1,0 +1,88 @@
+! How to read "natural" CO2 fluxes
+CO2_nat.emission.class              : CO2_natural
+CO2_nat.terrestrial flux.routine    : readBioFireFlux
+CO2_nat.terrestrial flux.source.resolution.temporal : 10800
+CO2_nat.biosphere flux.routine      : Read_CT_2016_flux_bio
+carbontracker.prior.land.variant    : b4
+CO2_nat.fire flux.routine           : Read_CT_2016_flux_fire
+carbontracker.prior.fire.variant    : w4
+CO2_nat.oceanic flux.routine        : Read_CT_2016_flux_oce
+CO2_nat.oceanic flux.source.resolution.temporal     : 10800
+carbontracker.prior.ocean.variant   : oi
+! Where to find the files?
+carbontracker.prior.folder          : ${tm5.data.input.dir}/fluxes/CO2/CT2016/unopt
+
+!carbontracker.output.start.date     : 2000-01-01
+!carbontracker.output.end.date       : 2016-02-05
+
+! How to read fossil CO2 fluxes
+#if "${emission.CO2_ff.prior}" == "Miller"
+CO2_ff.emission.class               : CO2_fossil_Miller
+CO2_ff.fossil fuel.routine          : Read_CT_fossil_Miller
+#elif "${emission.CO2_ff.prior}" == "FFDAS"
+CO2_ff.emission.class               : CO2_fossil_distrib
+CO2_ff.fossil fuel.routine          : readFossil_regridded_FFDAS
+#elif "${emission.CO2_ff.prior}" == "ODIAC"
+CO2_ff.emission.class               : CO2_fossil_distrib
+CO2_ff.fossil fuel.routine          : readFossil_regridded_ODIAC
+#endif
+
+CO2_ff.fossil fuel.source.resolution.temporal   : 3600
+CO2.fossil fuel.source.resolution.temporal  : ${CO2_ff.fossil fuel.source.resolution.temporal}
+
+CO2_nat.terrestrial flux.sep_error      : T
+CO2_nat.terrestrial flux.error.routine  : ReadGrossFlux_GFED_CMS_Ott
+! The next two keys says that the error in CO2_nat should be 0.25 times the respiration
+CO2.terrestrial flux.error.proxy        : RH
+! The factor of 0.25 has been placed in the main file, because that may be changed more often
+CO2.CASA.gross_flux.pattern             : ${tm5.data.input.dir}/fluxes/CO2/GFED-CASA/2017/GFED_CMS/from_ott/GEOSCarb_CASAGFED3v2_Flux.Monthly.x720_y360.%Y.nc
+CO2.terrestrial flux.error.proxy.factor : ${emission.CO2_nat.error.proxy.factor}
+
+! We also want to use separate errors for the fossil fuel flux, i.e., the error
+! should be half the spread between three different inventories
+CO2_ff.fossil fuel.sep_error        : T
+CO2_ff.fossil fuel.error.routine    : get_FF_flux_spread
+emission.CO2_ff.interprior.routines : Read_CT_fossil_Miller readFossil_regridded_ODIAC readFossil_regridded_FFDAS
+! The actual premultiplier has been placed in the top level rc file because that may be changed frequently
+CO2.CT.fossil.Miller.pattern        : ${tm5.data.input.dir}/fluxes/CO2/FF/Miller/20210615/flux1x1_ff.%Y%m.nc
+emission.CO2.regridded.odiac.patt   : ${tm5.data.input.dir}/fluxes/CO2/FF/ODIAC/2020/distrib/%Y/%m/fossil_fuel_1x1_%Y%m%d.nc
+emission.CO2.regridded.ffdas.patt   : ${tm5.data.input.dir}/fluxes/CO2/FF/FFDAS/distrib/%Y/%m/fossil_fuel_1x1_%Y%m%d.nc
+
+CO2_nat.terrestrial flux.dailycycle : T
+CO2_nat.oceanic flux.dailycycle     : T
+CO2_nat.dailycycle.prefix           : CO2_nat_dailyCycle_
+CO2_nat.dailycycle.type             : 1
+
+! If you change the following to 'T', also change CO2_ff.emission.class to CO2_fossil_CDIAC_diurnal
+CO2_ff.fossil fuel.dailycycle       : T
+CO2_ff.dailycycle.prefix            : CO2_ff_dailyCycle_
+CO2_ff.dailycycle.type              : 1
+! Ray Nassar's hourly scaling
+CO2_ff.daily.scaling.factor         : ${tm5.data.input.dir}/fluxes/CO2/diurnal_scale_factors.nc
+CO2_ff.weekly.scaling.factor        : ${tm5.data.input.dir}/fluxes/CO2/weekly_factors_scale_China.nc
+CO2_ff.emission.weeklycycle         : F
+
+! Sometimes we want to increase the error for certain regions. For example, our default way of specifying errors
+! results in a 5% error for US FF emissions, 5% for Europe, ~10% for China, ~15% for Russia and ~12% for India.
+! These numbers look fine, except that the global FF uncertainty ends up being ~2.5%. This is not good, and John
+! is pretty adamant that we should increase that. We will increase that by scaling up the FF error for a bunch
+! of (non-US) regions. The 'scale' below is the factor which multiplies the otherwise default error.
+CO2_ff.fossil fuel.scale_error                          : T
+emission.error.CO2_ff.fossil fuel.num_scales            : 5
+
+#for inum in 01 02 03 04 05
+emission.error.CO2_ff.fossil fuel.inum.maskfile         : ${vpp.data.dir}/ff_postagg_1x1.nc
+emission.error.CO2_ff.fossil fuel.inum.varname          : mask
+emission.error.CO2_ff.fossil fuel.inum.regionlist       : REGION_NAMES
+#endfor
+
+emission.error.CO2_ff.fossil fuel.01.region             : Asia
+emission.error.CO2_ff.fossil fuel.01.scale              : 2.0
+emission.error.CO2_ff.fossil fuel.02.region             : Africa
+emission.error.CO2_ff.fossil fuel.02.scale              : 2.0
+emission.error.CO2_ff.fossil fuel.03.region             : South America
+emission.error.CO2_ff.fossil fuel.03.scale              : 2.0
+emission.error.CO2_ff.fossil fuel.04.region             : Australia
+emission.error.CO2_ff.fossil fuel.04.scale              : 2.0
+emission.error.CO2_ff.fossil fuel.05.region             : Europe
+emission.error.CO2_ff.fossil fuel.05.scale              : 1.5

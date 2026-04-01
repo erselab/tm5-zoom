@@ -1,0 +1,1 @@
+export KMP_INIT_AT_FORK=FALSE

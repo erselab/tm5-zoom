@@ -1,0 +1,14 @@
+! Should we limit the observations based on the zoom definition?
+satellite.IASI.CO.limit_obs.by_region   : F
+satellite.IASI.CO.obslimit.region       : ${my.region2}
+
+satellite.IASI.CO.sampling.strategy     : 3
+satellite.IASI.CO.data.folder           : ${tm5.data.input.dir}/observations/satellite/IASI/CO
+satellite.IASI.CO.vertical.levels       : 19
+satellite.IASI.CO.filename.pattern      : %Y/iasi_CO_LATMOS_ULB_%Y%m%d.txt.gz
+satellite.IASI.CO.grid.observations     : F
+satellite.IASI.CO.url.pattern           : http://ether.ipsl.jussieu.fr/ether/pubipsl/iasiaco/v20100815/%Y/%m/iasi_CO_LATMOS_ULB_%Y%m%d_v20100815.txt
+
+satellite.CO.IASI.only.obs.error        : T
+CO.IASI.instrument.group                : 3
+CO.satellite.unassimilate.mdm.IASI      : 1e+50 ! molec/cm^2

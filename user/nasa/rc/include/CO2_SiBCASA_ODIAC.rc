@@ -1,0 +1,38 @@
+CO2.emission.class                  : CO2_Emissions
+
+CO2.oceanic flux.routine            : ReadCTFlux_oce
+CO2.terrestrial flux.routine        : readBioFireFlux
+CO2.fossil fuel.routine             : readFossil_regridded_ODIAC
+CO2.biosphere flux.routine          : readBioFlux_SiBCASA
+CO2.fire flux.routine               : readFireFlux_GFED4
+CO2.terrestrial flux.error.routine  : readGrossFlux_SibCASA
+
+emission.CO2.regridded.odiac.patt   : ${tm5.data.input.dir}/fluxes/CO2/ODIAC/2017/distrib/%Y/%m/fossil_fuel_1x1_%Y%m%d.nc
+carbontracker.output.file.pattern   : ${tm5.data.input.dir}/fluxes/CO2/CT-NRT/priors/CT-NRT.v2016-1.unopt.flux1x1.%Y%m%d.nc
+
+CO2.oceanic flux.source.resolution.temporal     : 10800
+CO2.terrestrial flux.source.resolution.temporal : 10800
+CO2.fossil fuel.source.resolution.temporal      : 3600
+
+emission.CO2_nat.sibcasa.dir        : ${tm5.data.input.dir}/fluxes/CO2/gfed4_daily_sibcasa_3hr
+
+! The next two keys says that the error in CO2_nat should be 0.25 times the respiration
+! The following key can be 'resp' or 'GPP' for CASA GFED 3.1, 'resp' or 'gpp' for Sib-CASA GFED 4
+emission.CO2_nat.error.proxy        : resp
+! The key below is the only difference between this 'loosebio' file and the vanilla file
+emission.CO2_nat.error.proxy.factor : 0.5
+! Now use a key to tell Precon to use this error instead of the factor * flux
+CO2.terrestrial flux.sep_error      : T
+
+! Ray Nassar's hourly scaling
+CO2_ff.daily.scaling.factor         : ${tm5.data.input.dir}/fluxes/CO2/diurnal_scale_factors.nc
+CO2_ff.weekly.scaling.factor        : ${tm5.data.input.dir}/fluxes/CO2/weekly_factors_scale_China.nc
+CO2_ff.emission.weeklycycle         : F
+CO2_ff.fossil fuel.dailycycle       : F
+
+! For the pure CO2 tracer
+CO2.terrestrial flux.dailycycle     : T
+CO2.oceanic flux.dailycycle         : T
+CO2.fossil fuel.dailycycle          : T
+CO2.dailycycle.prefix               : CO2_dailyCycle_
+CO2.dailycycle.type                 : 1

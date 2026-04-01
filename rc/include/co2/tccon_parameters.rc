@@ -1,0 +1,10 @@
+my.instrument.satellite     : TCCON
+!my.instrument.point         : CONTRAIL
+my.validate.class           : Validate_TCCON_GGG2012
+my.postprocess.class        : ${my.validate.class}
+TCCON.CO2.data.folder       : ${my.home}/input/TCCON/GGG2012
+TCCON.CO2.sampling.strategy : 3
+TCCON.CO2.errors.inflate    : F
+TCCON.CO2.binning.time      : 5400.0
+TCCON.CO2.binning.length    : 500.0
+output.satellite.split.period : m

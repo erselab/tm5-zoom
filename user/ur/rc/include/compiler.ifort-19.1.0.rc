@@ -1,0 +1,73 @@
+!
+! compiler specific settings : Intel Fortran 19.1.0 on NCCS SLES12
+!
+
+!
+! the compiler names will be set to:
+!  [mpi]ifort
+! where the optial parts are:
+!   mp   : for MPI runs
+!
+
+compiler.fc                         :  ifort
+
+! idem with openmp enabled:
+compiler.fc.openmp                  :  ${compiler.fc}
+
+! compilers for MPI programs:
+mpi.compiler.fc                     :  mpi${compiler.fc}
+mpi.compiler.fc.openmp              :  mpi${compiler.fc.openmp}
+
+! to define macro's:
+compiler.defineflag                 :  -D
+
+compiler.flags.default.fflags       :  -cpp -fPIC -fp-model precise -fomit-frame-pointer -warn align
+compiler.flags.default.ldflags      :
+
+compiler.flags.real8.fflags         :  -r8 -fp-speculation=off
+compiler.flags.real8.ldflags        :
+
+compiler.flags.mpi.fflags           :
+compiler.flags.mpi.ldflags          :
+
+compiler.flags.openmp.fflags        : -qopenmp
+compiler.flags.openmp.ldflags       : -qopenmp
+
+compiler.flags.optim-none.fflags    : -O0
+compiler.flags.optim-none.ldflags   :
+
+#if "${my.processor.type}" in ["sandy bridge"]:
+my.proc.optim                       : -axAVX
+#elif "${my.processor.type}" in ["haswell"]:
+my.proc.optim                       : -axCORE-AVX2
+#elif "${my.processor.type}" in ["cascade lake"]:
+my.proc.optim                       : -xCORE-AVX512
+#else
+my.proc.optim                       : -axCORE-AVX512,CORE-AVX2 -xAVX
+#endif
+
+#if "${vpp.processor.type}" in ["sandy bridge"]:
+vpp.proc.optim                      : -axAVX
+#elif "${vpp.processor.type}" in ["haswell"]:
+vpp.proc.optim                      : -axCORE-AVX2
+#elif "${vpp.processor.type}" in ["cascade lake"]:
+vpp.proc.optim                      : -xCORE-AVX512
+#else
+vpp.proc.optim                      : -axCORE-AVX512,CORE-AVX2 -xAVX
+#endif
+
+vpp.compiler.flags.fast             : -O3 -align -g -traceback -ftz ${vpp.proc.optim} -ipo
+vpp.compiler.flags.debug            : -O2 -g -traceback -fp-stack-check -ftrapuv -ftz -fp-model strict
+
+compiler.flags.optim-fast.fflags    : -O3 -align ${my.proc.optim} -g -traceback -ftz -ipo
+compiler.flags.optim-fast.ldflags   : -O3 -align ${my.proc.optim} -g -traceback -ftz -ipo
+
+compiler.flags.check-all.fflags     : -O0 -g -traceback -check bounds -check format -check pointers -check stack -check uninit -ftrapuv -ftz -fp-model strict -fp-stack-check
+compiler.flags.check-all.ldflags    :
+
+compiler.flags.debug.fflags         : -O2 -g -traceback -fp-stack-check -ftrapuv -ftz -fp-model precise
+compiler.flags.debug.ldflags        :
+
+! Profiling with allinea-tools
+compiler.flags.profile.fflags       : -O3 -align ${my.proc.optim} -g -traceback -ftz
+compiler.flags.profile.ldflags      : -O3 -align ${my.proc.optim} -g -traceback -ftz 

@@ -1,0 +1,165 @@
+! commented out for an experiment
+CO2.obs.point.class                 : ObsPack_umbrella ! from Observations.py
+CO2.departures.point.class          : CT2013_CO2_dep ! from PointObs.py
+
+! Should we take modeled gradients into account?
+point.CO2.only.obs.error            : F
+
+! Obspack data
+CO2.obspack.versions                : obspack_co2_1_GLOBALVIEWplus_v2.1_2016-09-02 obspack_co2_1_NRT_v3.3_2017-04-19 obspack_co2_1_GLOBALVIEWplus_v2.1_2016-11-02 obspack_co2_1_JR_STATION_v2.1_2017-09-15 obspack_co2_1_ORCAS_v2.0_2017-04-05
+CO2.obspack.root                    : ${tm5.data.input.dir}/observations/point/ObsPack
+CO2.obspack.site_id.offset          : -50
+CO2.obspack.sampling.strategy       : 3
+CO2.obspack.categories              : aircraft-flask aircraft-insitu aircraft-pfp shipboard-flask surface-flask surface-insitu surface-pfp tower-insitu
+CO2.obspack.static_platforms        : surface-flask surface-insitu surface-pfp tower-insitu
+
+CO2.obspack.aircraft-flask.obs_type : AR
+CO2.obspack.aircraft-insitu.obs_type: AR
+CO2.obspack.aircraft-pfp.obs_type   : AR
+CO2.obspack.shipboard-flask.obs_type: SH
+CO2.obspack.surface-flask.obs_type  : FM
+CO2.obspack.surface-insitu.obs_type : CM
+CO2.obspack.surface-pfp.obs_type    : FM
+CO2.obspack.tower-insitu.obs_type   : CM
+
+CO2.obspack.aircraft-flask.sites    : aia aoa con
+CO2.obspack.aircraft-flask.accept   : allvalid representative
+
+CO2.obspack.aircraft-insitu.sites       : orc
+CO2.obspack.aircraft-insitu.accept      : allvalid
+CO2.obspack.aircraft-insitu.accept.orc  : allvalid-merge10
+! Do not include test or transit flights for ORCAS
+CO2.obspack.aircraft-insitu.orc.subselect    : flight_id,0.5,19.5
+
+CO2.obspack.aircraft-pfp.sites      : acg alf bgi bne car cma dnd esp etl ftl fwi haa hfm hil inx lef nha oil pfa rbo rta san sca sgp tab tgc thd ulb wbi
+CO2.obspack.aircraft-pfp.accept     : allvalid representative
+
+CO2.obspack.shipboard-flask.sites   : drp poc scs
+CO2.obspack.shipboard-flask.accept  : representative
+
+! This list is made by going into the obspack.root folder and issuing
+! echo `find OBSPACK_VER1 OBSPACK_VER2 -type f -name '*surface-flask*.nc' | rev | cut -d '/' -f 1 | cut -d '_' -f 4 | rev | sort | uniq`
+! and then taking out sites we do not want, e.g.,
+! surface flasks at IZO, MLO, MKN, NWR are/were taken in the mid-morning, not a good time, so do not use
+CO2.obspack.surface-flask.sites     : abp alt ams ara asc ask avi azr bal bcs bhd bkt bme bmw brw bsc cba cfa cgo chr cib cmo cpa cpt cri crz cya eic ell esp \
+                                      gmi goz gpa hba hpb hun ice key kum kzd kzm ljo llb lmp maa mbc mex mhd mid mqa nat nmb obn opw ota oxk pal psa pta rk1 \
+                                      rpb sdz sey sgp shm sis smo spo stm stp sum syo tap thd ush uta uum wis wlg zep
+CO2.obspack.surface-flask.accept    : representative marine
+
+CO2.obspack.surface-insitu.sites      : abt alt ams bck bhd bir bra brw cby cdl chl chm cps cpt dec eec egb esp est etl fne fsd gic hdp hei hnp hpb inu izo jfj \
+                                        kas llb lut mhd mlo mnm mvy nwr ofr omp omt ong owa oyq pal prs puy rba ryo sgp smo spl spo ssc ssl syo tpd vac wao xic \
+                                        yon zep
+CO2.obspack.surface-insitu.accept     : allhours allvalid baseline marine nonlocal representative
+CO2.obspack.surface-insitu.accept.pal : marine
+CO2.obspack.surface-insitu.accept.sgp : allvalid-60magl
+
+! Sites to watch our for: inx, str (because we need to define "background" conditions). Should I even assimilate Sutro? At least
+! for INX I can select the "background" tower. This is done later using the CO2.obspack.inx.subselect key.
+CO2.obspack.surface-pfp.sites       : amt bao crv inx lef mwo nwr sct wbi wgc wkt
+CO2.obspack.surface-pfp.accept      : allvalid
+
+CO2.obspack.tower-insitu.sites      : amt azv bao brm brz ces dem htm hun igr krs lef nor noy osi rgl sct smr snp svv tac tta vgn wbi wgc wkt yak
+CO2.obspack.tower-insitu.accept     : representative
+CO2.obspack.tower-insitu.accept.amt : allvalid-107magl
+CO2.obspack.tower-insitu.accept.azv : allvalid-50magl
+CO2.obspack.tower-insitu.accept.bao : allvalid-300magl
+CO2.obspack.tower-insitu.accept.brm : allvalid-212magl
+CO2.obspack.tower-insitu.accept.brz : allvalid-80magl
+CO2.obspack.tower-insitu.accept.ces : allvalid-200magl
+CO2.obspack.tower-insitu.accept.dem : allvalid-63magl
+CO2.obspack.tower-insitu.accept.htm : allvalid-150magl
+CO2.obspack.tower-insitu.accept.hun : allvalid-115magl
+CO2.obspack.tower-insitu.accept.igr : allvalid-47magl
+CO2.obspack.tower-insitu.accept.krs : allvalid-67magl
+CO2.obspack.tower-insitu.accept.lef : allvalid-396magl
+CO2.obspack.tower-insitu.accept.nor : allvalid-101magl
+CO2.obspack.tower-insitu.accept.noy : allvalid-43magl
+CO2.obspack.tower-insitu.accept.osi : allhours ! check intake height
+CO2.obspack.tower-insitu.accept.rgl : allvalid-90magl
+CO2.obspack.tower-insitu.accept.sct : allvalid-305magl
+CO2.obspack.tower-insitu.accept.smr : allvalid-125magl
+CO2.obspack.tower-insitu.accept.snp : allvalid-17magl
+CO2.obspack.tower-insitu.accept.svv : allvalid-52magl
+CO2.obspack.tower-insitu.accept.tac : allvalid-185magl
+CO2.obspack.tower-insitu.accept.tta : allvalid-222magl
+CO2.obspack.tower-insitu.accept.vgn : allvalid-85magl
+CO2.obspack.tower-insitu.accept.wbi : allvalid-379magl
+CO2.obspack.tower-insitu.accept.wgc : allvalid-483magl
+CO2.obspack.tower-insitu.accept.wkt : allvalid-457magl
+CO2.obspack.tower-insitu.accept.yak : allvalid-77magl
+
+! Which types of sites need to be sub-sampled according to time of day?
+CO2.obspack.time_of_day.subsample   : surface-flask surface-insitu surface-pfp tower-insitu
+
+! Some sites are mountaintop sites and should be sampled at night
+! look into hpb, oxk
+! ask and sum are high, but not mountaintop, because they're elevated by the surrounding plateau
+! I'm doubtful about omp (Mary's Peak, OR), omt (Metolius, OR) and ong (Burns, OR), since they're around 1250 masl, but I don't
+! think so. I've asked Andres Schmidt just to be sure. Also, what about Puy de Dome (PUY) at 1465 masl? Sierra de Segura (SSC)
+! at 1349 masl? Schauinsland (SSL) at 1205 masl? Valderejo (VAC) at 1102 masl? Estany llong (ELL) at 2002 masl?
+! What about WSA and MVA? They're not mountain sites, but are off coast.
+! Answers: John M's suggestion was not to assimilate wsa, while mvy was fine as a mid-afternoon sampling site. PUY is on a plateau,
+! while SSL is in a forested hill, so mid-day sampling is probably fine.
+CO2.obspack.mountaintop.sites       : cib hdp izo jfj kas mex mkn mlo mwo nwr omp pdm prs rba spl wlg
+! Some sites can be modeled during the entire day, not just nighttime or daytime. Or, we just don't have samples at the "right"
+! times of the day, so we use what we can get. Also, Ed says that some sites are sampled for background conditions, so I don't
+! need to do further time-of-day filtering. ONLY FOR PFP AND FLASKS, NOT IN SITU! ALSO NOT AIRCRAFTS!
+! What do I do for STR?
+CO2.obspack.surface-flask.all_day.sites : abp aia alt ams ara asc ask avi azr bal bcs bhd bkt bme bmw brw bsc cba cfa cgo chr cib \
+                                          cmo cpa cpt cri crz cya drp eic ell esp gmi goz gpa hba hpb hun ice key kum kzd kzm ljo \
+                                          lmp maa mex mhd mid mnm mqa nat nmb obn opw ota oxk pal poc psa pta puy rk1 rpb scs sey \
+                                          shm sis smo spo ssl stm stp sum syo tap ush uta uum wbi wgc wkt wlg zep
+
+! Makes no sense to flag SPO by time of day
+CO2.obspack.surface-insitu.all_day.sites : spo
+
+! Some sites need additional filtering.
+! At INX, we only want to use one tower, the "background" tower
+! Tower 1 is at 39.5805, -86.4207
+! Tower 2 is at 39.7978, -86.0183
+! Tower 3 is at 39.7833, -86.1651
+! Tower 6 is at 39.9201, -86.0280
+! Tower 9 is all over the place
+! Tower 10 is at 39.7181, -86.1436
+CO2.obspack.surface-pfp.inx.subselect       : longitude,-86.4208,-86.4206 ; latitude,39.57,39.59
+! ONG includes obs from multiple intake heights, select the top
+CO2.obspack.surface-insitu.ong.subselect    : intake_height,30.,40.
+
+! What are the errors to assign to individual measurements?
+CO2.obspack.aircraft-flask.sampling.error   : 0.2
+! In situ aircraft samples are too many in number, so we will assign slightly larger errors
+CO2.obspack.aircraft-insitu.sampling.error  : 0.5
+CO2.obspack.aircraft-pfp.sampling.error     : 0.2
+CO2.obspack.shipboard-flask.sampling.error  : 0.2
+CO2.obspack.surface-flask.sampling.error    : 0.2
+CO2.obspack.surface-insitu.sampling.error   : 0.2
+CO2.obspack.surface-pfp.sampling.error      : 0.2
+CO2.obspack.tower-insitu.sampling.error     : 0.2
+
+! What metadata about a site should we read in? These should be names of netcdf file attributes. However, if an attribute is
+! called 'site_latitude', we don't want the entry in the site dictionary to be called that. We would rather call it 'lat'.
+! Hence, this shall be a list of tuples, in the format name1,attr1 name2,attr2 ...
+CO2.obspack.site.metadata           : name,site_name lab,lab_1_name lab_abbr,lab_1_abbr latitude,site_latitude \
+                                      longitude,site_longitude elevation,site_elevation country,site_country
+
+! Due to a problem with GPS units on board aircrafts, sometimes the negative sign in from of the location coordinates is
+! dropped. E.g., in NRT 3.2.2, two observations for THD got placed over China because their longitudes got changed from
+! -124 to just 124. Needless to say, that wreaked havoc with my temperate Asian fluxes. So we need to institute a check
+! to make sure that the lats and lons for certain sites are within a certain tolerance of site_latitude and site_longitude
+! given in the obspack file.
+CO2.obspack.check_latlon.categories : aircraft-flask aircraft-pfp
+CO2.obspack.check_latlon.tolerance  : 2.0
+CO2.obspack.latlon.problem_sites    : alf rbo
+
+! Should we add NIES data? Which ones?
+CO2.add.nies.data                   : F
+
+! Should we add Luciana Gatti's data over the Amazon?
+CO2.add.gatti.data                  : F
+
+! If we do not want to assimilate CO2 observations, what error should we assign them?
+CO2.point.unassimilate.mdm          : 1.0e+30 ! ppm
+
+output.point.CO2.minerror           : 0.01 ! ppm
+! Model error based on neighbors
+output.point.errors.CO2             : 2

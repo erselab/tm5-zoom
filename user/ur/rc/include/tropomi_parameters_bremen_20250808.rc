@@ -1,0 +1,41 @@
+CH4.obs.sat.class : TROPOMI_Bremen
+CD13C.obs.sat.class : NoSatObs_d13C
+
+CH4.departures.sat.class : TROPOMI_Bremen
+CD13C.departures.sat.class : NoSatObs_d13C
+
+CH4.TROPOMI.instrument.group : 13
+CH4.TROPOMI.daily.file_pattern : ${GCPROJ}/observations/satellite/S5P/Bremen/WFMD/%Y%m/ESACCI-GHG-L2-CH4_CO-TROPOMI-WFMD-%Y%m%d-fv4.nc
+
+CH4.satellite.unassimilate.mdm : 1.0E30
+
+TROPOMI.CH4.restrict_by.variables : latitude longitude land_fraction
+TROPOMI.CH4.restrict.latitude.min : -80.0
+TROPOMI.CH4.restrict.latitude.max : 80.0
+TROPOMI.CH4.restrict.longitude.min : -180.0
+TROPOMI.CH4.restrict.longitude.max : 180.0
+TROPOMI.CH4.restrict.land_fraction.min : 79.99
+TROPOMI.CH4.restrict.land_fraction.max : 100.01
+! might want to try restricting by apparent_albedo later
+
+! do not assimilate soundings if the model surface pressure is different from the satellite surface pressure by more than 100 mb
+satellite.CH4.TROPOMI.tolerance.surface_pressure : 10000.0
+
+satellite.CH4.daily.summary.files             : T
+satellite.daily.summary.species               : CH4
+satellite.CH4.daily.summary.instruments       : TROPOMI
+satellite.CH4.TROPOMI.agg_file.aux_vars.input : original_errors sensor_zenith_angle solar_zenith_angle apparent_albedo ground_pixel land_fraction
+satellite.CH4.TROPOMI.xgas_var                : xch4
+satellite.CH4.TROPOMI.xgas_error_var          : xch4_uncertainty
+satellite.TROPOMI.CH4.sampling.strategy       : 3
+
+CH4.TROPOMI.error.inflate : T
+CH4.TROPOMI.error.binning.time : 1800
+CH4.TROPOMI.error.binning.length : 100
+CH4.TROPOMI.err_inflate.floor : 1.0
+
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+output.satellite.meteo.CH4                  : F
+output.satellite.meteo.CD13C                : F

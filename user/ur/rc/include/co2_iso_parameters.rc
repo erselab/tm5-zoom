@@ -1,0 +1,33 @@
+#for tracer in bg nee oce fire fos bg13 nee13 oce13 fire13 fos13 tdiseq odiseq
+tracer.categories                           : 1
+emission.tracer.${my.region1}.categories    : 1
+#if "${my.region2}" != ""
+emission.tracer.${my.region2}.categories    : 1
+#endif
+#if "${my.region3}" != ""
+emission.tracer.${my.region3}.categories    : 1
+#endif
+#endfor
+
+bg.category1     : background ; 0.0 ; 0.0-e ; 1.0-e-monthly ; 0 ; def-def-0
+nee.category1    : total flux ; 0.0 ; 0.0-e ; 1.0-e-daily+7 ; 0 ; land
+oce.category1    : total flux ; 0.0 ; 0.0-e ; 1.0-e-daily+7 ; 0 ; ocean
+fire.category1   : total flux ; 0.0 ; 0.0-e ; 1.0-e-daily+7 ; 0 ; land
+fos.category1    : total flux ; 0.0 ; 0.0-e ; 1.0-e-daily+7 ; 0 ; def-def-0
+bg13.category1   : background ; 0.0 ; 0.0-e ; 1.0-e-monthly ; 0 ; def-def-0
+nee13.category1  : total flux ; 0.0 ; 0.0-e ; 1.0-e-daily+7 ; 1 ; land
+oce13.category1  : total flux ; 0.0 ; 0.0-e ; 1.0-e-daily+7 ; 0 ; ocean
+fire13.category1 : total flux ; 0.0 ; 0.0-e ; 1.0-e-daily+7 ; 0 ; land
+fos13.category1  : total flux ; 0.0 ; 0.0-e ; 1.0-e-daily+7 ; 0 ; def-def-0
+tdiseq.category1 : total flux ; 0.0 ; 0.0-e ; 1.0-e-daily+7 ; 0 ; land
+odiseq.category1 : total flux ; 0.0 ; 0.0-e ; 1.0-e-daily+7 ; 0 ; ocean
+
+#for tracer in bg nee oce fire fos bg13 nee13 oce13 fire13 fos13 tdiseq odiseq
+emission.tracer.${my.region1}.category1 : ${tracer.category1}
+#if "${my.region2}" != ""
+emission.tracer.${my.region2}.category1 : ${tracer.category1}
+#endif
+#if "${my.region3}" != ""
+emission.tracer.${my.region3}.category1 : ${tracer.category1}
+#endif
+#endfor

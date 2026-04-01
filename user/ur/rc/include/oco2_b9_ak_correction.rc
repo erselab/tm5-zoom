@@ -1,0 +1,30 @@
+CO2.obs.sat.class                           : OCO2_and_TCCON
+CO2.departures.sat.class                    : OCO2_calc_AK_correction
+
+! No need to summarize OCO2 obs in aggregated_obs.nc4 because the daily summary files will do that
+output.satellite.summarize.instr.excl       : 3
+
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+parameter.scratch.filename                  : parameter_current.nc
+adjoint.parameter.filename                  : adj_parameter_current.nc
+parameter.apri.filename                     : ${output.satellite.output.directory}/parameter_apri.nc
+CO2.optimize.sat.bias.parameter             : F
+
+output.satellite.meteo.CO2                  : F
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+
+! We want to include OCO2 and TCCON soundings, without re-coding everything. So we need to specify the names of
+! the classes that can process OCO2 and TCCON obs.
+CO2.sat.instruments                         : OCO2
+CO2.obs.OCO2.class                          : OCO2_b9
+!CO2.dep.OCO2.class                          : OCO2_calc_AK_correction
+CO2.OCO2.optim.bias_param                   : F
+#include include/oco2_parameters_b9_include.rc
+
+CO2.OCO2.avg_kernel.correction.file_patt    : ${tm5.data.input.dir}/observations/satellite/OCO-2/Retrievals/NASA/lite_files/v9r/ak_correction/ak_correction_%Y%m%d.nc

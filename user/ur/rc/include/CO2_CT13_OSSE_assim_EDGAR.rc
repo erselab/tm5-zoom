@@ -1,0 +1,80 @@
+CO2_nat.emission.class              : CO2_natural
+CO2_ff.emission.class               : CO2_fossil_EDGAR
+
+CO2_nat.biosphere flux.routine          : readBioFlux_SiBCASA
+! can be one of [readBioFlux_CASA, readBioFlux_SiBCASA]
+CO2_nat.fire flux.routine               : readFireFlux_GFED4
+! can be one of [readFireFlux_GFED4, readFireFlux_CT2013, readFireFlux_GFED3]
+CO2_nat.oceanic flux.routine            : readOceFlux
+CO2_nat.terrestrial flux.routine        : readBioFireFlux
+CO2_nat.terrestrial flux.gross.routine  : readGrossFlux_SibCASA
+
+CO2_ff.fossil fuel.routine          : readFossil
+CO2_ff.fossil fuel.error.routine    : readFossilSpread
+
+emission.CO2_nat.bio.input.dir      : ${tm5.data.input.dir}/fluxes/CO2/CT2013/CASA GFED 3.1/ei-const
+emission.CO2_nat.bio.input.file     : fluxes_%Y%m.nc
+emission.CO2_nat.fire.input.dir     : ${tm5.data.input.dir}/fluxes/CO2/GFED3.1
+emission.CO2_nat.fire.monthly.file  : GFED3.1_%Y%m_CO2.txt
+emission.CO2_nat.fire.daily.file    : daily/%Y/fraction_emissions_%Y%m%d.nc
+emission.CO2_nat.fire.hourly.file   : 3-hourly/%Y/fraction_emissions_%Y%m.nc
+emission.CO2_nat.ocean.input.dir    : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu/%Y/%m
+emission.CO2_nat.sibcasa.dir        : ${tm5.data.input.dir}/fluxes/CO2/gfed4_daily_sibcasa_3hr
+
+CO2.oceanic flux.source.resolution.temporal     : 10800
+CO2.terrestrial flux.source.resolution.temporal : 10800
+CO2.fossil fuel.source.resolution.temporal      : 3600
+CO2_nat.oceanic flux.source.resolution.temporal     : ${CO2.oceanic flux.source.resolution.temporal}
+CO2_nat.terrestrial flux.source.resolution.temporal : ${CO2.terrestrial flux.source.resolution.temporal}
+CO2_ff.fossil fuel.source.resolution.temporal       : ${CO2.fossil fuel.source.resolution.temporal}
+
+! Where are John Miller's latest 1x1 fluxes?
+!emissions.miller.input.dir          : /scratch3/BMC/co2/john/ct13_c14basev7c/eic-b2oifmf/output/fluxes/
+emissions.miller.output.dir         : ${tm5.data.input.dir}/fluxes/CO2/Miller/ct13_c14basev7c
+! In the OSSE, truth = CDIAC/Vulcan
+emissions.miller.fossil.var_name    : flux_c
+
+! The next two keys says that the error in CO2_nat should be 0.25 times the respiration
+! The following key can be 'resp' or 'GPP' for CASA GFED 3.1, 'resp' or 'gpp' for Sib-CASA GFED 4
+emission.CO2_nat.error.proxy        : resp
+! The key below is the only difference between this 'loosebio' file and the vanilla file
+emission.CO2_nat.error.proxy.factor : 0.5
+! Now use a key to tell Precon to use this error instead of the factor * flux
+CO2_nat.terrestrial flux.sep_error  : T
+
+! We also want to use separate errors for the fossil fuel flux, i.e., the error
+! should be half the spread between three different inventories
+CO2_ff.fossil fuel.sep_error        : T
+emission.CO2_ff.interprior.spread   : 2.5
+
+emission.CO2_ff.fossil.input.dir    : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu/%Y/%m
+
+consolidated.flux.output.dir        : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu
+
+CO2_nat.terrestrial flux.dailycycle : T
+CO2_nat.oceanic flux.dailycycle     : T
+CO2_nat.dailycycle.prefix           : CO2_nat_dailyCycle_
+CO2_nat.dailycycle.type             : 1
+
+! If you change the following to 'T', also change CO2_ff.emission.class to CO2_fossil_CDIAC_diurnal
+CO2_ff.fossil fuel.dailycycle       : T
+CO2_ff.dailycycle.prefix            : CO2_ff_dailyCycle_
+CO2_ff.dailycycle.type              : 1
+! Ray Nassar's hourly scaling
+CO2_ff.daily.scaling.factor         : ${tm5.data.input.dir}/fluxes/CO2/diurnal_scale_factors.nc
+CO2_ff.weekly.scaling.factor        : ${tm5.data.input.dir}/fluxes/CO2/weekly_factors_scale_China.nc
+CO2_ff.emission.weeklycycle         : F
+
+! For the pure CO2 tracer
+CO2.emission.class                  : CO2
+CO2.terrestrial flux.dailycycle     : T
+CO2.oceanic flux.dailycycle         : T
+CO2.fossil fuel.dailycycle          : T
+CO2.dailycycle.type                 : 1
+CO2.dailycycle.prefix               : CO2_dailyCycle_
+CO2.terrestrial flux.sep_error      : T
+
+! EDGAR-specific keys
+emissions.EDGAR.CO2.dir             : ${tm5.data.input.dir}/fluxes/CO2/EDGARv4.2FT2010
+emissions.EDGAR.CO2.fossil_sectors  : 1A1a 1A1c_2G 1A2 1A3a 1A3b 1A3c_e 1A3d 1A4 1B2a 2A 2B_3 2C 7A
+emissions.EDGAR.CO2.growth_rates    : ${tm5.data.input.dir}/fluxes/CO2/BP_flux1x1_annual_1992_2013.nc

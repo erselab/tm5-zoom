@@ -1,0 +1,26 @@
+RemoTeC.GOSAT.CO2.instrument.group                  : 6
+CO2.GOSAT_RemoTeC.instrument.group		    : ${RemoTeC.GOSAT.CO2.instrument.group}
+RemoTeC.GOSAT.CO2.sampling.strategy                 : 3
+
+!RemoTeC.GOSAT.CO2.file.pattern  : ${tm5.data.input.dir}/observations/satellite/GOSAT/RemoTeC/UHEI2020-1/REMOTEC_L2_CO2_GOSAT_%Y%m%d.nc
+!RemoTeC.GOSAT.CO2.file.pattern  : ${tm5.data.input.dir}/observations/satellite/GOSAT/RemoTeC/2.3.8/%Y%m%d-C3S-L2_GHG-GHG_PRODUCTS-TANSO-GOSAT-SRFP-DAILY-v2.3.8.nc
+RemoTeC.GOSAT.CO2.file.pattern  : ${tm5.data.input.dir}/observations/satellite/GOSAT/RemoTeC/2.4.1/GOSAT_RemoTeCv241_%Y%m%d.nc
+
+! RemoTeC 2.4.1 only packages good quality data in their daily files
+RemoTeC.GOSAT.CO2.quality_flag          : F
+!RemoTeC.GOSAT.CO2.modes_to_assim        : land_H land_M ocean
+!RemoTeC.GOSAT.CO2.sample.all            : T
+
+! for the daily summary files
+satellite.CO2.GOSAT_RemoTeC.xgas_var : column_mixing
+satellite.CO2.GOSAT_RemoTeC.xgas_error_var : sigma_column_mixing
+
+RemoTeC.GOSAT.CO2.check.valid_vars      : latitude longitude Xco2 Xco2_err pres_levels avg_kernel co2_apri
+
+satellite.CO2.GOSAT_RemoTeC.agg_file.aux_vars.input : surface_type gain glint
+
+! error inflation
+RemoTeC.GOSAT.CO2_err.varname           : xco2_err
+RemoTeC.GOSAT.CO2.error.inflate		: T
+RemoTeC.GOSAT.CO2.error.binning.time	: 1800.0
+RemoTeC.GOSAT.CO2.binning.length	: 250.0

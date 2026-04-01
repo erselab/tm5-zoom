@@ -1,0 +1,125 @@
+!--------------------------------------------------------
+! VPP mode (APRI / APOS / APOSCOV)
+!--------------------------------------------------------
+! all possible aggregation modes
+vpp.aggregation.modes   : APRI, APOS, APRICOV, APOSCOV, COV, grid, crosstracer, region
+! now values of each mode
+vpp.APRI        : T
+vpp.APOS        : T
+vpp.APRICOV     : T
+vpp.APOSCOV     : F
+! full covariance matrix, including off-diagonals
+vpp.COV         : F
+! grid totals, grids to be specified later as grid_spec.***
+vpp.grid        : T
+! cross-tracer correlations for multi-tracer runs
+vpp.crosstracer : F
+! whether to aggregate over TRANSCOM-style regions
+vpp.region      : T
+
+! whether to aggregate over rectangular regions, no longer used, so always set to zero
+vpp.n_reg_rectangular   : 0
+
+! whether to aggregate over TRANSCOM-style regions, true by default
+vpp.process_transcom_regions : T
+
+! Since the multitracer VPP requires a different code, the line below points to
+! base/branches/var4d-mt/vpp
+vpp.home.dir        : ${my.home}/vpp
+vpp.data.dir        : ${vpp.home.dir}/data
+vpp.scratch.dir     : ${my.scratch}/vpp
+vpp.run.dir         : ${vpp.scratch.dir}/run
+vpp.corr.dir        : ${vpp.scratch.dir}/data
+vpp.inversion.dir   : ${vpp.scratch.dir}/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/${my.project}/<Y1><m1><d1><H1>/<Y2><m2><d2><H2>
+vpp.output.dir      : ${vpp.inversion.dir}/output
+vpp.input.dir       : ${vpp.inversion.dir}/input
+vpp.agg.zoom.reg    : F
+vpp.job.template    : ${vpp.home.dir}/jb/vpp_master.jb
+vpp.nodes           : 4
+vpp.walltime        : 0:30:00
+vpp.region.file     : ${vpp.data.dir}/ff_postagg_1x1.nc
+
+! Regions for evaluating correlations
+correlation_regions      : North American Boreal, North American Temperate, Eurasia Boreal, Eurasia Temperate, Europe, \
+    Southern Ocean, Northern extra-Tropics, Tropics, Southern extra-Tropics, North America, Eastern US, Central US, Western US, \
+    United States, Russia, G8, China, Canada, Brazil, EU25, India
+
+! Grid-aggregates
+num.rectangular.grids : 13
+grid_spec.001 : -90.,90.,180 ; -180.,180.,360 ; 2001-01-01 ; 2002-01-01
+grid_spec.002 : -90.,90.,180 ; -180.,180.,360 ; 2002-01-01 ; 2003-01-01
+grid_spec.003 : -90.,90.,180 ; -180.,180.,360 ; 2003-01-01 ; 2004-01-01
+grid_spec.004 : -90.,90.,180 ; -180.,180.,360 ; 2004-01-01 ; 2005-01-01
+grid_spec.005 : -90.,90.,180 ; -180.,180.,360 ; 2005-01-01 ; 2006-01-01
+grid_spec.006 : -90.,90.,180 ; -180.,180.,360 ; 2006-01-01 ; 2007-01-01
+grid_spec.007 : -90.,90.,180 ; -180.,180.,360 ; 2007-01-01 ; 2008-01-01
+grid_spec.008 : -90.,90.,180 ; -180.,180.,360 ; 2008-01-01 ; 2009-01-01
+grid_spec.009 : -90.,90.,180 ; -180.,180.,360 ; 2009-01-01 ; 2010-01-01
+grid_spec.010 : -90.,90.,180 ; -180.,180.,360 ; 2010-01-01 ; 2011-01-01
+grid_spec.011 : -90.,90.,180 ; -180.,180.,360 ; 2011-01-01 ; 2012-01-01
+grid_spec.012 : -90.,90.,180 ; -180.,180.,360 ; 2012-01-01 ; 2013-01-01
+grid_spec.013 : -90.,90.,180 ; -180.,180.,360 ; 2013-01-01 ; 2014-01-01
+
+! Define the times over which to aggregate
+! Times can be specified as 'N years, M months, P days, Q hours' etc.
+CO2_nat.vpp.time.sections       : 3
+
+CO2_nat.vpp.spinup.time.01      : 6 months
+CO2_nat.vpp.spindown.time.01    : 3 months
+CO2_nat.vpp.granularity.01      : 1 months
+
+CO2_nat.vpp.spinup.time.02      : 2 months
+CO2_nat.vpp.spindown.time.02    : 1 months
+CO2_nat.vpp.granularity.02      : 3 months
+
+CO2_nat.vpp.spinup.time.03      : 6 months
+CO2_nat.vpp.spindown.time.03    : 3 months
+CO2_nat.vpp.granularity.03      : 12 months
+
+CO2_ff.vpp.time.sections        : 3
+
+CO2_ff.vpp.spinup.time.01      : 6 months
+CO2_ff.vpp.spindown.time.01    : 3 months
+CO2_ff.vpp.granularity.01      : 1 months
+
+CO2_ff.vpp.spinup.time.02      : 2 months
+CO2_ff.vpp.spindown.time.02    : 1 months
+CO2_ff.vpp.granularity.02      : 3 months
+
+CO2_ff.vpp.spinup.time.03      : 6 months
+CO2_ff.vpp.spindown.time.03    : 3 months
+CO2_ff.vpp.granularity.03      : 12 months
+
+C_D14C.vpp.time.sections        : 2
+
+C_D14C.vpp.spinup.time.01       : 2 months
+C_D14C.vpp.spindown.time.01     : 1 months
+C_D14C.vpp.granularity.01       : 3 months
+
+C_D14C.vpp.spinup.time.02       : 6 months
+C_D14C.vpp.spindown.time.02     : 3 months
+C_D14C.vpp.granularity.02       : 12 months
+
+vpp.crosstrac.time.sections     : 0
+
+vpp.crosstrac.spinup.time.01    : 2 months
+vpp.crosstrac.spindown.time.01  : 1 months
+vpp.crosstrac.granularity.01    : 3 months
+
+vpp.crosstrac.spinup.time.02    : 6 months
+vpp.crosstrac.spindown.time.02  : 3 months
+vpp.crosstrac.granularity.02    : 12 months
+
+! Within-tracer correlations
+
+CO2_nat.n_corr_times            : 0
+CO2_nat.corr_time_01            : 2010-01-01 2011-01-01
+CO2_nat.corr_time_02            : 2011-01-01 2012-01-01
+
+CO2_ff.n_corr_times             : 0
+CO2_ff.corr_time_01             : 2010-01-01 2011-01-01
+CO2_ff.corr_time_02             : 2011-01-01 2012-01-01
+
+C_D14C.n_corr_times             : 0
+C_D14C.corr_time_01             : 2010-01-01 2011-01-01
+C_D14C.corr_time_02             : 2011-01-01 2012-01-01

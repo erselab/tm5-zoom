@@ -1,0 +1,42 @@
+CO2.obs.sat.class                           : OCO2_MEASURES_OSSE
+CO2.departures.sat.class                    : OCO2_Pressure_Weighted
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+CO2.OCO2.instrument.group                   : 3
+
+OCO2.daily.file.prefix                      : TM5-4DVAR.vCy3-1.2.histo_inputs.
+
+satellite.OCO2.Nguyen.input_dir             : ${tm5.data.input.dir}/observations/satellite/OCO-2/MEASURES_nature_run
+! Set satellite.OCO2.Nguyen.gap_filled in the top-level file to denote whether we want to use the gap-filled product or the original product
+#if "${satellite.OCO2.Nguyen.gap_filled}" == "T"
+satellite.OCO2.Nguyen.input_patt            : ${satellite.OCO2.Nguyen.input_dir}/gap_filled/4DVar_Fused_outputs_%Y-%m-%d.h5
+#else
+satellite.OCO2.Nguyen.input_patt            : ${satellite.OCO2.Nguyen.input_dir}/original/TM5-4DVAR.vCy3-1.2.histo_inputs.%Y%m%d.nc
+#endif
+
+satellite.OCO2.Nguyen.landmask.file         : ${tm5.data.input.dir}/land_masks/GMT/land_mask_15min.nc
+satellite.OCO2.Nguyen.osse.error            : 0.5
+
+! Should we make Andy Jacobson's daily files? True by default, set to F here to skip
+satellite.OCO2.CO2.daily.summary.files      : F
+
+! sampling strategy
+! 2 for instantaneous, 3 for symmetric
+satellite.OCO2.ACOS.CO2.sampling.strategy   : 3
+
+output.satellite.meteo.CO2                  : F
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+! If we want to inflate the XCO2 errors according to the presence and absence of nearest neighbors, what are the extents
+! of the bins in space and time? Time in seconds, distance in km. For these to matter, set satellite.OCO2.ACOS.CO2.error.inflate
+! to true somewhere (preferably in the top level rc file).
+satellite.OCO2.ACOS.CO2.error.inflate       : T
+satellite.OCO2.ACOS.CO2.error.binning.time  : 1800
+satellite.OCO2.ACOS.CO2.binning.length      : 100
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+output.satellite.add.model_error            : F

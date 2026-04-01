@@ -1,0 +1,82 @@
+! common folders common to all SpeeDVar runs
+my.scratch_dir      : ${SCRATCH}
+my.branch           : var4d
+my.scratch          : ${my.scratch_dir}/${my.branch}
+my.log.dir          : ${my.scratch_dir}/${my.branch}/logs
+my.home_dir         : ${HOME}
+
+! We need to change the following to support NASA's mass storage system
+!my.archive          : /archive/${USER}
+my.archive          : /nobackupp17/${USER}/archive
+archive.directory   : ${my.archive}/${my.branch}
+! On the NASA HEC enclave, archiving is done by copying over to lou. So here we define a folder which will temporarily hold
+! the files before copying over to Lou. Note that files here will be deleted once they've been copied over.
+!vpp.archive.dir     : ${output.dir}/archive
+vpp.archive.dir     : ${archive.directory}/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/<Y1><m1><d1><H1>/<Y2><m2><d2><H2>/${my.project}
+
+tape.archive.dir    : /u/${USER}/archive/var4d/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/<Y1><m1><d1>/<Y2><m2><d2>/${my.project}
+tape.archive.host   : lfe
+
+runid               : ${my.branch}
+my.home             : ${my.checkout_dir}
+
+! We should be able to have different executables if we change the source projects, which can happen between different projects
+#if defined(my.feature.test)
+my.run.dir          : ${my.scratch}/${my.tracer.name}/${my.zoom}/${my.meteo.class}/${LEVS}/${my.feature.test}
+#else
+my.run.dir          : ${my.scratch}/${my.tracer.name}/${my.zoom}/${my.meteo.class}/${LEVS}
+#endif
+
+my.output.dir       : ${my.run.dir}/${my.project}/output
+input.dir           : ${my.run.dir}/${my.project}/input
+my.basename         : tm5-${runid}
+tm5.data.input.dir  : ${my.scratch_dir}/tm5_inputs
+
+my.meteo.source.dir : /nobackupp17/sbasu1/Meteo/${my.meteo.format}
+tmm.output.dir      : ${my.scratch}/tm5_meteo_out/${my.meteo.format}
+
+! destination of diffusion files
+diffusion.dir       :  ${my.scratch}/dkg/${my.meteo.format}/ec/${my.meteo.class}/${ECLEVS}/${LEVS}
+
+#if "${my.meteo.resol}" == "glb100x100"
+my.meteo.dir        : ${my.meteo.source.dir}
+#elif "${my.meteo.resol}" == "coarsened"
+my.meteo.dir        : ${tmm.output.dir}
+#endif
+
+my.meteo.unpacked   : T
+! The following keys have no meaning on zeus/theia
+my.meteo.search     :
+
+! basic list of projects for all pyshell runs
+my.proj.root        : proj
+my.tm5.base         : base
+my.projects.basic   : ${my.tm5.base} \
+                      ${my.proj.root}/levels/${ECLEVS} \
+                      ${my.proj.root}/levels/${ECLEVS}/${LEVS} \
+                      ${my.proj.root}/linalg/${my.linalg.lib} \
+                      ${my.proj.root}/openmp_speedups \
+                      ${my.proj.root}/tracer/${my.tracer.name} \
+                      ${my.proj.root}/output \
+                      ${my.proj.root}/tmm_read_once
+
+! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+! main output directory
+! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+! destination of output files:
+output.dir          : ${my.output.dir}/<Y1><m1><d1><H1>-<Y2><m2><d2><H2>
+
+! Submit script could replace the 'output.dir' by adding a number
+! of subdirecties. Provide the base path and a list with keys
+! for the subdirectories; the base is ignored if the list is empty.
+! Supported values :
+!   <jobstep>     : jobstep number
+!   <timerange>   : timerange  yyyymmdd_hhmnss__yyyymmdd_hhmnss
+!   runid or other valid rcfile key
+! Note that for standard model runs a new jobstep implies a new timerange only,
+! for 4d-var the jobstep implies a new iteration number.
+!
+output.dir.base         : ${output.dir}
+output.dir.extensions   :
+mass.output.subdir      : mass

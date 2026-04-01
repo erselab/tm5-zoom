@@ -1,0 +1,94 @@
+! Change the following keys to read global 1x1 meteo, and optionally write them out
+!my.meteo.resol      : glb100x100
+my.meteo.resol      : coarsened
+!my.tmm.output       : T
+my.tmm.output       : F
+
+! common folders for this tree
+#include include/folders_discover.rc
+
+my.feature.test     : L4_2017
+
+! common job characteristics
+#include include/jobs_co2.rc
+
+! variables unique to this run
+my.project  : L4-IS+JR-acg
+CO2.obspack.aircraft-pfp.unassim_sites    : acg:1
+
+! base and projects
+my.source.dirs  : ${my.projects.basic} proj/openmp_speedups
+
+! What tracers/data to assimilate? By default all are true, only need to set the false ones
+CO2.satellite.assimilate            : T
+CO2.point.assimilate                : T
+
+! outputs and adjoint inputs
+output.satellite                    : F
+adjoint.input.satellite             : F
+output.satellite.verbose            : F
+#include ${my.home}/rc/include/satellite_parameters.rc
+#include include/oco2_parameters_L4.rc
+! The following flag sets all warn level thresholds to 19 in the included OCO parameters file.
+! So, set it to 'T' if you want to sample ALL OCO2 soundings. Setting it to 'F' means you need
+! to define warn level thresholds individually for all the different sounding types.
+oco2.accept.all.soundings           : T
+
+output.point                        : T
+adjoint.input.point                 : T
+output.point.verbose                : F
+#include ${my.home}/rc/include/point_parameters.rc
+#include include/co2_obspack-GV2.1+NRT3.3+JR2.1_obs_parameters.rc
+
+output.station.timeseries           : F
+output.station.verbose              : F
+#include ${my.home}/rc/include/station_parameters.rc
+output.totalcol                     : F
+#include ${my.home}/rc/include/totalcol_parameters.rc
+output.tccon                        : F
+#include ${my.home}/rc/include/tccon_station_parameters.rc
+output.mix                          : F
+#include ${my.home}/rc/include/mix_output_parameters.rc
+output.flux1x1                      : F
+#include ${my.home}/rc/include/flux1x1_output_parameters.rc
+
+! tracer parameters that are not changed from run to run
+my.tracer           : CO2
+my.tracer.name      : CO2
+#include include/CO2_parameters.rc
+
+! emission
+#include ${my.home}/rc/include/pyshell_emission.rc
+#include include/CO2_SiBCASA_ODIAC.rc
+
+! optimizer, preconditioner and gradient test
+optimize.emission                       : T
+optimize.initialconcentration           : F
+optimize.parameter                      : ${CO2.optimize.sat.bias.parameter}
+optimize.gradient.norm.reduction        : 1e6
+optimize.maximum.iterations             : 200
+optimize.fixed.iterations               : 50
+optimize.alpha.start                    : 1.0 ! for the gradient test
+optimize.alpha.decrement                : 0.1
+optimize.alpha.minimum                  : 1e-16
+#include ${my.home}/rc/include/congrad_sat.rc
+
+! postprocessing
+#include include/vpp_oco2_L4_sb.rc
+
+! machine-specific settings, some for compiling
+my.machine                  : discover
+my.build.configure.flags    : optim-fast
+#include include/machine.${my.machine}.rc
+#include ${my.home}/rc/include/tm5-expert.rc
+
+#include ${my.home}/rc/include/meteo-ei-nc.rc
+
+! model geometry, region definition and settings
+my.nlay             : 25
+LEVS                : tropo${my.nlay}
+my.zoom             : glb3x2
+#include ${my.home}/rc/include/zoom-${my.zoom}.rc
+
+istart              : 3
+start.3.filename    : ${tm5.data.input.dir}/starting_fields/${my.tracer.name}/${my.zoom}/${my.meteo.class}/${LEVS}/flask_optim/oco2_MIP_IS_optim_save_20140901.nc4

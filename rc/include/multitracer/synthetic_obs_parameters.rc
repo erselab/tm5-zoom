@@ -1,0 +1,35 @@
+CO2.obs.point.class                             : Synthetic_CO2_point
+! For the adjoint test
+CO2.departures.point.class                      : Adjoint_CO2_dep
+
+point.CO2.synthetic.num.obs.${my.region1}       : 1000
+#if "${my.region2}" != ""
+point.CO2.synthetic.num.obs.${my.region2}       : 1000
+point.CO2.synthetic.num.obs.${my.region2}.halo  : 1000
+#endif
+#if "${my.region3}" != ""
+point.CO2.synthetic.num.obs.${my.region3}       : 1000
+point.CO2.synthetic.num.obs.${my.region3}.halo  : 1000
+#endif
+point.CO2.synthetic.mean.obs                    : 300.0
+point.CO2.synthetic.std.obs                     : 20.0
+point.CO2.synthetic.sampling.strategy           : 2
+point.CO2.synthetic.mdm                         : 1.5
+
+CO.obs.point.class                              : Synthetic_CO_point
+! For the adjoint test
+CO.departures.point.class                       : Adjoint_CO_dep
+
+point.CO.synthetic.num.obs.${my.region1}        : 1000
+#if "${my.region2}" != ""
+point.CO.synthetic.num.obs.${my.region2}        : 1000
+point.CO.synthetic.num.obs.${my.region2}.halo   : 1000
+#endif
+#if "${my.region3}" != ""
+point.CO.synthetic.num.obs.${my.region3}        : 1000
+point.CO.synthetic.num.obs.${my.region3}.halo   : 1000
+#endif
+point.CO.synthetic.mean.obs                     : 80.0
+point.CO.synthetic.std.obs                      : 10.0
+point.CO.synthetic.sampling.strategy            : 2
+point.CO.synthetic.mdm                          : 1.0

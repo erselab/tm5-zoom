@@ -1,0 +1,20 @@
+CO2.obs.sat.class                           : OCO2_20161003
+CO2.departures.sat.class                    : OCO2_F2PY
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+CO2.OCO2.optim.bias_param                   : F
+! We don't really want to optimized bias correction, but we do want to look at mismatches vs FP-corrected raw XCO2,
+! and the way the include file is set up, footprint biases are not corrected unless raw_xco2 is read as the XCO2 variable.
+! So when making the input files, set the above to T.
+CO2.optimize.sat.bias.parameter             : ${CO2.OCO2.optim.bias_param}
+
+#include include/oco2_parameters_20161003_biascorrect_include.rc
+
+output.satellite.meteo.CO2                  : F
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3

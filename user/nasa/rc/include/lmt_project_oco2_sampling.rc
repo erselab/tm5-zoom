@@ -1,0 +1,38 @@
+CO2.obs.sat.class                           : OCO2_LMT_fwd_sampling
+CO2.departures.sat.class                    : OCO2
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+CO2.sat.instruments                         : OCO2
+CO2.OCO2.instrument.group                   : 3
+
+OCO2.daily.file.prefix                      : TM5-4DVAR.vCy3-1.2.histo_inputs.
+
+CO2.optimize.sat.bias.parameter             : F
+
+satellite.OCO2.CO2.common_input             : ${tm5.data.input.dir}/observations/satellite/OCO-2/L4_MIP/B9/OCO2_b91_10sec_GOOD_r24.nc4
+
+! What does the variable data_type denote?
+satellite.OCO2.CO2.baker.data_types         : LN,1 LG,2 Ltarget,3 Ltransition,4 ON,5 OG,6 Otarget,7 Otransition,8 Mixed,9
+
+! sampling strategy
+! 2 for instantaneous, 3 for symmetric
+satellite.OCO2.CO2.sampling.strategy        : 3
+
+output.satellite.meteo.CO2                  : F
+! We need to read in the suggested model error and use that if the following is T
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+! Auxiliary variables to read for diagnostic purposes
+satellite.OCO2.CO2.auxiliary.variables      : xco2_apriori dp surface_type operation_mode altitude sounding_id data_type
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period               : m
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+
+satellite.OCO2.CO2.daily.summary.files      : T
+
+! Keys specific to the LMT project
+satellite.OCO2.CO2.allowed.data_types       : LN LG OG
+satellite.OCO2.CO2.years_to_read            : 2016 2017 2018

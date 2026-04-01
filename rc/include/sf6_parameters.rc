@@ -1,0 +1,23 @@
+SF6.category.1  : total ; 5.0 ; 1000.0-e ; 2.0-e-monthly ; 1 ; def-def-0
+
+SF6.region1.categories  : 1
+SF6.region1.category1   : ${SF6.category.1}
+
+SF6.region2.categories  : 1
+SF6.region2.category1   : ${SF6.category.1}
+
+SF6.region3.categories  : 1
+SF6.region3.category1   : ${SF6.category.1}
+
+emission.SF6.${my.region1}.categories   : ${SF6.region1.categories}
+emission.SF6.${my.region1}.category1    : ${SF6.region1.category1}
+
+#if "${my.region2}" != "" :
+emission.SF6.${my.region2}.categories   : ${SF6.region2.categories}
+emission.SF6.${my.region2}.category1    : ${SF6.region2.category1}
+#endif
+
+#if "${my.region3}" != "" :
+emission.SF6.${my.region3}.categories   : ${SF6.region3.categories}
+emission.SF6.${my.region3}.category1    : ${SF6.region3.category1}
+#endif

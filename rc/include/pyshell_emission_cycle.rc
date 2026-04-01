@@ -1,0 +1,5 @@
+PyShell.em.filename : ${output.dir}/emission.nc4
+emission.dailycycle : T
+dailycycle.type     : 1
+dailycycle.prefix   : dailyCycle_
+dailycycle.folder   : ${input.dir}

@@ -1,0 +1,10 @@
+CO2.iniconc.class           : CarbonTracker
+
+iniconc.CO2.input.folder    : ${tm5.data.input.dir}/input_fields/CT2017/molefractions
+! something like 'glb3x2' or 'nam1x1' needs to be sandwiched between pre and post
+iniconc.CO2.filename.pre    : CT2017.molefrac_
+iniconc.CO2.filename.post   : _%Y-%m-%d.nc
+iniconc.CO2.maximum.date    : 2017-01-01 21:00
+! in case the concentration field does not exist for a certain region, regrid the field from the following region
+! has to be called glb3x2 instead of glb300x200 because CT still uses the short names (grrr..!)
+iniconc.CO2.ref.region      : glb3x2

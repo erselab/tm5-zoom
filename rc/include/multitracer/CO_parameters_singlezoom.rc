@@ -1,0 +1,22 @@
+CO.region1.categories   : 3
+CO.region1.category1    : natural         ;  50.0  ; 1000.0-e ; 9.50-e-monthly ; 1 ; def-def-0
+CO.region1.category2    : biomass burning ; 250.0  ;  200.0-e ; 0.10-e-daily+7 ; 1 ; land
+CO.region1.category3    : anthropogenic   ;  10.0  ; 2000.0-e ; 9.50-e-monthly ; 1 ; land
+
+! The following minimum error settings override those in optimizer.rc
+optimize.CO.precon.minimum.error            : 2.5
+optimize.CO.precon.minimum.depends.average  : T
+optimize.CO.precon.enforce.minimum.error    : T
+CO.minimum.error.biomass burning            : 10.0
+CO.minimum.error.total                      :  2.5
+
+! Try out nonlinear optimization
+!var4d.CO.total.optim_emis.type              : 3
+!var4d.CO.biomass burning.optim_emis.type    : 3
+
+emission.CO.${my.region1}.categories   : ${CO.region1.categories}
+emission.CO.${my.region1}.category1    : ${CO.region1.category1}
+emission.CO.${my.region1}.category2    : ${CO.region1.category2}
+emission.CO.${my.region1}.category3    : ${CO.region1.category3}
+
+my.postprocess.class    : Postprocess_CCGG_CO

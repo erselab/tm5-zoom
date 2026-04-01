@@ -1,0 +1,108 @@
+! Change the following keys to read global 1x1 meteo, and optionally write them out
+!my.meteo.resol      : glb100x100
+my.meteo.resol      : coarsened
+!my.tmm.output       : T
+my.tmm.output       : F
+
+! common folders for this tree
+#include include/folders.rc
+
+! common job characteristics
+#include include/jobs_radio_co2.rc
+
+! variables unique to this run
+my.project  : osse_assim-NRC5000-1.0-nomodelerr
+
+! The point of this inversion is to see to what extent model errors are interfering with our ability to derive accurate fossil fuel estimates
+point.CO2_ff.only.obs.error         : T
+point.CO2_nat.only.obs.error        : T
+point.C_D14C.only.obs.error         : T
+
+! base and projects
+my.source.dirs  : ${my.projects.basic} proj/openmp_speedups proj/nc_meteo
+
+! outputs and adjoint inputs
+output.satellite                    : F
+adjoint.input.satellite             : F
+output.satellite.verbose            : F
+#include ${my.home}/rc/include/satellite_parameters.rc
+
+output.point                        : T
+adjoint.input.point                 : T
+output.point.verbose                : F
+#include ${my.home}/rc/include/point_parameters.rc
+#include include/radio_co2_obs_parameters-NRC5000.rc
+output.station.timeseries           : F
+output.station.verbose              : F
+#include include/station_parameters_radiocarbon_osse_NRC5000.rc
+output.totalcol                     : F
+#include ${my.home}/rc/include/totalcol_parameters.rc
+output.tccon                        : F
+#include ${my.home}/rc/include/tccon_station_parameters.rc
+output.mix                          : F
+#include ${my.home}/rc/include/mix_output_parameters.rc
+output.flux1x1                      : F
+#include ${my.home}/rc/include/flux1x1_output_parameters.rc
+
+! tracer parameters that are not changed from run to run
+my.tracer           : CO2_nat,CO2_ff,C_D14C
+my.tracer.name      : radio_co2
+#include ${my.home}/rc/include/radio_co2_parameters-nocons.rc
+
+#include ${my.home}/rc/include/pyshell_emission.rc
+
+! For simulating the "truth" in a 14CO2 OSSE, we will use CASA NEE (with SiB diurnal cycle), and Miller fossil fuel
+! redistributed according to the Vulcan pattern. Then as priors we will use SiB CASA NEE + EDGAR fossil fuel.
+
+#include include/CO2_CT13_OSSE_assim_EDGAR.rc
+#include include/CD14C_emis_parameters_new.rc
+
+! optimizer, preconditioner and gradient test
+optimize.emission                       : T
+optimize.initialconcentration           : F
+optimize.parameter                      : F
+optimize.gradient.norm.reduction        : 1e6
+optimize.maximum.iterations             : 200
+optimize.fixed.iterations               : 40 ! convergence criterion = these many iterations, unless grad norm reduction reached
+optimize.alpha.start                    : 0.01 ! for the gradient test
+optimize.alpha.decrement                : 0.1
+optimize.alpha.minimum                  : 1e-16
+#include ${my.home}/rc/include/congrad.rc
+
+! postprocessing
+#include include/vpp_radio_co2_mc.rc
+
+! machine-specific settings, some for compiling
+my.machine                  : theia
+my.build.configure.flags    : optim-fast
+!my.build.configure.flags    : debug
+#include include/machine.${my.machine}.rc
+#include ${my.home}/rc/include/tm5-expert.rc
+
+#include ${my.home}/rc/include/meteo-ei-hdf.rc
+
+! model geometry, region definition and settings
+my.nlay             : 25
+LEVS                : tropo${my.nlay}
+my.zoom             : ct_nam
+#include ${my.home}/rc/include/zoom-${my.zoom}.rc
+
+! starting fields
+!  1  coldstart with initial fields set to 0
+!  2  coldstart with initial fields computed
+!       in sr trace1 in sources_sinks...
+!  3  coldstart with initial
+!       fields read from model output (save file)
+!  4  coldstart with initial
+!       fields read from model output stored
+!       in mixing ratio (no slopes).
+!  5  coldstart with initial
+!       fields read from an mmix output file
+!       in mixing ratio (no slopes, missing field set to zero)
+!
+
+istart  : 2
+start.2.iniconc_from_file : T
+! If istart=2 and start.2.iniconc_from_file=T, set the initial mixing ratio from a file
+start.2.iniconcfile     : ${tm5.data.input.dir}/starting_fields/Miller/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/startmix_ct13_c14basev7a_20090701.nc4
+#include include/iniconc_parameters_newprod.rc

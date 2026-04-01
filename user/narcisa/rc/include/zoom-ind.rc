@@ -1,0 +1,78 @@
+#include include/tm5_regions.rc
+
+! basic (coarsest) resolution in degrees for x and y (dz default 1.0)' )
+region.dx                   : 6.0
+region.dy                   : 4.0
+region.dz                   : 1.0
+
+regions                     : ${my.region1} ${my.region2} ${my.region3}
+my.reglist                  : ${my.region1}-${my.region2}-${my.region3}
+region.glb600x400.parent    : globe
+region.ind300x200.parent    : glb600x400
+region.ind100x100.parent    : ind300x200
+
+! for some reason, even for global zoom, we're supposed to supply three region names
+my.region1                  :  glb600x400
+my.region2                  :  ind300x200
+my.region3                  :  ind100x100
+my.region1s                 :  glb6x4
+my.region2s                 :  ind3x2
+my.region3s                 :  ind1x1
+
+! global 6x4
+region.glb600x400.xcyc               :     1
+region.glb600x400.touch_np           :     1
+region.glb600x400.touch_sp           :     1
+region.glb600x400.xbeg               :  -180
+region.glb600x400.xend               :   180
+region.glb600x400.ybeg               :   -90
+region.glb600x400.yend               :    90
+region.glb600x400.im                 :    60
+region.glb600x400.jm                 :    45
+region.glb600x400.xref               :     1
+region.glb600x400.yref               :     1
+region.glb600x400.zref               :     1
+region.glb600x400.tref               :     1
+! Reduced grid: maximum of 4 reduced rows at NH since eur3x2 is up to 74N
+! o boreal *runs upto 78
+region.glb600x400.redgrid.nh.n       :     3
+region.glb600x400.redgrid.nh.comb    :    60 20 10
+region.glb600x400.redgrid.sh.n       :     4
+region.glb600x400.redgrid.sh.comb    :    60 20 10 5
+
+! Zoom over South East Asia, since we've realized that the biomass burning is not happening in Equatorial Asia
+region.ind300x200.xcyc               :     0
+region.ind300x200.touch_np           :     0
+region.ind300x200.touch_sp           :     0
+region.ind300x200.xbeg               :    84
+region.ind300x200.xend               :   162 
+region.ind300x200.ybeg               :   -26
+region.ind300x200.yend               :    30
+region.ind300x200.im                 :    26
+region.ind300x200.jm                 :    28
+region.ind300x200.xref               :     2
+region.ind300x200.yref               :     2
+region.ind300x200.zref               :     1
+region.ind300x200.tref               :     2
+region.ind300x200.redgrid.nh.n       :     0
+region.ind300x200.redgrid.nh.comb    :
+region.ind300x200.redgrid.sh.n       :     0
+region.ind300x200.redgrid.sh.comb    :
+
+region.ind100x100.xcyc               :     0
+region.ind100x100.touch_np           :     0
+region.ind100x100.touch_sp           :     0
+region.ind100x100.xbeg               :    90
+region.ind100x100.xend               :   156
+region.ind100x100.ybeg               :   -22
+region.ind100x100.yend               :    26
+region.ind100x100.im                 :    66 
+region.ind100x100.jm                 :    48
+region.ind100x100.xref               :     6
+region.ind100x100.yref               :     4
+region.ind100x100.zref               :     1
+region.ind100x100.tref               :     4
+region.ind100x100.redgrid.nh.n       :     0
+region.ind100x100.redgrid.nh.comb    :
+region.ind100x100.redgrid.sh.n       :     0
+region.ind100x100.redgrid.sh.comb    :

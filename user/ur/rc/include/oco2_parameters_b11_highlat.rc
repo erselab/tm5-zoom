@@ -1,0 +1,48 @@
+CO2.obs.sat.class                           : OCO2_Baker_Common
+CO2.departures.sat.class                    : OCO2
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+CO2.sat.instruments                         : OCO2
+CO2.OCO2.instrument.group                   : 3
+
+CO2.optimize.sat.bias.parameter             : F
+
+satellite.OCO2.CO2.common_input             : ${tm5.data.input.dir}/observations/satellite/OCO-2/HighLat/${OCO2.highlat.file}
+
+! What does the variable data_type denote?
+satellite.OCO2.CO2.baker.data_types         : LN,1 LG,2 Ltarget,3 Ltransition,4 ON,5 OG,6 Otarget,7 Otransition,8 Mixed,9
+
+! sampling strategy
+! 2 for instantaneous, 3 for symmetric
+satellite.OCO2.CO2.sampling.strategy        : 3
+
+satellite.OCO2.CO2.varname                  : xco2
+! Do we want to convert from X2007 to X2019 scale?
+CO2.OCO2.convert.X2007.to.X2019             : T
+
+output.satellite.meteo.CO2                  : F
+! We need to read in the suggested model error and use that if the following is T
+sat.CO2.only.obs.error                      : F
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+! Dave Baker has only averaged QF=0 soundings, so no need to further filter by QF
+satellite.OCO2.quality_flag                 : F
+
+! Auxiliary variables to read for diagnostic purposes
+satellite.OCO2.CO2.auxiliary.variables      : xco2_apriori surface_type operation_mode sounding_id data_type
+
+! Variables to be copied to the aggregated_obs files from the input files
+satellite.CO2.OCO2.agg_file.aux_vars.input  : operation_mode surface_type sounding_id data_type
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+!output.satellite.add.model_error            : F
+
+satellite.CO2.daily.summary.files          : T
+satellite.CO2.daily.summary.instruments    : OCO2
+
+! keys for making summary file
+satellite.CO2.OCO2.xgas_var                : column_mixing
+satellite.CO2.OCO2.xgas_error_var          : sigma_column_mixing

@@ -1,0 +1,121 @@
+! common folders for this tree
+#include include/multitracer/folders-sb.rc
+
+! common job characteristics
+#include include/multitracer/jobs_co.rc
+! We do not use jobs_co2, since that has chemistry disabled
+
+! variables unique to this run
+my.project  : amazon_pimprofile_ccgg
+
+! Sould we just sample the Gatti data, or also assimilate?
+gatti.co.assimilate                 : F
+
+! base and projects
+my.source.dirs  : ${my.projects.basic} ${my.projects.output} proj/restart
+
+! What tracers/data to assimilate? By default all are true, only need to set the false ones
+CO.satellite.assimilate             : F
+CO.point.assimilate                 : T
+
+! outputs and adjoint inputs
+output.satellite                    : T
+adjoint.input.satellite             : T
+output.satellite.verbose            : F
+#include include/multitracer/satellite_parameters.rc
+#include include/multitracer/iasi_parameters.rc
+#include include/multitracer/sat_bias_parameters.rc
+
+output.point                        : T
+adjoint.input.point                 : T
+output.point.verbose                : F
+#include include/multitracer/point_parameters.rc
+#include include/multitracer/ccgg_co_flask_parameters.rc
+
+output.station.timeseries           : F
+output.station.verbose              : F
+#include include/multitracer/station_parameters.rc
+output.totalcol                     : F
+#include include/totalcol_parameters.rc
+output.tccon                        : F
+#include include/multitracer/tccon_station_parameters.rc
+output.mix                          : F
+#include include/mix_output_parameters.rc
+
+! tracer parameters that are not changed from run to run
+my.tracer           : CO
+my.tracer.name      : CO
+#include include/multitracer/CO_parameters.rc
+
+! emission
+#include include/multitracer/pyshell_emission.rc
+#include include/multitracer/CO_emission_parameters_oldprofile.rc
+
+! optimizer, preconditioner and gradient test
+optimize.emission                       : T
+optimize.initialconcentration           : F
+optimize.parameter                      : F
+optimize.gradient.norm.reduction        : 1e3
+optimize.maximum.iterations             : 200
+optimize.fixed.iterations               : 50 ! the number of iterations after which we want to say 'converged'
+optimize.alpha.start                    : 1.0 ! for the gradient test
+optimize.alpha.decrement                : 0.1
+optimize.alpha.minimum                  : 1e-16
+#include include/multitracer/optimizer.rc
+
+! postprocessing
+#include include/multitracer/vpp_co.rc
+
+! machine-specific settings, some for compiling
+my.machine                  : zeus
+my.build.configure.flags    : optim-fast
+!my.build.configure.flags    : debug
+#include include/machine.${my.machine}.rc
+#include include/tm5-expert.rc
+
+! meteo
+! read coarsened meteo, or from the original archive?
+meteo.coarsened     : T
+! write coarsened meteo?
+tmm.output          : F
+
+#include include/meteo-ei-convec-sb.rc
+
+! model geometry, region definition and settings
+my.nlay             : 25
+LEVS                : tropo${my.nlay}
+my.zoom             : ct_sam
+#include include/zoom-${my.zoom}.rc
+! description of grid:
+my.hgrid_id                   :  ${my.zoom}
+
+! special: single cell global region:
+region.globe                  :  globe
+
+! dims_grid file style: 1 (cy1, release/1.0)
+region.dims_grid.style        :  1
+
+! starting fields
+!  1  coldstart with initial fields set to 0
+!  2  coldstart with initial fields computed
+!       in sr trace1 in sources_sinks...
+!  3  coldstart with initial
+!       fields read from model output (save file)
+!  4  coldstart with initial
+!       fields read from model output stored
+!       in mixing ratio (no slopes).
+!  5  coldstart with initial
+!       fields read from an mmix output file
+!       in mixing ratio (no slopes, missing field set to zero)
+!
+
+istart                      : 3
+start.3.filename            : ${tm5.data.input.dir}/starting_fields/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/save_201001010000.nc4
+
+! Dinosaur keys
+! The key 'emissions.source' should not be needed any more, since that is the default
+emissions.source        :  PyShell
+! Similarly, 'my.runmode' should not be needed any more, since that is set by python
+my.runmode              : 1
+! We always use OpenMP
+par.openmp              : True

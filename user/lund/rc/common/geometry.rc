@@ -1,0 +1,17 @@
+LEVS                   : tropo${my.nlay}
+#include common/zoom-${my.zoom}.rc
+
+! description of grid:
+my.hgrid_id            : ${my.zoom}
+
+! special: single cell global region:
+region.globe                  :  globe
+
+! dims_grid file style: 1 (cy1, release/1.0)
+region.dims_grid.style        :  1
+
+
+! old
+!my.nlay                : 25
+!my.zoom                : glb6x4
+!my.zoom                : glb100x100

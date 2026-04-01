@@ -1,0 +1,13 @@
+! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+! timing
+! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+! subdirectory of output directory:
+timing.output.subdir          :  timing
+
+! store from which directory ?
+timing.store.from             :  <output.dir>
+! name of tarfile to be crated:
+timing.store.files            :  ${timing.output.subdir}.tar
+! files to be included:
+timing.store.tarfilter        :  ${timing.output.subdir}

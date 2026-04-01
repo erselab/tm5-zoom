@@ -1,0 +1,49 @@
+! For Philippe Hahne's experiment, the simulations start on 2009-06-01 and end on 2012-09-01. Therefore, we can make monthly,
+! seasonal and annual totals.
+vpp.home.dir        : ${my.home}/vpp
+vpp.data.dir        : ${vpp.home.dir}/data
+vpp.scratch.dir     : ${my.scratch}/vpp
+vpp.run.dir         : ${vpp.scratch.dir}/run
+vpp.corr.dir        : ${vpp.scratch.dir}/data
+vpp.inversion.dir   : ${vpp.scratch.dir}/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/${my.project}/<Y1><m1><d1><H1>/<Y2><m2><d2><H2>
+vpp.output.dir      : ${vpp.inversion.dir}/output
+vpp.input.dir       : ${vpp.inversion.dir}/input
+vpp.region.file     : ${vpp.data.dir}/bb_postagg_1x1.nc
+vpp.rc.file         : ${vpp.home.dir}/rc/vpp_co2.rc
+vpp.skeleton.file   : ${vpp.home.dir}/rc/vpp_co2_skeleton.rc
+vpp.archive.dir     : ${archive.directory}/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/<Y1><m1><d1><H1>/<Y2><m2><d2><H2>/${my.project}
+vpp.agg.zoom.reg    : F
+vpp.job.template    : ${vpp.home.dir}/jb/vpp_master.jb
+vpp.nodes           : 30
+vpp.walltime        : 5:00:00
+
+! Define the times over which to aggregate
+! Times can be specified as 'N years, M months, P days, Q hours' etc.
+CO2.vpp.time.sections       : 4
+
+CO2.vpp.spinup.time.01      : 0 days    ! starts from 2005-01-01
+CO2.vpp.spindown.time.01    : 0 days    ! aggregate up to 2012-01-01
+CO2.vpp.granularity.01      : 1 years   ! annual aggregates
+
+CO2.vpp.spinup.time.02      : 59 days   ! starts from 2005-03-01
+CO2.vpp.spindown.time.02    : 1 months  ! aggregate up to 2011-12-01
+CO2.vpp.granularity.02      : 3 months  ! seasonal aggregates
+
+CO2.vpp.spinup.time.03      : 0 days    ! starts from 2005-01-01
+CO2.vpp.spindown.time.03    : 0 days    ! aggregate up to 2012-01-01
+CO2.vpp.granularity.03      : 7 years   ! aggregate over entire time period
+
+CO2.vpp.spinup.time.04      : 0 days    ! starts from 2005-01-01
+CO2.vpp.spindown.time.04    : 0 days    ! aggregate up to 2012-01-01
+CO2.vpp.granularity.04      : 1 months  ! monthly aggregates
+
+! Within-tracer correlations. We will do this later depending on need.
+
+CO2.n_corr_times            : 0
+CO2.corr_time_01            : 2005-01-01 2006-01-01
+CO2.corr_time_02            : 2006-01-01 2007-01-01
+CO2.corr_time_03            : 2007-01-01 2008-01-01
+CO2.corr_time_04            : 2008-01-01 2009-01-01
+CO2.corr_time_05            : 2009-01-01 2010-01-01
+CO2.corr_time_06            : 2010-01-01 2011-01-01
+CO2.corr_time_07            : 2011-01-01 2012-01-01

@@ -1,0 +1,26 @@
+CO2.emission.class                  : CO2_Emissions
+
+! specs for the oceanic flux
+CO2.oceanic flux.routine                    : JunjieLiu_Ocean
+CO2.oceanic flux.source.resolution.temporal : 86400
+CO2.oceanic flux.daily file.pattern         : /nobackupp11/jliu7/INVENTORY/V4/Ocean/v05_ECCO_Darwin/%Y/%m/%d.nc
+CO2.oceanic flux.monthly file.pattern       : /nobackupp11/jliu7/INVENTORY/V4/Ocean/ECCO-Darwin-MON-v05/%Y/%m.nc
+CO2.oceanic flux.sep_error                  : T
+CO2.oceanic flux.error.routine              : JunjieLiu_Ocean_err
+CO2.oceanic flux.dailycycle         : T
+
+! specs for the terrestrial flux
+CO2.terrestrial flux.routine                    : JunjieLiu_NBE
+CO2.terrestrial flux.source.resolution.temporal : 10800
+CO2.terrestrial flux.sep_error                  : T
+CO2.terrestrial flux.error.routine              : JunjieLiu_NBE_err
+CO2.terrestrial flux.dailycycle     : T
+
+! specs for fossil fuel
+CO2.fossil fuel.routine                     : readFossil_regridded_ODIAC
+CO2.fossil fuel.source.resolution.temporal  : 3600
+emission.CO2.regridded.odiac.patt           : ${tm5.data.input.dir}/fluxes/CO2/FF/ODIAC/2020/distrib/%Y/%m/fossil_fuel_1x1_%Y%m%d.nc
+CO2.fossil fuel.dailycycle          : T
+
+CO2.dailycycle.prefix               : CO2_dailyCycle_
+CO2.dailycycle.type                 : 1

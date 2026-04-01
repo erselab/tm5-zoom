@@ -1,0 +1,42 @@
+CO2.emission.class : CO2_Emissions
+
+! Keys for reading LoFi climatological fluxes
+LoFI.CO2.climatology.daily.file	       : ${tm5.data.input.dir}/fluxes/CO2/LoFi/climatology/v18r0/daily/sink.576x361.day_%j.nc
+LoFI.CO2.climatology.hourly.file       : ${tm5.data.input.dir}/fluxes/CO2/LoFi/climatology/v18r0/3hourly/sink.576x361.day_%j.nc
+
+! For making year-specific adjustments to climatological sinks
+LoFI.CO2.climatology.year_scaling.file : ${HOME}/Code/CO2/sink_scaling_reqd_lofi_v18r0_odiac_2018.nc
+! Set LoFI.CO2.climatology.year_specific.scaling to False if you don't want year-specific scaling on the sinks
+
+! Oceanic flux
+CO2.oceanic flux.routine : LoFI_clim_ocean
+CO2.oceanic flux.source.resolution.temporal : 86400
+CO2.oceanic flux.dailycycle : F
+
+! NEE
+CO2.NEE.routine : LoFI_clim_NEE
+CO2.NEE.source.resolution.temporal : 10800
+CO2.NEE.dailycycle : T
+CO2.NEE.sep_error : T
+CO2.NEE.error.routine : LoFI_clim_grossflux
+CO2.NEE.error.proxy : emco2hr
+CO2.NEE.error.proxy.factor : 0.5
+
+! Fossil fuel
+CO2.fossil fuel.routine : readFossil_regridded_ODIAC
+CO2.fossil fuel.source.resolution.temporal : 3600
+emission.CO2.regridded.odiac.patt : ${tm5.data.input.dir}/fluxes/CO2/FF/ODIAC/2022/distrib/%Y/%m/fossil_fuel_1x1_%Y%m%d.nc
+CO2.fossil fuel.dailycycle : T
+
+! Biomass burning
+CO2.biomass burning.routine : LoFI_clim_BB
+CO2.biomass burning.source.resolution.temporal : 86400
+CO2.biomass burning.dailycycle : F
+
+CO2.dailycycle.prefix               : CO2_dailyCycle_
+CO2.dailycycle.type                 : 1
+
+! Ray Nassar's hourly scaling
+CO2_ff.daily.scaling.factor         : ${tm5.data.input.dir}/fluxes/CO2/diurnal_scale_factors.nc
+CO2_ff.weekly.scaling.factor        : ${tm5.data.input.dir}/fluxes/CO2/weekly_factors_scale_China.nc
+CO2_ff.emission.weeklycycle         : F

@@ -1,0 +1,79 @@
+CH4.obs.point.class                 : CH4_tot
+CD13C.obs.point.class               : CH4_C13
+
+my.postprocess.class                : CH4_C13_IDS
+
+CH4.departures.point.class          : CH4_tot_dep
+CD13C.departures.point.class        : CH4_C13_dep
+
+#for tracer in CH4 CD13C :
+! Should we take modeled gradients into account? 'T' means 'No'.
+point.tracer.only.obs.error         : F
+! Parameters for user_output_flask
+point.tracer.sampling.strategy      : 3
+! If we do not want to assimilate some observations, what error should we assign them?
+tracer.point.unassimilate.mdm       : 1.0e+30
+#endfor
+
+output.point.CH4.minerror           : 0.01
+output.point.CD13C.minerror         : 0.001
+
+schwietzke.ids.obs.folder           : ${tm5.data.input.dir}/observations/point/IDS/mixed_20190830
+schwietzke.ids.static.platforms     : surface
+
+! Which sites with hourly measurements to filter for local time?
+timefreq.to_filter.local_time       : hourly
+filter.hourly.continental.sites     : BAO BRW CHS CRV LEF SCT WGC
+filter.hourly.mountaintop.sites     : MLO MWO IZO JFJ TLL ZSF CMN
+
+! What sites/labs to accept?
+include.sites.aircraft.event.IPEN   : ALF RBA SAN TAB TEF
+include.sites.aircraft.event.JMA    : AOA
+include.sites.aircraft.event.LSCE   : ORL
+include.sites.aircraft.event.NIES   : ALK SUR
+include.sites.aircraft.event.NOAA   : BAO BGI BNE CAR CMA DND ETL FTL FWI HFM HIL LEF NHA OIL PFA RTA SAN SCA SGP TGC THD ULB WBI WGC
+include.sites.aircraft.event.TU     : PIP TDA
+
+include.sites.aircraft.minute.NOAA  :
+
+include.sites.surface.event.CSIRO   : CFA CRI CYA GPA MAA MQA SIS
+include.sites.surface.event.EC      : CHL ESP WSA
+include.sites.surface.event.ENEA    : LML MDM
+include.sites.surface.event.IPEN    : ABP
+include.sites.surface.event.LSCE    : AMS BGU FKL HLE LPO MHD PDM PUY TRM
+include.sites.surface.event.MGO     : TER TIK
+include.sites.surface.event.MPI-BGC : ALT BIK CVO JFJ KJO NMB OXK SIS ZOT
+include.sites.surface.event.NIES    :
+include.sites.surface.event.NIWA    : ARH BHD LAU
+include.sites.surface.event.NOAA    : ABP ALT AMS AMT AMY AOC ASC ASK AVI AZR BAL BAO BHD BKT BME BMW BNT BRW BSC BWD CBA CEI CGO CHR CIB \
+                                      CMO COS CPT CRZ DRP DSI EIC GMI GOZ HBA HFM HPB HSU HUN ICE ITN IZO KCO KEY KPA KUM KZD KZM LEF LEW \
+                                      LLB LLN LMP MBC MBO MCM MEX MHD MID MKN MLO MSH MVY MWO NAT NMB NWR NZL OBN OPW OXK PAL PCO POC PSA \
+                                      PTA RPB SCS SCT SDZ SEY SGI SGP SHM SIO SMO SPO STM STR SUM SUR SYO TAC TAP THD TIK TMD USH UTA UUM \
+                                      WBI WGC WIS WKT WLG WPC ZEP
+
+include.sites.surface.highfreq.AGAGE:
+
+include.sites.surface.hourly.AEMET  : IZO
+include.sites.surface.hourly.AGH    : KAS
+include.sites.surface.hourly.DWD    : HPB
+include.sites.surface.hourly.EC     : ABT ALT BCK BRA CBY CDL CHL CHM CPS EGB ESP EST ETL FNE FSD HNP INU LLB TAO TPD WSA
+include.sites.surface.hourly.ECN    : CBW
+include.sites.surface.hourly.ELTE   : HUN
+include.sites.surface.hourly.EMPA   : BKT JFJ PDI TLL
+include.sites.surface.hourly.ENEA   : LMP
+include.sites.surface.hourly.FMI    : KMP PAL SOD TIK UTO
+include.sites.surface.hourly.IES    : IPR
+include.sites.surface.hourly.JMA    : MNM RYO YON
+include.sites.surface.hourly.KMA    : AMY
+include.sites.surface.hourly.LSCE   : AMS FKL GIF MHD PDM PUY TRN
+include.sites.surface.hourly.MGO    : VKV
+include.sites.surface.hourly.NIER   : GSN
+include.sites.surface.hourly.NIES   : AZV BRZ COI DEM HAT IGR KRS NOY VGN YAK
+include.sites.surface.hourly.NILU   : BIR ZEP
+include.sites.surface.hourly.NIWA   : LAU
+include.sites.surface.hourly.NOAA   : BAO BRW CHS CRV LEF MLO SCT WGC
+include.sites.surface.hourly.RSE    : PRS
+include.sites.surface.hourly.SAWS   : CPT
+include.sites.surface.hourly.UBA    : DEU NGL SSL ZGT ZSF
+include.sites.surface.hourly.UNIURB : CMN
+include.sites.surface.hourly.UOB    : TTA

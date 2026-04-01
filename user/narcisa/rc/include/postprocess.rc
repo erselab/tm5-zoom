@@ -1,0 +1,6 @@
+! do postprocessing?
+optimize.postprocess                    : T
+
+my.postprocess.class   : ObsPack_OCO2_ACOS
+! my.CO.postprocess.class    : Postprocess_CCGG_CO
+! my.CO2.postprocess.class   : ObsPack_OCO2_ACOS

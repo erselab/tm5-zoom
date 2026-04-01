@@ -1,0 +1,59 @@
+!
+! compiler specific settings : Intel OpenAPI 2023.1 on Hercules
+!
+
+!
+! the compiler names will be set to:
+!  [mpi]ifort
+! where the optial parts are:
+!   mp   : for MPI runs
+!
+
+compiler.fc                         :  ifx
+! To test the new netcdf libraries with mpi, I needed to temporarily set mpiifort as the default Fortran compiler.
+! Enabling MPI in the rc file didn't work because the 4DVAR base does not compile with MPI.
+!compiler.fc                         :  mpiifort
+
+! idem with openmp enabled:
+compiler.fc.openmp                  :  ${compiler.fc}
+
+! compilers for MPI programs:
+mpi.compiler.fc                     :  mpiifort
+mpi.compiler.fc.openmp              :  ${mpi.compiler.fc}
+
+! to define macro's:
+compiler.defineflag                 :  -D
+
+compiler.flags.default.fflags       :  -cpp -fPIC -fp-model strict -fomit-frame-pointer -m64 -warn align
+compiler.flags.default.ldflags      :  
+
+compiler.flags.real8.fflags         :  -r8
+compiler.flags.real8.ldflags        :
+
+compiler.flags.mpi.fflags           :
+compiler.flags.mpi.ldflags          :
+
+compiler.flags.openmp.fflags        : -qopenmp
+compiler.flags.openmp.ldflags       : -qopenmp
+
+compiler.flags.optim-none.fflags    : -O0
+compiler.flags.optim-none.ldflags   :
+
+compiler.flags.optim-fast.fflags    : -O3 -align -xHost -g -traceback -ftz
+compiler.flags.optim-fast.ldflags   : -O3 -align -xHost -g -traceback -ftz
+
+! For profiling
+compiler.flags.scalasca.fflags      : -O3 -align -xHost
+compiler.flags.scalasca.ldflags     : -O3 -align -xHost
+
+compiler.flags.check-all.fflags     : -O0 -g -traceback -check bounds -check format -check pointers -check stack -check uninit -ftrapuv -ftz -fp-model strict
+compiler.flags.check-all.ldflags    :
+
+compiler.flags.debug.fflags         : -O2 -g -traceback -fp-stack-check -ftrapuv -ftz -fp-model strict
+compiler.flags.debug.ldflags        :
+
+compiler.flags.profile.fflags       : -O2 -align -xHost -g -traceback -ftz -check bounds -check pointers -check stack -check uninit -parallel-source-info=2
+compiler.flags.profile.ldflags      : -O2 -align -xHost -g -traceback -ftz -check bounds -check pointers -check stack -check uninit -parallel-source-info=2
+
+vpp.compiler.flags.fast             : ${compiler.flags.optim-fast.fflags}
+vpp.compiler.flags.debug            : ${compiler.flags.debug.fflags}

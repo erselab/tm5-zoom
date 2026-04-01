@@ -1,0 +1,42 @@
+! Categories and regions for the dummy tracer dummy_tr. To make a proper test for the TM5 4DVAR
+! system, as well as to show off its capabilities, we should make something that utilizes the
+! flexible time resolution and category specification.
+! The global region has two categories, 'monthly', which is not optimized, and 'weekly', which is
+! optimized
+
+dummy_tr.category.1         : monthly     ;   5.0 ; 2000.0-e ; 5.0-e-monthly ; 0 ; def-def-0
+dummy_tr.category.2         : weekly      ; 100.0 ;  500.0-e ; 3.0-e-daily+7 ; 1 ; def-def-0
+dummy_tr.category.3         : three-daily ;  50.0 ;  200.0-e ; 0.5-e-daily+3 ; 1 ; def-def-0
+dummy_tr.category.4         : rest        ;   5.0 ; 1000.0-e ; 0.1-e-daily+7 ; 0 ; def-def-0
+
+dummy_tr.region1.categories : 2
+dummy_tr.region1.category1  : ${dummy_tr.category.1}
+dummy_tr.region1.category2  : ${dummy_tr.category.2}
+! In the 3x2 region, we have the weekly category (optimized), a three-daily cateogory (optimized),
+! and the rest (monthly, not optimized)
+dummy_tr.region2.categories : 3
+dummy_tr.region2.category1  : ${dummy_tr.category.1}
+dummy_tr.region2.category2  : ${dummy_tr.category.2}
+dummy_tr.region2.category3  : ${dummy_tr.category.3}
+! In the 1x1 region, there is a three-daily category (optimized), and the rest (not optimized)
+dummy_tr.region3.categories : 2
+dummy_tr.region3.category1  : ${dummy_tr.category.3}
+dummy_tr.region3.category2  : ${dummy_tr.category.4}
+
+emission.dummy_tr.${my.region1}.categories   : ${dummy_tr.region1.categories}
+emission.dummy_tr.${my.region1}.category1    : ${dummy_tr.region1.category1}
+emission.dummy_tr.${my.region1}.category2    : ${dummy_tr.region1.category2}
+
+#if "${my.region2}" != "" :
+emission.dummy_tr.${my.region2}.categories   : ${dummy_tr.region2.categories}
+emission.dummy_tr.${my.region2}.category1    : ${dummy_tr.region2.category1}
+emission.dummy_tr.${my.region2}.category2    : ${dummy_tr.region2.category2}
+emission.dummy_tr.${my.region2}.category3    : ${dummy_tr.region2.category3}
+#endif
+
+#if "${my.region3}" != "" :
+emission.dummy_tr.${my.region3}.categories   : ${dummy_tr.region3.categories}
+emission.dummy_tr.${my.region3}.category1    : ${dummy_tr.region3.category1}
+emission.dummy_tr.${my.region3}.category2    : ${dummy_tr.region3.category2}
+#endif
+

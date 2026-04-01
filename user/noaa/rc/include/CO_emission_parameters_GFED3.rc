@@ -1,0 +1,90 @@
+CO.NMVOC.production.choice  : 2
+NMVOC.TM5.profile.inputdir  : ${tm5.data.input.dir}/fluxes/CO/production/TM5
+CO.NMVOC.contains.CH4       : T
+
+CO.emission.class           : CO_Emissions
+CO.emission.inputdir        : ${tm5.data.input.dir}/fluxes/CO
+CO.emission.bb.version      : GFED3.1_hourly
+CO.emission.bb.time_factor  : None
+CO.emission.ant.version     : MACCity
+CO.emission.nat.version     : natural_ocean_nmvoc_correct
+CO.emission.rest.version    : EMISSION_rest_ANT_NAT_1x1.nc4
+CO.emission.total.version   : ALL-from-inventory-2010_1x1.nc4
+CO.emission.alanis.spih     : F
+CO.emission.alanis.emisspih : F
+CO.emission.alanis.version  : emissionheight_spih.mergedba.no_peat.nc
+
+! Construct the error in biomass burning separately, instead of as a fraction of the flux
+CO.biomass burning.sep_error    : T
+! Specify the biomass burning uncertainty as a1 * (interprior spread) + a2 * (average of priors)
+! CO.biomass.unc.factor.diff is a1, CO.biomass.unc.factor.avg is a2
+CO.biomass.unc.factor.diff      : 1.0
+CO.biomass.unc.factor.avg       : 0.5
+! Which routine to use from the class CO_Emissions to calculate the error in biomass burning?
+CO.biomass burning.err.routine  : BiomassBurning_error
+CO.biomass burning.err.routines : BiomassBurning_GFED, BiomassBurning_GFAS, BiomassBurning_FINN, BiomassBurning_GFED4
+
+CO.biomass burning.dailycycle   : T
+CO.dailycycle.prefix            : CO_dailyCycle_
+CO.dailycycle.type              : 1
+
+dry_deposition.store_vd     : T
+dry_deposition.store_vd.dir : ${my.run.dir}/DIFF
+dry_deposition.inputdir     : ${tm5.data.input.dir}/dry_dep_CO
+!my.tipp.dir                 : /home/krol/SVN/TM5/base/branches/var4d-pyshell/input/INPUT/TIPP
+tipp.bc.inputdir            : ${tm5.data.input.dir}/OH
+tipp.region.name            : glb100x100
+tipp.hybrid.name            : ml60
+
+! OH data
+!  OH_TM5 = 1
+!  OH_Bergamaschi = 2          # ${tipp.bc.inputdir}/k_CH4.hdf
+!  OH_Spivakovsky_Bruehl = 3
+! OH_MESSY = 4
+oh.choice                   : 3
+oh.scale                    : 0.92
+!oh.choice                   : 4
+!oh.scale                    : 2.0
+oh.inputdir                 : ${tm5.data.input.dir}/OH
+OH.MESSY.inputdir           : ${tm5.data.input.dir}/chemistry/MESSY
+OH.MESSY.outputdir          : ${my.run.dir}/OH/MESSY
+
+! Vertical distribution of biomass burning
+IS4FIRES.profile.inputdir       : ${CO.emission.inputdir}/IS4FIRES/profiles
+! profile_IS4FIRES_daynight = 1
+! profile_IS4FIRES_mean = 2
+! profile_Freitas = 10 (not yet implemented, no plan in the near future)
+CO.bb.injection.profile.choice  : 1
+
+fvert.inputdir                  : ${tm5.data.input.dir}/FVERT/
+! The following key should be deleted later, once the CO model is recompiled
+fvert.bb                        : emission_info_glb6x4.nc4
+fvert.nmvoc                     : fvert_nmvoc_2005.nc4
+fvert.total                     : FVERT_ALL-from-inventory-2010_1x1.nc4
+fvert.rest                      : FVERT_rest_ANT_NAT_1x1.nc4
+
+! CH4 fields
+ch4_daily.inputdir          : ${tm5.data.input.dir}/CH4_mmix_APOS/
+ch4_daily.prefix            : mmix_APOS_glb6x4_
+ch4.inputdir                : ${tm5.data.input.dir}/molefractions/Houweling/CH4
+! Choose the CH4 field to use, 1 being Sander's posterior field
+ch4.choice                  : 1
+! Where to store the coarsened CH4 fields?
+CH4.Houweling.storedir      : ${my.run.dir}/CH4/Houweling
+
+! GFED daily and hourly fluxes
+gfed.co.partitioning.folder : ${tm5.data.input.dir}/fluxes/CO/GFED/3.1/partitioning/CO
+
+! GFED4 keys
+GFED4.CO.dry_matter.file    : ${CO.emission.inputdir}/GFED4/GFED4_emissions_BETA_%Y.hdf5
+GFED4.CO.emission_factors   : ${CO.emission.inputdir}/GFED4/GFED4_Emission_Factors.txt
+
+! FINN keys
+FINN.CO.emission.file       : ${CO.emission.inputdir}/FINN/FINNv15_global_%Y_CO_0.5x0.5.nc
+FINN.CO.add.trash.emission  : T
+FINN.CO.trash_burning.file  : ${CO.emission.inputdir}/FINN/ALL_Emiss_04282014.nc
+
+! AKFED keys
+AKFED.CO.substitute         : F
+AKFED.CO.burned_area.file   : ${CO.emission.inputdir}/AKFED/%Y/AKFED_%Y_halfdegr.nc
+AKFED.CO.emission.factor    : 0.282222

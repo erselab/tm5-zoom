@@ -1,0 +1,127 @@
+!
+! Settings for SLURM job manager - for details and other options: "man sbatch" or "web documentation"
+!
+queue                       : sbatch
+queue.sbatch.job_modifier   : #SBATCH
+
+! (0) passed directly (ie "as is" at the command line)
+!------------------------------------------------------------------
+! (--share or -s for example to share node(s) with other jobs)
+! add here also the long options
+queue.sbatch.submit.options  :
+!queue.sbatch.submit.options  : --share
+
+! Note that this is added to the 'submit.options' key value from the pycasso-tm5-expert.rc
+
+! (2) Options set by end user (and processed by submit_tm5_tools.py script
+!----------------------------------------------
+
+! first, list of queue options (same for each step):
+queue.sbatch.options.default    :  J n t c A o e p mail-type mail-user open-mode
+! for 'run' and 'vpp', we might want to specify the node type, as a constraint (C)
+queue.sbatch.options.run        :  J n t c A o e p mail-type mail-user open-mode C
+queue.sbatch.options.vpp        :  J n t c A o e p mail-type mail-user open-mode C
+
+! job name:
+queue.sbatch.option.J :  ${job.name}
+
+! minimum number of node
+queue.sbatch.option.n   : ${par.ntask}
+
+! account
+queue.sbatch.option.A   : ncuuh232
+
+! default time, number of nodes, etc.
+queue.sbatch.option.t   : 0:15:00
+queue.sbatch.option.c   : 1
+
+! processor type
+queue.sbatch.option.C.run   : ${my.processor.type}
+queue.sbatch.option.C.vpp   : ${vpp.processor.type}
+
+! partition
+queue.sbatch.option.p   : normal
+
+! Thread-pinning
+!queue.sbatch.option.export      : KMP_AFFINITY=scatter
+
+! When to send email
+queue.sbatch.option.mail-type   : FAIL,TIME_LIMIT
+
+! Who to email
+queue.sbatch.option.mail-user   : ${my.email}
+
+! Whether to append to output/error files, or truncate them for a new job
+queue.sbatch.option.open-mode   : truncate
+
+! stdout/stderr
+!queue.sbatch.option.o  : <auto>
+!queue.sbatch.option.e  : <auto>
+
+! tasks per node
+!queue.sbatch.option.tpn :
+
+! ensure correct environment for init step
+queue.sbatch.option.t.init   : 2:00:00
+
+! ensure correct environment for done step
+queue.sbatch.option.c.done   : ${par.maxthreads}
+queue.sbatch.option.t.done   : 12:00:00
+
+! ensure correct environment for run step
+queue.sbatch.option.c.run    : ${par.nthread}
+queue.sbatch.option.t.run    : 24:00:00
+
+! run options specific to vpp
+queue.sbatch.option.J.vpp    : vpp-${job.name}
+queue.sbatch.option.t.vpp    : ${vpp.walltime}
+queue.sbatch.option.n.vpp    : ${vpp.nodes}
+queue.sbatch.option.c.vpp    : ${par.maxthreads}
+
+! list of node names. Can be simple: neuron224
+! or complicated: mynode[1-5,7,..]
+!queue.sbatch.option.w : ${slurm.nodename}
+
+!
+!queue.sbatch.option.s: F
+
+!   sbatch -p 48gbmem -N 1 -n 1 -J TM5 --share --ntasks-per-node=1 -w neuron204 BULL_run.slurm
+!   sbatch -p 48gbmem -N 1 -n 1 -J TM5 --share --ntasks-per-node=1 -w neuron204 BULL_run.slurm
+!   sbatch -p 48gbmem -N 1 -n 1 -J TM5 --share --ntasks-per-node=1 -w neuron204 BULL_run.slurm
+!   sbatch -p 96gbmem -N 1 -n 1 -J TM5 --share --ntasks-per-node=1 -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -N 1 -n 1 -J TM5 --share --ntasks-per-node=1 -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -N 1 -n 1 -J TM5 --share --ntasks-per-node=1 -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -N 1 -n 1 -J TM5 --share --ntasks-per-node=1 -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -N 1 -n 1 -J TM5 --share --ntasks-per-node=1 -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem --share --ntasks-per-node=1 -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -N 1 -n 2 -J TM5 --share --ntasks-per-node=1 -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -N 1 -n 2 -J TM5 --share --ntasks-per-node=1 -w neuron204 BULL_run.slurm
+!   sbatch -p 48gbmem -N 1 -n 2 -J TM5 --share --ntasks-per-node=1 -w neuron204 BULL_run.slurm
+!   sbatch -p 96gbmem -J TM5 -w neuron BULL_run.slurm
+!   sbatch -p 96gbmem -N 2 -n 24 -J TM5 --ntasks-per-node=12 -w neuron[224,225] BULL_run.slurm
+!   sbatch -p 96gbmem -N 1 -n 1 -J TM5 --ntasks-per-node=12 -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -N 1 -n 8 -J TM5 --ntasks-per-node=12 -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -N 1 -n 12 -J TM5 --ntasks-per-node=12 -w neuron225 BULL_run.slurm
+!   sbatch -p 96gbmem -N 1 -n 4 -J TM5 --ntasks-per-node=12 -w neuron225 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron225 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron225 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron224 BULL_run.slurm
+!   sbatch -p 48gbmem -w neuron202 BULL_run.slurm
+!   sbatch -p 48gbmem -w neuron202 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron225 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron224 BULL_run.slurm
+!   sbatch -p 48gbmem -w neuron202 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron[224,225] BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron[224,225] BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron224 BULL_run.slurm
+!   MPIMPIANALYSER_PROFILECOMM=1 srunsbatch -p 96gbmem -w neuron224 BULL_run.slurm
+!   sbatch -p 96gbmem -w neuron225 BULL_run.slurm
+!   man sbatch

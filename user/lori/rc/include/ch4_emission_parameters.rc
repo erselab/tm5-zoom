@@ -1,0 +1,61 @@
+coal.emission.class     : Schwietzke_coal
+geo.emission.class      : Schwietzke_geologic
+oilgas.emission.class   : Schwietzke_oilgas
+indus.emission.class    : Schwietzke_energy
+rice.emission.class     : Schwietzke_rice
+rum.emission.class      : Schwietzke_ruminant
+biof.emission.class     : Schwietzke_biofuel
+waste.emission.class    : Schwietzke_waste
+wetl.emission.class     : Schwietzke_wetland
+bburn.emission.class    : Schwietzke_biomass
+onat.emission.class     : Schwietzke_termite
+bgrnd.emission.class    : Schwietzke_bg
+
+#for comp in wetl geo onat oilgas coal waste rum rice bburn indus biof bgrnd :
+comp.topo_file                          : ${my.home}/input/gtopo30_025x025.nc
+!comp.emission.dailycycle                : F
+comp.total.routine                      : ReadEmis
+comp.total.source.resolution.temporal   : 86400
+#endfor
+
+schwietzke.ids.flux.folder          : ${tm5.data.input.dir}/fluxes/CH4/IDS/fluxes/v1
+schwietzke.ids.isotope.folder       : ${tm5.data.input.dir}/fluxes/CH4/IDS/isotope_signatures/v1
+
+schwietzke.ids.oilgas.pattern       : Oil_gas_scaled/Scaled_Qianlai/flux_ONG_oil_ref_transf_%Y.txt Other_energy_and_industry/flux_other_energy_and_industry_%Y.txt
+schwietzke.ids.oilgas.isotope       : isotopes_oil_gas.txt isotopes_other_energy_and_industry.txt
+
+schwietzke.ids.coal.pattern         : Coal/flux_coal_%Y.txt
+schwietzke.ids.coal.isotope         : isotopes_coal.txt
+
+schwietzke.ids.geologic.pattern     : Geologic_seeps/flux_geologic_seeps.txt
+schwietzke.ids.geologic.scale       : 1.0E3
+schwietzke.ids.geologic.isotope     : isotopes_geologic_seeps.txt
+
+schwietzke.ids.rice.pattern         : Rice_monthly/flux_rice_%Y_%m.txt
+schwietzke.ids.rice.scale           : 12.0
+schwietzke.ids.rice.isotope         : isotopes_rice.txt
+
+schwietzke.ids.biomass.pattern      : Biomass_burning/flux_GFED_%Y_%m.txt
+schwietzke.ids.biomass.scale        : 12.0
+schwietzke.ids.biomass.isotope      : isotopes_biomass_burning.txt
+
+schwietzke.ids.ruminant.pattern     : Ruminants/flux_ruminants_%Y.txt
+schwietzke.ids.ruminant.isotope     : isotopes_ruminants_wild_animals.txt
+
+schwietzke.ids.biofuel.pattern      : Solid_biofuels/flux_solid_biofuel_%Y.txt
+schwietzke.ids.biofuel.isotope      : isotopes_biomass_burning_biofuels.txt
+
+schwietzke.ids.termite.pattern      : Termites_wild_animals/flux_termites_constant.txt Termites_wild_animals/flux_wild_animals_constant.txt
+schwietzke.ids.termite.isotope      : isotopes_termites.txt isotopes_termites.txt
+
+schwietzke.ids.waste.pattern        : Waste_landfills/flux_waste_landfill_%Y.txt
+schwietzke.ids.waste.isotope        : isotopes_waste.txt
+
+schwietzke.ids.wetland.pattern      : Wetlands/Qianlai/flux_wetland_soil_sink_%Y%m.txt
+schwietzke.ids.wetland.scale        : 1.20E10
+schwietzke.ids.wetland.isotope      : isotopes_wetland.txt
+
+oh.scale                    : 0.92
+ch4loss.inputdir            : ${tm5.data.input.dir}/chemistry/CH4_loss_rate
+oh.inputdir                 : ${tm5.data.input.dir}/chemistry/OH
+spivakovsky.oh.file         : ${tm5.data.input.dir}/chemistry/OH/OH_troposphere-Spivakovsky-2000-${ECLEVS}-glb100x100.nc

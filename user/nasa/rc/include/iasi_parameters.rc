@@ -1,0 +1,11 @@
+CO.obs.sat.class                        : IASI
+CO.departures.sat.class                 : IASI
+
+output.satellite.split.period           : d
+!my.instrument.satellite                 : IASI
+output.satellite.meteo.CO               : T
+
+satellite.IASI.CO.error.inflation       : 1.0
+output.satellite.errors                 : 2d
+
+#include iasi_parameters_include.rc

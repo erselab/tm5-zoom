@@ -1,0 +1,204 @@
+! We always use OpenMP
+par.openmp          : True
+my.var4d            : False
+submit.auto         : False
+! number of job step in chain;
+! this is used to setup the next job in the chain,
+! thus initialize to zero:
+jobstep                       :   0
+
+! break run after n days : 'inf' (never), 'month', 10 (days), ..
+jobstep.length                :  inf
+
+! uesless keys that will be replaced by the submit script
+jobstep.timerange.start       :  xx
+jobstep.timerange.end         :  xx
+
+! which linear algebra library to use?
+my.linalg.lib       : mkl
+
+! ---------------------------------------------------------
+! model timestep
+! ---------------------------------------------------------
+#if "${my.region1}" == "glb100x100":
+ndyn                : 900
+#else
+ndyn                : 5400
+#endif
+
+! A lower ndyn will make the model run slower, but will result in fewer CFL violations. According to a
+! run on six threads, with ndyn = 5400, a run over six months (25 layers, ct_nam zoom) took
+! "Forward run from Tue Jan  1 00:00:00 2008 to Tue Jul  1 00:00:00 2008 took 0:34:34.289627 on 6 threads"
+! "Forward run from Tue Jan  1 00:00:00 2008 to Tue Jul  1 00:00:00 2008 took 0:43:43.161491 on 6 threads"
+! With ndyn = 3600, it took
+! "Forward run from Tue Jan  1 00:00:00 2008 to Tue Jul  1 00:00:00 2008 took 0:35:21.157204 on 6 threads"
+! So nothing noticeable. Reducing ndyn to 1800 got rid of almost all CFL violations, and resulted in
+! "Forward run from Tue Jan  1 00:00:00 2008 to Tue Jul  1 00:00:00 2008 took 0:33:56.448062 on 6 threads"
+! "Forward run from Tue Jan  1 00:00:00 2008 to Tue Jul  1 00:00:00 2008 took 0:54:56.745601 on 6 threads"
+! There is very little difference...
+
+! transport processes that are not changed from run to run
+output.after.step   : v      ! valid: xyzvcsd
+
+cfl.outputstep      :  ${ndyn}
+
+! Scaling of vertical diffusion and convection
+scale.convec        : 1.0
+scale.vdiff         : 1.0
+
+! Sander's horizontal diffusion
+hdiff               : F
+! Tuning parameter (this depends on resolution and meteo, so be careful)
+hdiff.dscale        : 0.2
+
+! compile with MPI (True|False) ?
+par.mpi             :  False
+
+#if ${par.mpi} :
+
+! number of MPI tasks:
+par.ntask           :  2
+
+#else
+
+! single 'task' for serial runs:
+par.ntask           :  1
+
+#endif
+
+! OpenMP related settings:
+#if ${par.openmp} :
+
+! threads per task:
+par.nthread         :  6
+par.maxthreads      : 12
+
+#else
+
+! single 'thread' for non-openmp runs:
+par.nthread         :  1
+
+#endif
+
+! processes
+! ---------------------------------------------------------
+
+! enable advection (T|F) ?
+proces.advection          : T
+
+!>>> now controlled via 'with_convection' and 'with_diffusion' macro's
+! enable convection ?
+!proces.convec             : T
+!<<<
+
+! Vertical diffusion:
+!  - By default, convection and diffusion are now solved seperatelly.
+!    To solve them together (old method), define 'with_convdiff' macro.
+!  - If diffusion is solved seperately, it could be limitted to a layer
+!    above which the fraction of the concentrations that is exchanged
+!    is less than 'eps_d' . Tipical choices for 'eps_d' :
+!      0.0      : all layers (old method)
+!      1.0e-4   : skip if less than a % of a % is exchanged
+!proces.diffusion.eps_d    :  0.0
+proces.diffusion.eps_d    :  1.0e-4
+
+! enable chemistry (T|F) ?
+proces.chemistry          : F
+
+! enable sources/sinks (T|F) ?
+proces.source             : T
+
+!my.tm5.define               : slopes with_zoom with_budgets without_wet_deposition without_photolysis without_dry_deposition with_${my.linalg.lib} without_chemistry
+! Substitute with the following line to enable budgets
+my.tm5.define               : slopes with_zoom without_wet_deposition without_photolysis without_dry_deposition with_${my.linalg.lib} without_chemistry
+my.df.define                : with_hdf4 with_netcdf4
+
+!#if ${my.runmode} == 1 :
+
+! * forward model run
+
+my.install.tasks              :  diffusion tmm.output
+my.output.types               :  ${my.model.output.types}
+my.store.tasks                :  ${my.output.types}
+my.store.condition            :  False
+
+!#elif ${my.runmode} == 2 :
+
+!my.install.tasks              :  diffusion
+!my.output.types               :  ${my.model.output.types}
+!my.store.tasks                :  ${my.output.types}
+!my.store.condition            :  False
+
+
+!#else
+
+!#error No settings specified for runmode : ${my.runmode}
+
+!#endif
+
+install.tasks                 :  ${my.install.tasks}
+!my.model.output.types         :  budget mass timing save
+my.model.output.types         :  mass save
+output.types                  :  ${my.output.types}
+
+input.user.scripts            :
+
+! print debug info (T|F) ?
+okdebug                       : F
+
+! ---------------------------------------------------------
+! Horizontal correlation
+! ---------------------------------------------------------
+var4d.horcor.min_eigval       : 0.00000001
+! The Bh-* matrices are diagonalized, and their eigenvalues
+! are cut off at this value instead of zero. Then the matrices
+! are reconstituted from their (clipped) eigenvalues and eigenvectors.
+
+! ---------------------------------------------------------
+! emissions
+! ---------------------------------------------------------
+var4d.optim_emis              : T
+var4d.optim_emis.type         : 1
+! 1=linear emissions
+! 2=exponential emissions
+! 3=e<e_apri: exponential emissions / e>e_apri: linear emissions
+
+! ---------------------------------------------------------
+! area mask
+! ---------------------------------------------------------
+
+! apply a factor to concentrations in a certain region ?
+mask.apply          :  F
+
+! specifiy domain (degrees) : west east south north
+! o core eur1x1
+!mask.region        :  -18.0  42.0  32.0  64.0
+! o NAME model: [-13.79,39.97] x [33.805,72.685]
+mask.region         :  -14.0 40.0 33.0 73.0
+
+! set concentrations are set to zero outside (complement!) of the specified region:
+mask.factor         :  0.0
+mask.complement     :  T
+
+! space seperated list with store tasks:
+store.tasks                   :
+
+! user scripts
+output.user.scripts           :
+
+! outputs
+! apply global budgets ?
+budget.global                 : False
+#include include/budget.rc
+
+! general model output?
+model.output                  :  F
+#include include/model_output.rc
+
+! save output?
+save.output                   :  T
+#include include/save_output.rc
+
+! timing
+#include include/timing.rc
+

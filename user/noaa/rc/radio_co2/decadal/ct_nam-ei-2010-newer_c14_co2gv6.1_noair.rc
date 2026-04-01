@@ -1,0 +1,118 @@
+! Change the following keys to read global 1x1 meteo, and optionally write them out
+!my.meteo.resol      : glb100x100
+my.meteo.resol      : coarsened
+!my.tmm.output       : T
+my.tmm.output       : F
+
+! common folders for this tree
+#include include/folders_${my.machine}.rc
+
+! common job characteristics
+#include include/jobs_radio_co2.rc
+
+! Some settings will be varied a lot across experiments, so I'm putting them here instead of in the included files
+emission.CO2_nat.error.proxy.factor : 0.5
+emission.CO2_ff.interprior.spread   : 1.0109
+
+! variables unique to this run
+my.project  : newer_obs_noair
+
+! What fluxes should we optimize?
+optim.co2_nat.flux          : 1
+optim.co2_ff.flux           : 1
+optim.c14.diseq.flux        : 1
+
+! base and projects
+my.source.dirs  : ${my.projects.basic}
+
+! outputs and adjoint inputs
+output.satellite                    : F
+adjoint.input.satellite             : F
+output.satellite.verbose            : F
+#include ${my.home}/rc/include/satellite_parameters.rc
+
+output.point                        : T
+adjoint.input.point                 : T
+output.point.verbose                : F
+!output.point.verbose.C_D14C         : T
+#include ${my.home}/rc/include/point_parameters_monthly.rc
+#include include/radio_co2_obs_parameters_2022.rc
+
+! Do not assimilate aircraft CO2 data
+CO2.obspack.aircraft-flask.unassim_sites       : aia:2 aoa:19 cob:1 con:42 iagos-caribic:457
+CO2.obspack.aircraft-insitu.unassim_sites      : above:1 acg:1 act:428 arcpac2008:114 arctas:428 brz:20 calnex2010:114 cob2003b:59 cob2004:59 cob:59 con:42 dc3:428 discover-aq:428 eco:1 gsfc:430 hip:59 iagos-caribic:457 intex-b:428 intex-na:428 korus-aq:428 man:1 orc:3 seac4rs:428 senex2013:114 songnex2015:114 start08:59 texaqs2006:114 tom:1 trace-p:428
+CO2.obspack.aircraft-pfp.unassim_sites         : aao:1 above:1 acg:1 act:1 alf:26 alf:433 bgi:1 bne:1 car:1 cma:1 cob:1 crv:1 dnd:1 esp:1 etl:1 ftl:1 fwi:1 haa:1 hfm:1 hil:1 inx:1 lef:1 mci:1 mrc:1 nha:1 oil:1 pan:433 pfa:1 rba-b:26 rba-b:433 rta:1 sam:1 san:1 san:26 san:433 sca:1 sgp:1 tab:26 tef:433 tgc:1 thd:1 ulb:1 wbi:1
+
+output.station.timeseries           : F
+output.station.verbose              : F
+output.station.comparison           : T
+#include ${my.home}/rc/include/station_parameters.rc
+output.totalcol                     : F
+#include ${my.home}/rc/include/totalcol_parameters.rc
+output.tccon                        : F
+#include ${my.home}/rc/include/tccon_station_parameters.rc
+output.mix                          : F
+output.mix.output.meteo             : F
+#include ${my.home}/rc/include/mix_output_parameters.rc
+output.flux1x1                      : F
+#include ${my.home}/rc/include/flux1x1_output_parameters.rc
+
+! tracer parameters that are not changed from run to run
+my.tracer           : CO2_nat,CO2_ff,C_D14C
+my.tracer.name      : radio_co2
+#include include/radio_co2_parameters-realdata.rc
+
+#include ${my.home}/rc/include/pyshell_emission.rc
+
+#include include/CO2_CT16_unopt_realdata.rc
+#include include/CD14C_emis_parameters_decadal.rc
+
+! optimizer, preconditioner and gradient test
+optimize.emission                       : T
+optimize.initialconcentration           : F
+optimize.parameter                      : F
+optimize.gradient.norm.reduction        : 1e6
+optimize.maximum.iterations             : 200
+optimize.fixed.iterations               : 40 ! convergence criterion = these many iterations, unless grad norm reduction reached
+optimize.alpha.start                    : 0.01 ! for the gradient test
+optimize.alpha.decrement                : 0.1
+optimize.alpha.minimum                  : 1e-16
+#include ${my.home}/rc/include/congrad.rc
+
+! postprocessing
+#include include/vpp_radio_co2.rc
+
+! machine-specific settings, some for compiling
+my.machine                  : orion
+my.build.configure.flags    : optim-fast
+!my.build.configure.flags    : debug
+#include include/machine.${my.machine}.rc
+#include ${my.home}/rc/include/tm5-expert.rc
+
+#include ${my.home}/rc/include/meteo-ei-nc.rc
+
+! model geometry, region definition and settings
+my.nlay             : 25
+LEVS                : tropo${my.nlay}
+my.zoom             : ct_nam
+#include ${my.home}/rc/include/zoom-${my.zoom}.rc
+
+! starting fields
+!  1  coldstart with initial fields set to 0
+!  2  coldstart with initial fields computed
+!       in sr trace1 in sources_sinks...
+!  3  coldstart with initial
+!       fields read from model output (save file)
+!  4  coldstart with initial
+!       fields read from model output stored
+!       in mixing ratio (no slopes).
+!  5  coldstart with initial
+!       fields read from an mmix output file
+!       in mixing ratio (no slopes, missing field set to zero)
+!
+
+istart              : 2
+start.2.iniconc_from_file  : T
+start.2.iniconcfile : /work2/noaa/co2/sbasu/tm5_inputs/starting_fields/radio_co2/ct_nam/ml137/tropo25a/molefrac_from_restart_20090701.nc
+
+#include include/iniconc_parameters_realdata.rc

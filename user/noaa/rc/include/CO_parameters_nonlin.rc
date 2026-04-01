@@ -1,0 +1,31 @@
+CO.region1.categories   : 1
+CO.region1.category1    : total           ;  33.3  ; 1000.0-e ; 0.50-e-daily+7 ; 1 ; def-def-0
+CO.region2.categories   : 3
+CO.region2.category1    : natural         ;  50.0  ; 1000.0-e ; 9.50-e-monthly ; 1 ; def-def-0
+CO.region2.category2    : biomass burning ; 250.0  ;  200.0-e ; 0.10-e-daily+3 ; 1 ; land
+CO.region2.category3    : anthropogenic   ;  10.0  ; 2000.0-e ; 9.50-e-monthly ; 0 ; land
+CO.region3.categories   : 3
+CO.region3.category1    : natural         ;  50.0  ; 1000.0-e ; 9.50-e-monthly ; 1 ; def-def-0
+CO.region3.category2    : biomass burning ; 250.0  ;  200.0-e ; 0.10-e-daily+3 ; 1 ; land
+CO.region3.category3    : anthropogenic   ;  10.0  ; 2000.0-e ; 9.50-e-monthly ; 0 ; land
+
+! Some categories should have non-negative emissions. Ideally, all of them should be positive, but the 'total'
+! and 'natural' categories are so far positive that there is no danger of them being negative.
+!var4d.CO.total.optim_emis.type              : 3
+var4d.CO.biomass burning.optim_emis.type    : 3
+!var4d.CO.natural.optim_emis.type            : 3
+
+emission.CO.${my.region1}.categories   : ${CO.region1.categories}
+emission.CO.${my.region1}.category1    : ${CO.region1.category1}
+
+emission.CO.${my.region2}.categories   : ${CO.region2.categories}
+emission.CO.${my.region2}.category1    : ${CO.region2.category1}
+emission.CO.${my.region2}.category2    : ${CO.region2.category2}
+emission.CO.${my.region2}.category3    : ${CO.region2.category3}
+
+emission.CO.${my.region3}.categories   : ${CO.region3.categories}
+emission.CO.${my.region3}.category1    : ${CO.region3.category1}
+emission.CO.${my.region3}.category2    : ${CO.region3.category2}
+emission.CO.${my.region3}.category3    : ${CO.region3.category3}
+
+my.postprocess.class    : Postprocess_CCGG_CO

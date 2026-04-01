@@ -1,0 +1,24 @@
+CO2.iniconc.class                   : Miller_CO2
+14CO2.iniconc.class                 : Miller_14CO2
+!iniconc.CO2.miller.input.filename   : ${tm5.data.input.dir}/starting_fields/Miller/restart_fields/TM5_restart_%Y%m%d_%H%M_
+iniconc.CO2.miller.input.filename   : ${tm5.data.input.dir}/starting_fields/Miller/new_production/TM5_restart_%Y%m%d_%H%M_
+iniconc.CO2.miller.CO2.bg.name      : bg
+iniconc.CO2.miller.CO2.tracers      : ff ocean bio fires
+iniconc.CO2.miller.14CO2.bg.name    : bg14
+iniconc.CO2.miller.14CO2.tracers    : c14proda odiseqa1 odiseqa2 odiseqa3 odiseqa4 \
+                                      odiseqa5 odiseqa6 odiseqa7 odiseqa8 tdiseq nuc
+! you could specify a scalar to multiply the individual tracer fields, needed for the 0.8 NPP fix,
+! by, e.g. tdiseq:0.8,nuc:1.2
+iniconc.CO2.miller.14CO2.scales     : tdiseq:0.8,c14proda:0.9
+
+! We actually need the individual CO2 tracer names, for adding the net flux terms to 14CO2
+iniconc.CO2.miller.CO2.bio.name     : bio
+iniconc.CO2.miller.CO2.fire.name    : fires
+iniconc.CO2.miller.CO2.oce.name     : ocean
+iniconc.CO2.miller.13CO2.bio.eps    : 15.0
+iniconc.CO2.miller.13CO2.oce.eps    : 2.0
+
+del13co2.timeseries                 : ${my.home}/input/mbl_del13co2.dat
+CO2_nat.iniconc.class               : Miller_CO2_nat
+CO2_ff.iniconc.class                : Miller_CO2_ff
+C_D14C.iniconc.class                : Miller_CD14C

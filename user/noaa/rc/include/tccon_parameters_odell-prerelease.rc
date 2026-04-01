@@ -1,0 +1,20 @@
+CO2.obs.sat.class                           : TCCON_Pre_release
+CO2.departures.sat.class                    : TCCON
+!my.postprocess.class                        : Postprocess_ObsPack
+
+CO2.optimize.sat.bias.parameter             : F
+
+TCCON.CO2.folder                            : ${tm5.data.input.dir}/observations/TCCON/Pre-release-OCO2ST-20151116/h5
+
+! 2 for instantaneous, 3 for symmetric
+TCCON.CO2.sampling.strategy                 : 3
+TCCON.CO2.assimilate                        : T
+
+output.satellite.meteo.CO2                  : T
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period               : m
+output.satellite.errors                     : neighbors
+output.satellite.interpolation              : 3

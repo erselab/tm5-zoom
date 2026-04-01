@@ -1,0 +1,113 @@
+OSSE.assim.sampling.strategy    : 3 ! symmetric
+OSSE.track.sampling.strategy    : 2 ! instantaneous
+
+CO2.obs.point.class             : AMDAR_OSSE_obs
+CO2.departures.point.class      : AMDAR_OSSE_assim
+
+my.postprocess.class            : Postprocess_AMDAR
+
+! Should we take modeled gradients into account?
+point.CO2.only.obs.error        : T
+
+! If we do not want to assimilate CO2 observations, what error should we assign them?
+CO2.point.unassimilate.mdm      : 1.0e+10 ! ppm
+
+AMDAR.track.dir                 : ${tm5.data.input.dir}/observations/AMDAR
+AMDAR.track.filename            : %Y/%m/%d/%Y%m%d_%H%M.nc
+AMDAR.dummy.mixing.ratio        : 0.0
+AMDAR.dummy.mixing.ratio.error  : 0.5
+AMDAR.track.sampling.strategy   : ${OSSE.assim.sampling.strategy}
+
+! rc keys for including CT2013 and ObsPack observations
+! CO2 observations assimilated in CT2013
+point.ct2013.flask.data.folder      : ${tm5.data.input.dir}/observations/CT2013
+point.ct2013.flask.input.file       : ${tm5.data.input.dir}/observations/CT2013/ct2013_obs_sorted.nc
+point.ct2013.sampling.strategy      : ${OSSE.assim.sampling.strategy}
+
+! Should we add NIES data? Which ones?
+CO2.add.nies.data                   : T
+
+nies.tower.data                     : T
+nies.aircraft.data                  : T
+! The NIES tower data over Russia
+nies.aircraft.data.folder           : ${tm5.data.input.dir}/observations/NIES/Sasakawa/aircraft/CO2/in-situ/AMES
+nies.tower.data.folder              : ${tm5.data.input.dir}/observations/NIES/Sasakawa/towers/CO2/AMES
+nies.insitu.sampling.strategy       : ${OSSE.assim.sampling.strategy}
+nies.insitu.sampling.error          : 1.5
+
+! Should we add Gatti's data over the Amazon?
+CO2.add.gatti.data                  : T
+
+! Should we assimilate them, or merely cosample?
+gatti.co2.assimilate                : T
+gatti.co2.data.folder               : ${tm5.data.input.dir}/observations/Gatti
+gatti.co2.profile.sites             : alf rba san tab
+gatti.co2.site_names                : ${gatti.co2.data.folder}/site.key
+gatti.co2.sampling.strategy         : ${OSSE.assim.sampling.strategy}
+! Start counting the site ID from this number
+gatti.co2.site_id.offset            : -200
+! The sampling errors should be according to altitude
+! The syntax is 'alt1,err1;alt2,err2,...', meaning that 0-alt1 has err1, alt1-alt2 has err2, etc.
+gatti.co2.sampling.error            : 1500.0,1.0;20000.0,0.5
+
+! Should we assimilate ObsPack data not in CT2013?
+CO2.add.obspack.data                : T
+
+CO2.obspack.root                    : ${tm5.data.input.dir}/observations/ObsPack/obspack_co2_1_PROTOTYPE_v1.0.4_2013-11-25
+CO2.obspack.data.dir                : ${CO2.obspack.root}/data/nc
+CO2.obspack.sampling.strategy       : ${OSSE.assim.sampling.strategy}
+CO2.obspack.site_id.offset          : -100
+CO2.obspack.categories              : aircraft-pfp aircraft-flask shipboard-flask
+! Which aircraft sites to assimilate? Not HIPPO, also not ULB, and certainly not CONTRAIL
+CO2.obspack.aircraft-pfp.sites      : pfa nha san sgp sca tgc rta dnd lef esp haa ftl bne oil wbi hil fwi bgi cma hfm car thd etl
+CO2.obspack.aircraft-flask.sites    : aia aoa orl
+CO2.obspack.shipboard-flask.sites   : drp poc
+
+! What are the errors to assign to individual measurements?
+CO2.obspack.aircraft-pfp.sampling.error       : 1.5
+CO2.obspack.aircraft-flask.sampling.error     : 1.5
+CO2.obspack.shipboard-flask.sampling.error    : 0.75
+
+! IAGOS tracks
+IAGOS.track.dir                 : ${tm5.data.input.dir}/observations/IAGOS
+IAGOS.track.filename            : iagos_%Y%m.txt
+IAGOS.dummy.mixing.ratio        : 0.0
+IAGOS.dummy.mixing.ratio.error  : 0.5
+IAGOS.track.sampling.strategy   : ${OSSE.assim.sampling.strategy}
+IAGOS.track.station.id          : -256
+
+! CONTRAIL CO2 data
+CONTRAIL.data.dir               : ${tm5.data.input.dir}/observations/CONTRAIL/Data 2014
+CONTRAIL.CO2.sampling.strategy  : ${OSSE.assim.sampling.strategy}
+CONTRAIL.CO2.station_id         : 2
+
+! HIPPO CO2 data
+HIPPO.CO2.data.folder           : ${tm5.data.input.dir}/observations/HIPPO
+HIPPO.CO2.sampling.strategy     : ${OSSE.assim.sampling.strategy}
+HIPPO.CO2.sampling.error        : 1.0
+HIPPO.CO2.station_id            : 3
+
+! The following keys pertain to creating observations for the OSSE from points sampled with "true" fluxes
+amdar.pseudoobs.input.file      : ${tm5.data.input.dir}/OSSE/AMDAR/truth/observations/AMDAR/point_input_%Y%m%d.nc4
+amdar.pseudoobs.only.wvss2      : T
+amdar.sampling.strategy         : ${OSSE.assim.sampling.strategy}
+amdar.pseudoobs.lowalt.error    : 2.0 ! ppm
+amdar.pseudoobs.midalt.error    : 1.0 ! ppm
+amdar.pseudoobs.highalt.error   : 0.5 ! ppm
+
+iagos.pseudoobs.input.file      : ${tm5.data.input.dir}/OSSE/AMDAR/truth/observations/IAGOS/point_input_%Y%m%d.nc4
+iagos.sampling.strategy         : ${OSSE.assim.sampling.strategy}
+iagos.pseudoobs.lowalt.error    : 2.0 ! ppm
+iagos.pseudoobs.midalt.error    : 1.0 ! ppm
+iagos.pseudoobs.highalt.error   : 0.5 ! ppm
+
+ct2013.pseudoobs.input.file     : ${tm5.data.input.dir}/OSSE/AMDAR/truth/observations/CT2013+aircrafts/point_input.nc4
+ct2013.sampling.strategy        : ${OSSE.assim.sampling.strategy}
+
+cont_hippo.pseudoobs.input.file : ${tm5.data.input.dir}/OSSE/AMDAR/truth/observations/CONTRAIL+HIPPO/point_input.nc4
+cont_hippo.sampling.strategy    : ${OSSE.assim.sampling.strategy}
+cont_hippo.hippo.station.id     : -384
+cont_hippo.contrail.station.id  : -385
+cont_hippo.hippo.lowalt.error   : 2.0 ! ppm
+cont_hippo.hippo.midalt.error   : 1.0 ! ppm
+cont_hippo.hippo.highalt.error  : 0.5 ! ppm

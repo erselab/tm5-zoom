@@ -1,0 +1,28 @@
+14CO2.categories    : 3
+
+14CO2.category1     : ocean disequilibrium ;   5.0  ; 3000.0-e ; 6.0-e-monthly ; 0 ; ocean
+14CO2.category2     : land disequilibrium  ;   5.0  ;  500.0-e ; 3.0-e-monthly ; 0 ; land
+14CO2.category3     : nuclear production   ;   5.0  ;  100.0-e ; 1.0-e-monthly ; 0 ; land
+
+emission.14CO2.${my.region1}.categories : ${14CO2.categories}
+emission.14CO2.${my.region1}.category1  : ${14CO2.category1}
+emission.14CO2.${my.region1}.category2  : ${14CO2.category2}
+emission.14CO2.${my.region1}.category3  : ${14CO2.category3}
+
+#if "${my.region2}" != "" :
+emission.14CO2.${my.region2}.categories : ${14CO2.categories}
+emission.14CO2.${my.region2}.category1  : ${14CO2.category1}
+emission.14CO2.${my.region2}.category2  : ${14CO2.category2}
+emission.14CO2.${my.region2}.category3  : ${14CO2.category3}
+#endif
+
+#if "${my.region3}" != "" :
+emission.14CO2.${my.region3}.categories : ${14CO2.categories}
+emission.14CO2.${my.region3}.category1  : ${14CO2.category1}
+emission.14CO2.${my.region3}.category2  : ${14CO2.category2}
+emission.14CO2.${my.region3}.category3  : ${14CO2.category3}
+#endif
+
+optimize.14CO2.precon.minimum.error             : 0.01
+optimize.14CO2.precon.minimum.depends.average   : T
+optimize.14CO2.precon.enforce.minimum.error     : T

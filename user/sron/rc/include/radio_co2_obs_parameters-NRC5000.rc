@@ -1,0 +1,93 @@
+CO2_nat.obs.point.class             : C12_OSSE_nat ! from Observations.py
+CO2_nat.departures.point.class      : CO2_nat_dep ! from PointObs.py
+
+CO2_ff.obs.point.class              : C12_OSSE_ff ! from Observations.py
+CO2_ff.departures.point.class       : CO2_ff_dep ! from PointObs.py
+
+C_D14C.obs.point.class              : D14C_OSSE
+C_D14C.departures.point.class       : CD14C_dep
+
+! Should we take modeled gradients into account?
+point.CO2_ff.only.obs.error         : T
+point.CO2_nat.only.obs.error        : T
+point.C_D14C.only.obs.error         : T
+
+! If we don't want to assimilate a particular tracer, what should be the error?
+CO2.point.unassimilate.mdm          : 1.0E10
+C_D14C.point.unassimilate.mdm       : 1.0E10
+
+! CCGG C14 data
+radiocarbon.c14.flask.sites         : ALT AZR BMW BRW CBA CHR DRP DSI ICE IZO KEY MHD MID MLO NWR SDZ SMO SPO SUM TAP UTA
+radiocarbon.c14.tower.sites         : ABT AMT BAO EGB INX LAC LEF LEW MBO MWO RBA SCT SGP WBI WGC WKT WSA \
+                                      EN1 EN2 EN3 EN4 EN5 EN6 EN7 FS1 FS2 FS3 FS4 FS5 FS6 \
+                                      OSI SND TRA PS1 PS2
+radiocarbon.c14.aircraft.sites      : CAR CMA DND ESP HIL LEF NHA PFA SCA SGP TGC
+radiocarbon.c14.sampling.strategy   : 3
+radiocarbon.c14.sampling.error      : 0.692 ! in ppm per mil, without the factor of 1000
+radiocarbon.c14.dummy.mixing        : 0.0
+! Sampling altitudes are in /projects/aircraft/plans/sample
+! altitudes below are in feet
+radiocarbon.c14.sampling.alts.CAR   : 14500 11500 7000
+radiocarbon.c14.sampling.alts.CMA   : 13000 7000 1000
+radiocarbon.c14.sampling.alts.DND   : 13000 7000 2000
+radiocarbon.c14.sampling.alts.ESP   : 13000 7000 1000
+radiocarbon.c14.sampling.alts.ETL   : 13000 8000 3000
+radiocarbon.c14.sampling.alts.HIL   : 14500 8200 2000
+radiocarbon.c14.sampling.alts.LEF   : 12500 7000 2000
+radiocarbon.c14.sampling.alts.NHA   : 13000 7000 1000
+radiocarbon.c14.sampling.alts.PFA   : 15000 8000 1000
+radiocarbon.c14.sampling.alts.SCA   : 15000 7000 1000
+radiocarbon.c14.sampling.alts.SGP   : 15000 7000 1000
+radiocarbon.c14.sampling.alts.TGC   : 15000 7000 1000
+
+radiocarbon.c12.aircraft.sites      : ALF CAR CMA DND ESP ETL HIL LEF NHA PFA RBO RTA SAN SCA SGP TAB TGC THD WBI
+radiocarbon.c12.aircraft.noflask    : ALF CAR CMA DND HIL NHA PFA RBO RTA SCA TAB TGC
+! continuous sites are NOAA towers (first row) + NIES towers (third row) + EC continuous sites (second row) + Future sites (fourth row)
+radiocarbon.c12.continuous.sites    : AMT BAO BRW CRV FEF HDP LEF LEW MAN MBO MLO NWR RBA SAN SCT SGP SMO SNP SPL SPO WBI WGC WKT \
+                                      ABT ALT BCK BLK BRA CBY CHL CPS EGB ESP EST ETL FMS FNE FSD HNP INU LLB TPD WSA \
+                                      AZV BRZ DEM IGR KRS NOY SVV VGN YAK \
+                                      EN1 EN2 EN3 EN4 EN5 EN6 FS1 FS2 FS3 FS4
+radiocarbon.c12.biweekly.sites      : ASC CBA GMI INX LAC MWO WSA
+radiocarbon.c12.sampling.strategy   : 3
+! altitudes below are in feet
+radiocarbon.c12.sampling.alts.ALF   : 14500 13000 11500 10000 9000 8000 7000 6000 5000 4000 3000 2000 1500 1000
+radiocarbon.c12.sampling.alts.CAR   : 26000 24000 22000 20000 18000 16000 14500 13000 11500 10000 8500 7000
+radiocarbon.c12.sampling.alts.CMA   : 25000 20000 17000 13000 10000 7000 5000 3000 1000
+radiocarbon.c12.sampling.alts.DND   : 25000 20000 17000 13000 11000 9000 7000 5000 3000 2000
+radiocarbon.c12.sampling.alts.ESP   : 18000 15500 13000 11000 9500 8000 6500 5000 3000 1000
+radiocarbon.c12.sampling.alts.ETL   : 23000 19000 16000 13000 10000 9000 8000 7000 6000 5000 4000 3000
+radiocarbon.c12.sampling.alts.HIL   : 25000 22900 20800 18700 16600 14500 12400 10300 8200 6100 4000 2000
+radiocarbon.c12.sampling.alts.LEF   : 12500 11500 10000 8500 7000 6000 5000 4000 3000 2000
+radiocarbon.c12.sampling.alts.NHA   : 25000 20000 17000 13000 10000 7000 5000 3000 1000
+radiocarbon.c12.sampling.alts.PFA   : 24000 21000 18000 15000 12000 10000 8000 6000 4500 3000 1500 1000
+radiocarbon.c12.sampling.alts.RBO   : 14500 13000 11500 10000 9000 8000 7000 6000 5000 4000 3000 2000 1500 1000
+radiocarbon.c12.sampling.alts.RTA   : 20000 18000 16000 14000 12000 10000 8500 6000 4500 3000 2000 1000
+radiocarbon.c12.sampling.alts.SAN   : 17500 16000 14500 13000 11500 10000 9000 8000 7000 6000 5000 4000 3000 2000 1500 1000
+radiocarbon.c12.sampling.alts.SCA   : 25000 22500 20000 17500 15000 13000 11000 9000 7000 5000 3000 1000
+radiocarbon.c12.sampling.alts.SGP   : 17500 15000 12000 10000 8000 7000 6000 5000 4000 3000 2000 1500
+radiocarbon.c12.sampling.alts.TAB   : 14500 13000 12000 10500 9000 8000 7000 6000 5000 4000 3000 2000 1000
+radiocarbon.c12.sampling.alts.TGC   : 25000 22500 20000 17500 15000 13000 11000 9000 7000 5000 3000 1000
+radiocarbon.c12.sampling.alts.THD   : 25000 22500 20000 17500 15000 13000 11000 9000 7000 5000 3000 1000
+radiocarbon.c12.sampling.alts.WBI   : 25000 22900 20800 18700 16600 14500 12400 10300 8200 6100 4000 2000
+
+radiocarbon.nighsample.sites        : HDP MBO MLO MWO PDM SNP SPL WLG CIB IZO LLN MEX MKN
+
+radiocarbon.c12.cruises             :  POC WPC
+radiocarbon.c12.cruise.POC.lats     :   30.00   25.00   20.00   15.00   10.00    5.00    0.00   -5.00  -10.00  -15.00  -20.00  -25.00  -30.00
+radiocarbon.c12.cruise.POC.lons     : -140.20 -143.73 -147.13 -150.43 -153.65 -156.78 -159.92 -163.08 -166.22 -169.43 -172.73 -176.12 -179.67
+radiocarbon.c12.cruise.WPC.lats     :  -30.45  -25.08  -20.00  -17.30  -15.00  -12.44   -9.79   -7.40   -4.79   -2.09   -0.02    2.82    5.12   7.30  10.11  12.74  15.24  17.68  25.10  30.10
+radiocarbon.c12.cruise.WPC.lons     :  167.88  165.28  162.91  161.16  159.71  158.09  156.44  154.97  153.70  152.38  151.20  149.57  148.22 147.00 146.07 145.40 144.41 143.32 139.54 136.92
+
+! The sampling errors for 12CO2 should be according to altitude
+! The syntax is 'alt1,err1;alt2,err2,...', meaning that 0-alt1 has err1, alt1-alt2 has err2, etc.
+radiocarbon.c12.airc.sampling.error : 1000.0,3.0;3000.0,1.0;20000.0,0.5
+radiocarbon.c12.background.sites    : ABP ALT AOC ASC ASK AZR BHD BME BMW BRW CBA CGO CHR CIB CPT CRZ DRP EIC \
+                                      GMI HBA ICE IZO KEY KUM KZM MEX MHD MID MLO NAT NMB NWR PAL PAO PCO POC \
+                                      PSA PTA RPB SEY SHM SMO SPO STM SUM SYO TDF TIK WPC ZEP
+radiocarbon.c12.background.error    : 1.0 ! ppm
+radiocarbon.c12.default.error       : 2.0 ! ppm
+radiocarbon.c12.dummy.mixing        : 0.0
+
+output.point.CO2_nat.minerror       : 0.1 ! ppm
+output.point.CO2_ff.minerror        : 0.1 ! ppm
+output.point.C_D14C.minerror        : 0.001 ! ppm

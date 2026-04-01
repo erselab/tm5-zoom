@@ -1,0 +1,11 @@
+my.optimizer.class                      : conGrad
+optimize.optimizedstate                 : optimized_state.nc4
+
+optimize.conGrad.exec                   : ${my.home}/base/optimizer/congrad/src/congrad.exe
+optimize.communication.file             : state_trajectory.nc4
+optimize.log                            : 4DVAR.log
+correlation.inputdir                    : ${tm5.data.input.dir}/correlation_matrices
+optimize.postprocess                    : T
+optimize.monitor.outputs                : T
+optimize.monitor.output.list            : point station.timeseries
+topo.database                           : ${my.home}/input/gtopo30_025x025.nc

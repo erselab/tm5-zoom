@@ -1,0 +1,91 @@
+C_D14C.emission.class               : CO2_radio
+
+C_D14C.emission.inputdir            : ${orion.common.project.dir}/input/co2c14/fluxes
+C_D14C.emission.biodis.file_pattern : ${C_D14C.emission.inputdir}/land_diseq/2021/casa_terdis14.1x1.%Y.nc
+C_D14C.emission.biodis.var_prefix   : casa_terdiseq2018
+C_D14C.emission.biodis.scale        : 0.8
+
+C_D14C.ocean disequilibrium.routine     : BasuOceDis
+C_D14C.land disequilibrium.routine      : bioDis
+C_D14C.nuclear production.routine       : nucFlux
+C_D14C.cosmogenic production.routine    : newCosmogenicProd
+C_D14C.atmospheric delta.routine        : createAtmosDel_JM
+
+C_D14C.emission.ocedis.file_pattern : ${C_D14C.emission.inputdir}/basu_ocean/ea/flux/%Y/%m/flux1x1_%Y%m%d.nc4
+C_D14C.emission.ocedis.tracer_num   : 0
+
+C_D14C.emission.nuclear.pattern     : ${C_D14C.emission.inputdir}/nuclear.1x1.2005.nc
+
+C_D14C.emission.cosmogenic.file     : ${C_D14C.emission.inputdir}/production_mol_2000_2015_2d.sav
+C_D14C.emission.cosmogenic.min_year : 2000
+! The production calculated from Masarik and Beer (2009) needs to be scaled by 1.6/2.02 to match the total number of
+! decays from the long-term oceanic carbon reservoir. In addition, it must be scaled by 0.855 to match the long term
+! trend at NWR. However, this is based off the old production_mol_2000_2012_2d.sav, which had a latitude interpolation
+! bug. I'm using the newer production_mol_2000_2015_2d.sav, which does not have that bug, but that also means that there
+! is not a single scalar that can take the new production numbers to the old production numbers. The production totals
+! in the new file, in mol 14C/year, are
+! 487.8059,  497.3370,  489.8902,  483.5829,  529.6411,  ...
+! while the production numbers to match John's forward model, which are likely to be published, are
+! 360.2004 ,  368.25878,  362.05661,  356.80434,  393.56251,  ...
+! The ratio between these and the totals of production_mol_2000_2015_2d.sav is 0.7475 with a standard deviation of
+! 0.0069. So we will scale production_mol_2000_2015_2d.sav by 0.7475.
+C_D14C.emission.cosmogenic.scale    : 0.7475
+! 0 below means spread in stratosphere according to a static definition (same layers everywhere),
+! 1 below means spread in stratosphere
+! 2 means spread 50% in the stratosphere, 50% in the troposphere
+!   For 1 and 2, the tropopause height is according to Lawrence et al (2002)
+D14C.cosmogenic.vertical.profile    : 2
+! Updating the cosmogenic production takes time and lags a few years behind real time, because different data
+! sources need to be combined. Therefore, we can decide to extend by a certain number of years, using the
+! average of all previous years. If not defined, the below is zero by default in the code.
+C_D14C.emission.cosmogenic.extend_years : 3
+
+atmospheric.D14C.timeseries.output  : ${input.dir}/atmospheric_Delta.nc
+cosmogenic.production.output        : ${input.dir}/cosmogenic_production.nc4
+
+atmospheric.D14C.timeseries.miller  : ${C_D14C.emission.inputdir}/20211116/c14data/c14_nh_1500_2019.txt
+fossil.D14C                         : -1.0 ! \Delta_fos
+
+! Apply additional constraints on emission totals
+emission.total.constraints              : 0
+
+! Apply heterogeneous scaling between flux and error for the terrestrial disequilibrium flux, the
+! idea being to give extra freedom to the boreal north. For this to work, 'sep_error' has to be
+! true as well, otherwise Precon does not know that the prior has to be read from a separate variable
+! in the emission file. The 'scale' below is the factor which multiplies the otherwise default error.
+C_D14C.land disequilibrium.scale_error                  : T
+C_D14C.land disequilibrium.sep_error                    : ${C_D14C.land disequilibrium.scale_error}
+
+emission.error.C_D14C.land disequilibrium.num_scales    : 3
+
+emission.error.C_D14C.land disequilibrium.01.maskfile   : ${vpp.data.dir}/ff_postagg_1x1.nc
+emission.error.C_D14C.land disequilibrium.01.region     : Europe
+emission.error.C_D14C.land disequilibrium.01.scale      : 2.0
+emission.error.C_D14C.land disequilibrium.01.varname    : mask
+emission.error.C_D14C.land disequilibrium.01.regionlist : REGION_NAMES
+
+emission.error.C_D14C.land disequilibrium.02.maskfile   : ${vpp.data.dir}/ff_postagg_1x1.nc
+emission.error.C_D14C.land disequilibrium.02.region     : North American Boreal
+emission.error.C_D14C.land disequilibrium.02.scale      : 3.0
+emission.error.C_D14C.land disequilibrium.02.varname    : mask
+emission.error.C_D14C.land disequilibrium.02.regionlist : REGION_NAMES
+
+emission.error.C_D14C.land disequilibrium.03.maskfile   : ${vpp.data.dir}/ff_postagg_1x1.nc
+emission.error.C_D14C.land disequilibrium.03.region     : Eurasia Boreal
+emission.error.C_D14C.land disequilibrium.03.scale      : 3.0
+emission.error.C_D14C.land disequilibrium.03.varname    : mask
+emission.error.C_D14C.land disequilibrium.03.regionlist : REGION_NAMES
+
+! Similarly, allow extra freedom to the Southern Ocean. The 'scale' below is the factor which
+! multiplies the otherwise default error.
+C_D14C.ocean disequilibrium.scale_error                  : T
+C_D14C.ocean disequilibrium.sep_error                    : ${C_D14C.ocean disequilibrium.scale_error}
+
+emission.error.C_D14C.ocean disequilibrium.num_scales    : 1
+
+emission.error.C_D14C.ocean disequilibrium.01.maskfile   : ${vpp.data.dir}/ff_postagg_1x1.nc
+emission.error.C_D14C.ocean disequilibrium.01.region     : Southern Ocean
+emission.error.C_D14C.ocean disequilibrium.01.scale      : 2.0
+emission.error.C_D14C.ocean disequilibrium.01.varname    : mask
+emission.error.C_D14C.ocean disequilibrium.01.regionlist : REGION_NAMES
+

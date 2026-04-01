@@ -1,0 +1,12 @@
+CO2.obs.sat.class                           : TCCON_ODell_filtered
+CO2.departures.sat.class                    : TCCON
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+output.satellite.meteo.CO2                  : T
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1.0E30
+
+#include include/tccon_odell_filtered_include.rc

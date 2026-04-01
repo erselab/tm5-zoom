@@ -1,0 +1,45 @@
+CH4.categories      : 3
+CH4.category1       : microbial     ; 360.0 ;  500.0-e ; 2.0-e-monthly ; 1 ; land
+CH4.category2       : fossil        ; 450.0 ;  700.0-e ; 6.0-e-monthly ; 1 ; land
+CH4.category3       : pyrogenic     ; 300.0 ;  300.0-e ; 1.0-e-monthly ; 1 ; land
+
+CD13C.categories    : 3
+CD13C.category1     : microbial     ;  25.0 ;  250.0-e ; 1.0-e-monthly ; 0 ; land
+CD13C.category2     : fossil        ;  25.0 ;  250.0-e ; 1.0-e-monthly ; 0 ; land
+CD13C.category3     : pyrogenic     ;  25.0 ;  250.0-e ; 1.0-e-monthly ; 0 ; land
+
+#for tracer in CH4 CD13C
+
+emission.tracer.${my.region1}.categories    : ${tracer.categories}
+#for cat in category1 category2 category3
+emission.tracer.${my.region1}.cat           : ${tracer.cat}
+#endfor 
+
+#if "${my.region2}" != "" :
+emission.tracer.${my.region2}.categories    : ${tracer.categories}
+#for cat in category1 category2 category3
+emission.tracer.${my.region2}.cat           : ${tracer.cat}
+#endfor 
+#endif
+
+#if "${my.region3}" != "" :
+emission.tracer.${my.region3}.categories    : ${tracer.categories}
+#for cat in category1 category2 category3
+emission.tracer.${my.region3}.cat           : ${tracer.cat}
+#endfor 
+#endif
+
+#endfor
+
+! Define the fractionation constants (OH, Cl, O1D, soil sink)
+! The KIE, defined as k12/k13, can be expressed as A x exp(B/T), where B is zero for all but the Cl reaction
+! To make it most general, we tabulate A and B here for each reaction
+! Atmospheric sinks from https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2000JD000120
+! Soil sink from https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/JD094iD15p18273
+ch4c13.loss.KIE.A   :   1.0039  1.0430   1.0130   1.02145
+ch4c13.loss.KIE.B   :   0.0000  6.4600   0.0000   0.00000
+!ch4c13.loss.KIE.A   :   1.0  1.0  1.0  1.0
+!ch4c13.loss.KIE.B   :   0.0  0.0  0.0  0.0
+
+! r_std for C13 work, from PDB
+r_std.c13h4.to.c12h4    : 0.0112372

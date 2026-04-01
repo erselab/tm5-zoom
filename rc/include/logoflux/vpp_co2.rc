@@ -1,0 +1,16 @@
+!vpp.home.dir        : ${my.home}/${my.proj.root}/vpp
+vpp.home.dir        : /home/sbasu/TM5/vpp
+vpp.data.dir        : ${vpp.home.dir}/data
+vpp.scratch.dir     : ${my.scratch}/vpp
+vpp.run.dir         : ${vpp.scratch.dir}/run
+vpp.output.dir      : ${vpp.scratch.dir}/output
+vpp.input.dir       : ${vpp.scratch.dir}/input ! this changes from inversion to inversion
+vpp.corr.dir        : ${vpp.scratch.dir}/data  ! this does not
+vpp.rc.file         : ${vpp.home.dir}/vpp_carbonsat_osse.rc
+vpp.skeleton.file   : ${vpp.home.dir}/vpp_carbonsat_skeleton.rc
+vpp.master.file     : ${vpp.home.dir}/vpp_master
+vpp.archive.dir     : ${archive.directory}/${my.tracer}/${my.zoom}/${ECLEVS}/${LEVS}/<Y1><m1><d1><H1>/<Y2><m2><d2><H2>/${my.project}
+vpp.spinup.time     : 3  ! months
+vpp.spindown.time   : 0  ! months
+vpp.granularity     : 12 ! months
+vpp.grid.granularity: 12 ! months

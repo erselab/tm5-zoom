@@ -1,0 +1,9 @@
+! relative to output.dir :
+save.output.subdir            :  save
+
+! store from which directory ?
+save.store.from               :  <output.dir>
+! name of tarfile to be crated:
+save.store.files              :  ${save.output.subdir}.tar
+! files to be included:
+save.store.tarfilter          :  ${save.output.subdir}

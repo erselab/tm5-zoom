@@ -1,0 +1,15 @@
+output.point.interpolation          : 3
+output.point.interpolate            : T
+output.point.errors                 : gradient
+output.point.sample.parent          : T
+!output.point.meteo                  : F
+output.point.dryair.mixratio        : F
+output.point.CO2.minerror           : 0.5   ! ppm
+output.point.CO.minerror            : 0.2   ! ppb
+output.point.14CO2.minerror         : 1.0e-12   ! ppm
+output.point.dummy_tr.minerror      : 1.0   ! ppb
+output.point.timewindow             : 2 ! hours
+output.point.input.dir              : ${input.dir}/point
+output.point.site_id.dict           : ${output.point.input.dir}/site_codes.dict
+output.point.split.period           : a
+US.std.atmos.filename               : ${my.home}/input/US_std_atm.txt

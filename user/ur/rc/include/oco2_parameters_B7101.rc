@@ -1,0 +1,67 @@
+CO2.obs.sat.class                           : OCO2_B7101
+CO2.departures.sat.class                    : OCO2_F2PY
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+CO2.OCO2.instrument.group                   : 1
+! No need to summarize OCO2 obs in aggregated_obs.nc4 because the daily summary files will do that
+output.satellite.summarize.instr.excl       : 1
+OCO2.daily.file.prefix                      : TM5-4DVAR.vCy3-1.2.histo_inputs.
+
+CO2.optimize.sat.bias.parameter             : F
+
+satellite.OCO2.ACOS.CO2.data.folder         : ${tm5.data.input.dir}/observations/satellite/OCO-2/ACOS/B7101A_r01
+satellite.OCO2.ACOS.CO2.inputfile.pattern   : oco2_LtCO2_*_B7101Ar_*.nc4
+
+! sampling strategy
+! 2 for instantaneous, 3 for symmetric
+satellite.OCO2.ACOS.CO2.sampling.strategy   : 3
+
+satellite.OCO2.ACOS.CO2.varname             : xco2
+
+output.satellite.meteo.CO2                  : F
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+! If we're using warn levels, the keys below define the highest warn level accepted for each sounding type
+! Setting them all to 19 is a quick way to ingest all data and bypass the quality flag. Or, if we want to
+! completely reject a sounding type (such as ocean nadir), we can set its threshold to -1. If we've set the
+! flag oco2.accept.all.soundings in the main file, all the thresholds should be set to 19.
+#if "${oco2.accept.all.soundings}" == "T"
+satellite.OCO2.ACOS.glint.land.warn_thres   : 19
+satellite.OCO2.ACOS.glint.ocean.warn_thres  : 19
+satellite.OCO2.ACOS.nadir.land.warn_thres   : 19
+satellite.OCO2.ACOS.nadir.ocean.warn_thres  : 19
+satellite.OCO2.ACOS.target.warn_thres       : 19
+satellite.OCO2.ACOS.transition.warn_thres   : 19
+#endif
+
+! If we want to inflate the XCO2 errors according to the presence and absence of nearest neighbors, what are the extents
+! of the bins in space and time? Time in seconds, distance in km. For these to matter, set satellite.OCO2.ACOS.CO2.error.inflate
+! to true somewhere (preferably in the top level rc file).
+satellite.OCO2.ACOS.CO2.error.binning.time  : 1800
+satellite.OCO2.ACOS.CO2.binning.length      : 100
+
+! In the B7101 release, soundings from a given day are spread across two lite files, because the lite files were produced
+! by clumping multiple orbits, and some orbits span two different UTC dates.
+satellite.OCO2.ACOS.next_day_hack           : T
+
+! Check the following variables for invalid values, because they must be valid
+satellite.OCO2.ACOS.check.valid_vars        : latitude longitude Xco2 Xco2_err pres_levels surf_pres avg_kernel co2_apri
+
+! Auxiliary variables to read for diagnostic purposes
+!satellite.OCO2.ACOS.auxiliary.variables     : solar_zenith_angle xco2_apriori \
+!                                              Retrieval/dp Retrieval/xco2_raw Sounding/land_fraction Sounding/airmass \
+!                                              Sounding/footprint Retrieval/logDWS Retrieval/co2_grad_del Retrieval/aod_total \
+!                                              Retrieval/surface_type Sounding/operation_mode Sounding/altitude Retrieval/albedo_1 \
+!                                              Retrieval/albedo_2 Retrieval/albedo_3 sounding_id warn_level xco2_quality_flag \
+!                                              Sounding/orbit Sounding/path
+satellite.OCO2.ACOS.auxiliary.variables     : xco2_apriori Retrieval/xco2_raw Retrieval/surface_type Sounding/operation_mode \
+                                              sounding_id warn_level xco2_quality_flag
+
+! Variables to be copied to the aggregated_obs files from the input files
+satellite.OCO2.ACOS.agg_file.aux_vars       : operation_mode surface_type warn_level xco2_quality_flag sounding_id
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3

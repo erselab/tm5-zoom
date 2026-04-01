@@ -1,0 +1,30 @@
+! Since the multitracer VPP requires a different code, the line below points to
+! base/branches/var4d-mt/vpp
+vpp.home.dir        : ${my.home}/${my.tm5.base}/mpivpp
+vpp.data.dir        : ${vpp.home.dir}/data
+vpp.scratch.dir     : ${my.scratch}/vpp
+vpp.run.dir         : ${vpp.scratch.dir}/run
+vpp.corr.dir        : ${vpp.scratch.dir}/data
+vpp.output.dir      : ${vpp.scratch.dir}/output
+vpp.input.dir       : ${vpp.scratch.dir}/input
+vpp.rc.file         : ${vpp.home.dir}/rc/vpp_co.rc
+vpp.skeleton.file   : ${vpp.home.dir}/rc/vpp_co_skeleton.rc
+vpp.archive.dir     : ${archive.directory}/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/<Y1><m1><d1><H1>/<Y2><m2><d2><H2>/${my.project}
+vpp.agg.zoom.reg    : F
+vpp.job.template    : ${vpp.home.dir}/vpp_master.jb
+
+! Define the times over which to aggregate
+! Times can be specified as 'N years, M months, P days, Q hours' etc.
+CO.vpp.time.sections       : 3
+
+CO.vpp.spinup.time.01      : 0 days
+CO.vpp.spindown.time.01    : 0 days
+CO.vpp.granularity.01      : 7 days
+
+CO.vpp.spinup.time.02      : 0 days
+CO.vpp.spindown.time.02    : 0 days
+CO.vpp.granularity.02      : 1 months
+
+CO.vpp.spinup.time.03      : 0 days
+CO.vpp.spindown.time.03    : 0 days
+CO.vpp.granularity.03      : 12 months

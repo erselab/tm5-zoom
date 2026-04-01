@@ -1,0 +1,84 @@
+CO2_nat.obs.point.class             : ObsPack_CO2_nat ! from Observations.py
+CO2_nat.departures.point.class      : CO2_nat_dep ! from PointObs.py
+
+CO2_ff.obs.point.class              : ObsPack_CO2_ff ! from Observations.py
+CO2_ff.departures.point.class       : CO2_ff_dep ! from PointObs.py
+
+C_D14C.obs.point.class              : D14C_multi_lab
+C_D14C.departures.point.class       : CD14C_dep
+
+! Should we take modeled gradients into account?
+point.CO2_ff.only.obs.error         : F
+point.CO2_nat.only.obs.error        : F
+point.C_D14C.only.obs.error         : F
+
+! If we don't want to assimilate a particular tracer, what should be the error?
+CO2.point.unassimilate.mdm          : 1.0E30
+C_D14C.point.unassimilate.mdm       : 1.0E30
+
+#include co2_gv3.2_selection.rc
+
+! Should we add NIES data? Which ones?
+CO2.add.nies.data                   : F
+
+! Should we add Luciana Gatti's data over the Amazon?
+CO2.add.gatti.data                  : F
+
+! CCGG C14 data
+co2c14.ccgg.surface_file            : ${orion.common.project.dir}/input/co2c14/observations/point/gmd/ccg_surface-2009_2016.txt
+co2c14.ccgg.aircraft_file           : ${orion.common.project.dir}/input/co2c14/observations/point/gmd/ccg_aircraft-2009_2016.txt
+co2c14.ccgg.precision               : 1.8 ! per mil
+!C_D14C.ccgg.flask.sampling.error    : 0.692 ! in ppm per mil, without the factor of 1000
+co2c14.ccgg.flask.sampling.strategy : 3
+
+! Usually ccg_surface sites will be type 'FM', and ccg_aircraft sites will be type 'AR'. However, some ccg_surface sites
+! can be other types, such as DRP, which should be type 'SH'
+co2c14.ccgg.ccg_surface.type.drp    : SH
+co2c14.ccgg.ccg_surface.type.poc    : SH
+co2c14.ccgg.ccg_surface.type.wpc    : SH
+
+! If a C14 site has no CO2 data, that site needs to be given a name
+co2c14.c14only.site_name.hip        : HIPPO
+co2c14.c14only.site_name.hfm        : Harvard Forest, Massachussetts
+
+output.point.CO2_nat.minerror       : 0.01 ! ppm
+output.point.CO2_ff.minerror        : 0.01 ! ppm
+output.point.C_D14C.minerror        : 0.0001 ! ppm
+output.point.CO2.minerror           : 0.01 ! ppm
+
+! Model error based on neighbors
+output.point.errors.CO2             : 2
+output.point.errors.CO2_nat         : 2
+output.point.errors.CO2_ff          : 2
+output.point.errors.C_D14C          : 2
+
+! Some data selection
+! Do not assimilate HIPPO data
+co2c14.ccg_aircraft.exclude.sites   : hip
+
+! Only tower 1 of INX
+co2c14.ccg_surface.inx.lat_min      : 39.57
+co2c14.ccg_surface.inx.lat_max      : 39.59
+co2c14.ccg_surface.inx.lon_min      : -86.4208
+co2c14.ccg_surface.inx.lon_max      : -86.4206
+! Only high altitude at CRV
+co2c14.ccg_aircraft.crv.alt_min     : 4000.0
+
+! UCI C14 data from Barrow
+point.C_D14C.add.UCI.barrow         : T
+ccgg.co2.brw.hourlyavg.output       : ${orion.common.project.dir}/input/co2c14/observations/point/uci/brw_insitu_co2_hourly.txt
+uci.14co2.brw.xiaomei.data          : ${orion.common.project.dir}/input/co2c14/observations/point/uci/brw_co2c14_uci_cleaned.csv
+
+! Heidelberg C14 data
+C_D14C.add.heidelberg.data          : T
+heidelberg.14co2.sites              : cgo jfj ssl
+heidelberg.co2c14.precision         : 1.8 ! per mil
+
+#for site in cgo jfj ssl :
+heidelberg.14co2.site.data          : ${orion.common.project.dir}/input/co2c14/observations/point/heidelberg/site_c14.csv
+ccgg.co2.site.monthly               : ${orion.common.project.dir}/input/co2c14/observations/point/heidelberg/site_insitu_co2_monthly.txt
+#endfor
+
+heidelberg.site.match.cgo           : FM
+heidelberg.site.match.jfj           : CM
+heidelberg.site.match.ssl           : CM

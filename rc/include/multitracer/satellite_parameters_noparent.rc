@@ -1,0 +1,8 @@
+output.satellite.output.directory : ${input.dir}/satellite
+output.satellite.ipfile.prefix    : inputfile_
+! Arjo says to turn the following key off, but then my gradient test fails...
+output.satellite.sample.parent    : F
+output.satellite.interpolate      : T
+output.satellite.errors           : neighbors
+output.satellite.dryair.mixratio  : F
+output.satellite.split.period     : d

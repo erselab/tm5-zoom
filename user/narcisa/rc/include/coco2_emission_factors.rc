@@ -1,0 +1,8 @@
+! Store and use emission factors for category 'fire', to convert from CO to CO2 emis?
+emissionfactor.ratio.use: T
+emissionfactor.ratio.category: biomass burning
+! emissionfactor.ratio.${my.region1}:	T
+! emissionfactor.ratio.${my.region3}:	T
+emissionfactor.ratio.tracer_from:	CO
+emissionfactor.ratio.tracer_to:		CO2
+

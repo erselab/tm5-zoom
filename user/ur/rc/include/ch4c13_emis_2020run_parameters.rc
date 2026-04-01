@@ -1,0 +1,40 @@
+CH4.emission.class      : CH4_tot_climatology
+CD13C.emission.class    : CH4_C13_climatology
+
+climatological.emis.source.folder	: ${my.run.dir}/inversion-full
+climatological.emis.input.folder	: ${climatological.emis.source.folder}/input
+climatological.emis.output.folder	: ${climatological.emis.source.folder}/output/1997010100-2017010100
+climatological.emis.average.years	: 2012 2016
+
+#for tracer in CH4 CD13C
+tracer.topo_file                        : ${my.home}/input/gtopo30_025x025.nc
+#for cat in microbial fossil pyrogenic
+tracer.cat.routine                      : ReadEmis_cat
+tracer.cat.source.resolution.temporal   : 86400
+#endfor
+#endfor
+
+ch4.soil_sink.type                  : qianlai
+ch4.soil_sink.min_year              : 1984
+ch4.soil_sink.max_year              : 2021
+ch4.soil_sink.rate_constant         : 0.0002
+
+!ch4.soil_sink.pattern               : ${schwietzke.ids.flux.folder}/Soil_sink/flux_soil_sink_%Y_%m.txt
+!schwietzke.ids.flux.folder          : ${tm5.data.input.dir}/fluxes/CH4/IDS/v6/${ch4.flux.scenario}/Fluxes
+!schwietzke.ids.isotope.folder       : ${tm5.data.input.dir}/fluxes/CH4/IDS/v6/Isotopes_${ch4.flux.scenario}
+
+ch4loss.inputdir            : ${tm5.data.input.dir}/chemistry/CH4_loss_rate
+oh.inputdir                 : ${tm5.data.input.dir}/chemistry/OH
+spivakovsky.oh.file         : ${tm5.data.input.dir}/chemistry/OH/OH_troposphere-Spivakovsky-2000-${ECLEVS}-glb100x100.nc
+cl.inputdir                 : ${tm5.data.input.dir}/chemistry/Cl
+oh.gph.inputdir             : ${tm5.data.input.dir}/chemistry/OH/gph
+trop.cl.filename            : ${tm5.data.input.dir}/chemistry/Cl/fin2_glo304_t042_2008_cl.nc
+tropospheric.chlorine.sink  : hossaini
+
+#if "${cl.trop.sink.apply}" == "T" :
+oh.scale            : 0.901
+#elif "${cl.trop.sink.apply}" == "F" :
+oh.scale            : 0.9255
+#else
+#error "ch4c13_emission_parameters.rc :: ${cl.trop.sink.apply} must be either T or F"
+#endif

@@ -1,0 +1,11 @@
+my.optimizer.class                      : m1qn3
+optimize.optimizedstate                 : optimized_state.nc4
+
+optimize.m1qn3.exec                     : ${my.home}/base/optimizer/m1qn3/src/m1qn3.exe
+optimize.communication.file             : state_trajectory.nc4
+optimize.log                            : 4DVAR.log
+correlation.inputdir                    : ${tm5.data.input.dir}/correlation_matrices
+optimize.postprocess                    : T
+optimize.monitor.outputs                : T
+optimize.monitor.output.list            : satellite
+topo.database                           : ${my.home}/input/gtopo30_025x025.nc

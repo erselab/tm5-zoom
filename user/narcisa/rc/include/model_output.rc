@@ -1,0 +1,8 @@
+! subdirectory of output directory:
+model.output.subdir           :  model
+! store from which directory ?
+model.store.from              :  <output.dir>
+! name of tarfile to be crated:
+model.store.files             :  ${model.output.subdir}.tar
+! files to be included:
+model.store.tarfilter         :  ${model.output.subdir}

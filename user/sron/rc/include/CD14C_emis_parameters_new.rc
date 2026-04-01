@@ -1,0 +1,27 @@
+C_D14C.emission.class                : CO2_radio
+
+C_D14C.emission.inputdir             : ${tm5.data.input.dir}/fluxes/14CO2
+C_D14C.emission.biodis.pattern       : casa_terdis14.1x1.%Y.nc
+C_D14C.emission.biodis.scale         : 0.8
+C_D14C.emission.nuclear.pattern      : nuclear.1x1.2005.nc
+! Which routine to use to read the ocean disequilibrium?
+C_D14C.ocedis.prod.routine           : newOceDis
+C_D14C.emission.ocedis.pattern       : high frequency ocean/oce_only_flux1x1_%Y%m.nc
+! Which routine to use to parse the cosmogenic production?
+C_D14C.cosmogenic.prod.routine       : newCosmogenicProd
+C_D14C.emission.cosmogenic.file      : ${C_D14C.emission.inputdir}/production_mol_2000_2012_2d.sav
+C_D14C.emission.cosmogenic.scale     : 0.9
+
+! John says that to get the trend right, we should further scale down the cosmogenic production by 1.6/2.02
+
+! This is the latest production according to John Miller
+C_D14C.emission.distribution.choice  : 3 ! 3 => only in stratosphere, 2 => exponential profile decaying to the ground, 1 => uniform
+
+C_D14C.emission.dailycycle           : F
+
+atmospheric.D14C.timeseries.input    : ${my.home}/input/NWR_timeseries.nc
+atmospheric.D14C.timeseries.output   : ${input.dir}/atmospheric_Delta.nc
+cosmogenic.production.output         : ${input.dir}/cosmogenic_production.nc4
+
+atmospheric.D14C.timeseries.miller   : ${my.home}/input/nwr.co2c14.even_trend.txt
+fossil.D14C                          : -1.0 ! \Delta_fos

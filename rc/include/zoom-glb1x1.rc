@@ -1,0 +1,20 @@
+#include ${my.home}/rc/include/tm5_regions.rc
+
+! basic (coarsest) resolution in degrees for x and y (dz default 1.0)' )
+region.dx                   : 1.0
+region.dy                   : 1.0
+region.dz                   : 1.0
+
+regions                     : glb100x100
+my.reglist                  : ${regions}
+region.glb300x200.parent    : globe
+
+! for some reason, even for global zoom, we're supposed to supply three region names
+my.region1                  :  glb100x100
+my.region2                  :
+my.region3                  :
+my.region1s                 :  glb1x1
+my.region2s                 :
+my.region3s                 :
+
+! global 1x1 is defined in tm5_regions.rc

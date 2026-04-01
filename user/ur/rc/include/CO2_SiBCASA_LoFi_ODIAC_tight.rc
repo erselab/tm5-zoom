@@ -1,0 +1,40 @@
+CO2.emission.class                  : CO2_Emissions
+
+CO2.oceanic flux.routine            : LoFi_ocean
+CO2.terrestrial flux.routine        : readBioFireFlux
+CO2.fossil fuel.routine             : readFossil_regridded_ODIAC
+CO2.biosphere flux.routine          : readBioFlux_SiBCASA
+CO2.fire flux.routine               : readFireFlux_GFED4
+CO2.terrestrial flux.error.routine  : readGrossFlux_SibCASA
+
+! Keys for reading LoFi ocean fluxes
+emission.CO2.ocean.flux.pattern             : ${tm5.data.input.dir}/fluxes/CO2/LoFi/ocean_v16r1c.x576_y361.daily.%Y.nc
+CO2.oceanic flux.source.resolution.temporal : 86400
+
+! Keys for reading in SiB CASA GFED4 fluxes
+emission.CO2_nat.sibcasa.dir                    : ${tm5.data.input.dir}/fluxes/CO2/gfed4_daily_sibcasa_3hr
+CO2.terrestrial flux.source.resolution.temporal : 10800
+! The following key can be 'resp' or 'GPP' for CASA GFED 3.1, 'resp' or 'gpp' for Sib-CASA GFED 4
+emission.CO2_nat.error.proxy        : resp
+! The next value has been engineered to give an uncertainty of 0.6 PgC/yr on the global land flux between 2015 and 2018 (inclusive)
+! emission.CO2_nat.error.proxy.factor : 0.28745314365902574
+emission.CO2_nat.error.proxy.factor : 0.5
+! Now use a key to tell Precon to use this error instead of the factor * flux
+CO2.terrestrial flux.sep_error      : T
+
+! Keys for reading in ODIAC fossil fuel
+emission.CO2.regridded.odiac.patt           : ${tm5.data.input.dir}/fluxes/CO2/ODIAC/2018/distrib/%Y/%m/fossil_fuel_1x1_%Y%m%d.nc
+CO2.fossil fuel.source.resolution.temporal  : 3600
+
+! Ray Nassar's hourly scaling
+CO2_ff.daily.scaling.factor         : ${tm5.data.input.dir}/fluxes/CO2/diurnal_scale_factors.nc
+CO2_ff.weekly.scaling.factor        : ${tm5.data.input.dir}/fluxes/CO2/weekly_factors_scale_China.nc
+CO2_ff.emission.weeklycycle         : F
+CO2_ff.fossil fuel.dailycycle       : F
+
+! For the pure CO2 tracer
+CO2.terrestrial flux.dailycycle     : T
+CO2.oceanic flux.dailycycle         : T
+CO2.fossil fuel.dailycycle          : T
+CO2.dailycycle.prefix               : CO2_dailyCycle_
+CO2.dailycycle.type                 : 1

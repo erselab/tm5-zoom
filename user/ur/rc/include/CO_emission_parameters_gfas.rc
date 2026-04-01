@@ -1,0 +1,67 @@
+CO.emission.class           : CO_Emissions
+CO.emission.inputdir        : ${tm5.data.input.dir}/fluxes/CO
+CO.emission.bb.version      : GFAS1.0
+CO.emission.bb.time_factor  : None
+CO.emission.ant.version     : EDGAR4
+CO.emission.nat.version     : natural_ocean_nmvoc_correct
+CO.emission.rest.version    : EMISSION_rest_ANT_NAT_1x1.nc4
+CO.emission.total.version   : ALL-from-inventory-2010_1x1.nc4
+CO.emission.alanis.spih     : F
+CO.emission.alanis.emisspih : F
+CO.emission.alanis.version  : emissionheight_spih.mergedba.no_peat.nc
+CO.biomass.unc.factor.diff  : 1.0
+CO.biomass.unc.factor.avg   : 1.0
+
+!CO.emission.dailycycle      : F
+
+dry_deposition.store_vd     : T
+dry_deposition.store_vd.dir : ${my.run.dir}/DIFF
+dry_deposition.inputdir     : ${tm5.data.input.dir}/dry_dep_CO
+!my.tipp.dir                 : /home/krol/SVN/TM5/base/branches/var4d-pyshell/input/INPUT/TIPP
+tipp.bc.inputdir            : ${tm5.data.input.dir}/OH
+tipp.region.name            : glb100x100
+tipp.hybrid.name            : ml60
+
+! OH data
+!  OH_TM5 = 1
+!  OH_Bergamaschi = 2          # ${tipp.bc.inputdir}/k_CH4.hdf
+!  OH_Spivakovsky_Bruehl = 3
+! OH_MESSY = 4
+oh.choice                   : 3
+oh.scale                    : 0.92
+!oh.choice                   : 4
+!oh.scale                    : 2.0
+oh.inputdir                 : ${tm5.data.input.dir}/OH
+OH.MESSY.inputdir           : ${tm5.data.input.dir}/chemistry/MESSY
+OH.MESSY.outputdir          : ${my.run.dir}/OH/MESSY
+
+! Vertical distribution of biomass burning
+IS4FIRES.profile.inputdir       : ${CO.emission.inputdir}/IS4FIRES/profiles
+! profile_IS4FIRES_daynight = 1
+! profile_IS4FIRES_mean = 2
+! profile_Freitas = 10 (not yet implemented, no plan in the near future)
+CO.bb.injection.profile.choice  : 2
+
+fvert.inputdir                  : ${tm5.data.input.dir}/FVERT/
+! The following key should be deleted later, once the CO model is recompiled
+fvert.bb                        : emission_info_glb6x4.nc4
+fvert.nmvoc                     : fvert_nmvoc_2005.nc4
+fvert.total                     : FVERT_ALL-from-inventory-2010_1x1.nc4
+fvert.rest                      : FVERT_rest_ANT_NAT_1x1.nc4
+
+! CH4 fields
+ch4_daily.inputdir          : ${tm5.data.input.dir}/CH4_mmix_APOS/
+ch4_daily.prefix            : mmix_APOS_glb6x4_
+ch4.inputdir                : ${tm5.data.input.dir}/molefractions/Houweling/CH4
+! Choose the CH4 field to use, 1 being Sander's posterior field
+ch4.choice                  : 1
+! Where to store the coarsened CH4 fields?
+CH4.Houweling.storedir      : ${my.run.dir}/CH4/Houweling
+
+! GFED daily and hourly fluxes
+gfed.co.partitioning.folder : ${tm5.data.input.dir}/fluxes/CO/GFED/3.1/partitioning/CO
+
+! Some key values to convert CO emission over SE Asia to CO2 emission
+bbcoco2.source.folder       : /archive/sbasu/var4d/CO/se_asia/ml60/tropo25/%04i120100/%04i100100/IASI_try4/outputs/co2/
+bbcoco2.source.co2.file     : /archive/sbasu/var4d/CO2/glb6x4/ml60/tropo25/2009010100/2011100100/CT-for-GOSAT_2.1/outputs/optimized_state.nc4
+bbcoco2.target.co2.file     : /archive/sbasu/var4d/CO2/glb6x4/ml60/tropo25/2009010100/2011100100/CT-for-GOSAT_2.1/outputs/optimized_state_with_optim_bbco.nc4

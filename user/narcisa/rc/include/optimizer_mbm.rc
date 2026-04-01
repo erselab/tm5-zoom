@@ -1,0 +1,40 @@
+my.optimizer.class                      : conGrad
+optimize.optimizedstate                 : optimized_state.nc4
+
+optimize.CO2.precon.minimum.error           : 0.005
+optimize.CO2.precon.minimum.depends.average : F
+optimize.CO2.precon.enforce.minimum.error   : T
+
+optimize.CH4.precon.minimum.error           : 0.005
+optimize.CH4.precon.minimum.depends.average : F
+optimize.CH4.precon.enforce.minimum.error   : T
+
+optimize.CO.precon.minimum.error            : 2.5
+optimize.CO.precon.minimum.depends.average  : T
+optimize.CO.precon.enforce.minimum.error    : T
+
+optimize.dummy_tr.precon.minimum.error              : 0.0
+optimize.dummy_tr.precon.minimum.depends.average    : F
+optimize.dummy_tr.precon.enforce.minimum.error      : F
+
+! name of executable to be used:
+optimize.conGrad.exec                   : ${my.tm5.base}/optimizer/congrad/src/conjuGrad
+
+optimize.communication.file             : state_trajectory.nc4
+optimize.log                            : 4DVAR.log
+
+!correlation.inputdir                    : ${my.home}/input/corr
+correlation.inputdir                    : ${my.home.input.dir}/corr
+
+optimize.monitor.outputs                : F
+optimize.monitor.output.list            : 
+!optimize.monitor.output.list            : satellite point station.timeseries
+
+topo.database                           : ${my.home.input.dir}/gtopo30_025x025.nc
+
+! TESTING: save per-iteration output files in subdirs iter0001 etc ?
+optimize.step_save                      :  False
+optimize.step_save.filenames            :  emission.nc4 adj_emissions.nc4 \
+                                           point/point_*.nc4 \
+!                                           satellite/sat-track_*.nc4
+

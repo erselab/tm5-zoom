@@ -1,0 +1,21 @@
+CO2.obs.point.class             : ObsPack_umbrella ! from Observations.py
+CO2.departures.point.class      : CT2013_CO2_dep ! from PointObs.py
+
+! Should we take modeled gradients into account?
+point.CO2.only.obs.error        : F
+
+! If we don't want to assimilate a particular tracer, what should be the error?
+CO2.point.unassimilate.mdm          : 1.0E30
+
+#include co2_gv3.2_selection.rc
+
+! Should we add NIES data? Which ones?
+CO2.add.nies.data                   : F
+
+! Should we add Luciana Gatti's data over the Amazon?
+CO2.add.gatti.data                  : F
+
+output.point.CO2.minerror           : 0.01 ! ppm
+
+! Model error based on neighbors
+output.point.errors.CO2             : 2

@@ -1,0 +1,19 @@
+! budget output (used to create directories etc)
+#if ${budget.global}
+budget.output                 :  True
+#else
+budget.output                 :  False
+#endif
+
+! relative to output.dir :
+budget.output.subdir          :  budget
+
+! store from which directory ?
+budget.store.from             :  <output.dir>
+! name of tarfile to be crated:
+budget.store.files            :  ${budget.output.subdir}.tar
+! files to be included:
+budget.store.tarfilter        :  ${budget.output.subdir}
+
+! what is the timestep at which the global budget is to be stored?
+budget.global.timechunk       :  monthly

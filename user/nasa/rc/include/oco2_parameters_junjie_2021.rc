@@ -1,0 +1,33 @@
+CO2.obs.sat.class                           : OCO2_Junjie_ROSES_2021
+CO2.departures.sat.class                    : OCO2
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+CO2.sat.instruments                         : OCO2
+CO2.OCO2.instrument.group                   : 3
+
+satellite.summary.daily.file.prefix         : TM5-4DVAR.vCy3-1.2.histo_inputs.
+
+CO2.optimize.sat.bias.parameter             : F
+
+! sampling strategy
+! 2 for instantaneous, 3 for symmetric
+satellite.OCO2.CO2.sampling.strategy        : 3
+
+output.satellite.meteo.CO2                  : F
+! We need to read in the suggested model error and use that if the following is T
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+#for mode in LN LG OG
+satellite.OCO2.CO2.mode.file_pattern        : /nobackupp11/jliu7/OCO2/L2#/OCO2-B10/OCO2b10_29Aug2020_mode/%Y/%m/%d.nc
+#endfor
+
+satellite.OCO2.ACOS.check.valid_vars        : latitude longitude Xco2 Xco2_err pres_levels surf_pres avg_kernel co2_apri
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+
+satellite.CO2.daily.summary.files          : T
+satellite.CO2.daily.summary.instruments    : OCO2

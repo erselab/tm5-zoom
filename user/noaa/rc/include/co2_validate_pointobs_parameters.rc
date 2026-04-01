@@ -1,0 +1,43 @@
+! commented out for an experiment
+CO2.obs.point.class                 : Validate_points ! from Observations.py
+CO2.departures.point.class          : CT2013_CO2_dep  ! from PointObs.py
+my.postprocess.class                : OCO2_Validate   ! from Postprocess.py
+
+! Should we take modeled gradients into account?
+point.CO2.only.obs.error            : T
+
+! Output the meteo, to diagnose BLH issues
+output.point.meteo                  : T
+
+! If we do not want to assimilate CO2 observations, what error should we assign them?
+CO2.point.unassimilate.mdm          : 1.0e+10 ! ppm
+
+CO2.point.validate.methods          : ATTREX_CO2 SEAC4RS_CO2 ZOTTO_CO2
+
+! The site ids are CRC32 checksums of the campaign/site names. E.g., for ZOTTO, site_id = zlib.crc32('ZOTTO'), and for the
+! SEAC4RS DC8, site_id = zlib.crc32('SEAC4RS DC8').
+
+ZOTTO.CO2.data.folder               : ${tm5.data.input.dir}/observations/ZOTTO
+ZOTTO.CO2.sampling.strategy         : 2
+ZOTTO.CO2.assimilate                : T
+ZOTTO.CO2.site_id                   : 620177953
+ZOTTO.tower.ground_level            : 114.0
+ZOTTO.tower.latitude                : 60.8
+ZOTTO.tower.longitude               : 89.35
+ZOTTO.consolidated.obs.file         : ${ZOTTO.CO2.data.folder}/consolidated_obs.nc
+! List the intake levels to consider
+ZOTTO.CO2.accept.intakes            : 1
+
+ATTREX.CO2.data.folder              : ${tm5.data.input.dir}/observations/ATTREX
+ATTREX.CO2.sampling.strategy        : 3
+ATTREX.CO2.error                    : 0.5
+ATTREX.CO2.assimilate               : T
+ATTREX.CO2.site_id                  : 2075922892
+
+SEAC4RS.CO2.data.folder             : ${tm5.data.input.dir}/observations/SEAC4RS
+SEAC4RS.CO2.flights                 : DC8 ER2
+SEAC4RS.CO2.sampling.strategy       : 3
+SEAC4RS.CO2.error                   : 0.5
+SEAC4RS.CO2.assimilate              : T
+SEAC4RS.CO2.DC8.site_id             : -627202117
+SEAC4RS.CO2.ER2.site_id             : 1750271874

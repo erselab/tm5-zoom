@@ -1,0 +1,12 @@
+CO2.obs.sat.class                           : OCO2_Odell_simul
+CO2.departures.sat.class                    : OCO2_Odell_simul
+CO2.optimize.sat.bias.parameter             : F
+
+satellite.oco2.simulator.raw_file           : ${tm5.data.input.dir}/observations/OCO-2/OCO2_sim_4footprints.h5
+satellite.oco2.simulator.filtered_file      : ${tm5.data.input.dir}/observations/OCO-2/OCO2_sim_filtered_footprints.nc
+satellite.oco2.simulator.max_aod            : 0.2
+satellite.oco2.simulator.sampling.strategy  : 2
+satellite.oco2.simulator.dummy.column       : 0.0
+satellite.oco2.simulator.dummy.error        : 1.0
+
+output.satellite.meteo.CO2                  : F

@@ -1,0 +1,8 @@
+! Scaling of vertical diffusion and convection
+scale.convec        : 1.0
+scale.vdiff         : 1.0
+
+my.meteo.resol             : glb100x100    ! main archive
+
+! sourcekey for new convec files (to be used with project "convec")
+!tmm.sourcekey.glb600x400.convec    : tm5-hdf:mdir=ec/ei/fc012up2tr3/ml60/glb100x100/<yyyy>/<mm>;tres=_00p03;namesep=/

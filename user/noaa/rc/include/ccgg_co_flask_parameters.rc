@@ -1,0 +1,31 @@
+CO.obs.point.class          : CCGG_CO
+CO.departures.point.class   : CCGG_CO_dep
+
+ccgg.co.data.folder         : ${tm5.data.input.dir}/observations/CCGG/co
+ccgg.co.flask.filename      : co_ccg_flask_bg_2000-2014_pairaveraged.txt
+ccgg.co.insitu.sites	    : amt bao brw lef mbo mlo sct snp wbi wgc wkt
+
+ccgg.co.sampling.strategy   : 3
+ccgg.co.sampling.error      : 2.0
+
+point.CO.only.obs.error     : T
+
+! Error to assign to CO observations, to prevent them being assimilated
+CO.point.unassimilate.mdm   : 1.0e+10 ! ppb
+
+! Keys for Luciana Gatti's Brazilian aircraft profiles
+! Should we add these data to the CO points?
+CO.add.gatti.data           : T
+
+gatti.co.data.folder        : ${tm5.data.input.dir}/observations/Gatti
+gatti.co.profile.sites      : alf rba san tab
+gatti.co.site_names         : ${gatti.co.data.folder}/site.key
+gatti.co.sampling.strategy  : ${ccgg.co.sampling.strategy}
+! Start counting the site ID from this number
+gatti.co.site_id.offset     : -200
+! The sampling errors should be according to altitude
+! The syntax is 'alt1,err1;alt2,err2,...', meaning that 0-alt1 has err1, alt1-alt2 has err2, etc.
+gatti.co.sampling.error     : 1500.0,4.0;20000.0,2.0
+
+! Lines for adding CARVE tower and aircraft data
+ccgg.co.CARVE.tower.file    : ${ccgg.co.data.folder}/CRVT_hourly_noNaN_v02052015.txt

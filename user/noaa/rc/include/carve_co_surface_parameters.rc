@@ -1,0 +1,67 @@
+CO.obs.point.class          : CCGG_CO
+CO.departures.point.class   : CCGG_CO_dep
+
+ccgg.co.data.folder         : ${tm5.data.input.dir}/observations/CCGG/co
+ccgg.co.flask.filename      : co_ccg_flask_bg_2000-2015_pairaveraged.txt
+ccgg.co.insitu.sites        : amt bao brw lef mbo mlo sct snp wbi wgc wkt
+
+ccgg.co.sampling.strategy   : 3
+ccgg.co.sampling.error      : 2.0
+
+point.CO.only.obs.error     : T
+
+! Error to assign to CO observations, to prevent them being assimilated
+CO.point.unassimilate.mdm   : 1.0e+10 ! ppb
+
+! Reference list of stations
+CO.reference.station.list   : ${my.home}/input/stationlist_carve.dat
+
+gatti.co.data.folder        : ${tm5.data.input.dir}/observations/Gatti
+gatti.co.profile.sites      : alf rba san tab
+gatti.co.site_names         : ${gatti.co.data.folder}/site.key
+gatti.co.sampling.strategy  : ${ccgg.co.sampling.strategy}
+! Start counting the site ID from this number
+gatti.co.site_id.offset     : -200
+! The sampling errors should be according to altitude
+! The syntax is 'alt1,err1;alt2,err2,...', meaning that 0-alt1 has err1, alt1-alt2 has err2, etc.
+gatti.co.sampling.error     : 1500.0,4.0;20000.0,2.0
+
+ccgg.co.aircraft.file       : ${ccgg.co.data.folder}/co_ccg_aircraft_all_2000-2015_pairaveraged.txt
+ccgg.co.aircraft.sites      : ACG CRV PFA SAM HAA ESP ETL CAR DND ULB
+ccgg.co.aircraft.offset     : -300
+
+! Lines for adding CARVE tower and aircraft data
+ccgg.co.CARVE.tower.file    : ${ccgg.co.data.folder}/CRVT_hourly_noNaN_v02052015.txt
+CO.CARVE.tower.error        : 5.0
+CO.CARVE.tower.latitude     : 64.98
+CO.CARVE.tower.longitude    : -147.60
+CO.CARVE.tower.altitude     : 643.1
+
+! Parameters for filtering the CARVE tower data
+CO.CARVE.tower.max.spread       : 20.0
+CO.CARVE.tower.hours.accept     : 12 13 14 15
+CO.CARVE.tower.max.changerate   : 25.0
+
+CO.CARVE.aircraft.dir       : ${tm5.data.input.dir}/observations/CARVE/co
+CO.CARVE.aircraft.file      : CARVE_CO_%Y%m%d.txt
+CO.CARVE.aircraft.site_id   : -350
+CO.CARVE.aircraft.error     : 5.0
+
+ccgg.aircraft.co.data.folder    : ${tm5.data.input.dir}/observations/CCGG/co/insitu
+ccgg.aircraft.co.sites          : ACG
+ccgg.aircraft.co.sampling.error : 1500.0,4.0;20000.0,2.0
+ccgg.aircraft.co.assimilate     : F
+ccgg.aircraft.co.site_id.offset : -450
+
+CO.stationary.sites         : ABP ALT ASC ASK AZR BHD BME BMW BRW CBA CGO CHR CIB CPT CRV CRZ EIC GMI HBA ICE IZO KEY KUM KZM \
+                              MEX MHD MID MLO NAT NMB NWR PAL PCO PSA PTA RPB SEY SHM SMO SPO STM SUM SYO TDF TIK ZEP
+
+! Parameters for reading CARVE portal files
+CO.CARVE.portal.aircraft.folder             : ${tm5.data.input.dir}/observations/CARVE/Portal_files/insitu_CO
+! We have separate files from NOAA and Harvard
+CO.CARVE.portal.aircraft.file_pattern       : carve_AtmosISGA_L2_*_b23_*_*.nc
+CO.CARVE.portal.aircraft.site_id.NOAA       : -400
+CO.CARVE.portal.aircraft.site_id.Harvard    : -401
+CO.CARVE.portal.aircraft.assimilate         : T
+CO.CARVE.portal.aircraft.error              : 5.0
+CO.CARVE.portal.aircraft.sampling.strategy  : 2

@@ -1,0 +1,61 @@
+!
+! compiler specific settings : Intel Fortran 13.0.0
+!
+
+!
+! the compiler names will be set to:
+!  [mpi]ifort
+! where the optial parts are:
+!   mp   : for MPI runs
+!
+
+#if "${my.build.configure.flags}" == "scalasca"
+compiler.fc                         :  scalasca -instrument ifort
+#else
+compiler.fc                         :  ifort
+#endif
+
+! idem with openmp enabled:
+compiler.fc.openmp                  :  ${compiler.fc}
+
+! compilers for MPI programs:
+mpi.compiler.fc                     :  mpif90
+mpi.compiler.fc.openmp              :  mpif90
+
+! to define macro's:
+compiler.defineflag                 :  -D
+
+compiler.flags.default.fflags       :  -cpp -fPIC -fp-model strict -fomit-frame-pointer -m64 -warn align
+compiler.flags.default.ldflags      :
+
+compiler.flags.real8.fflags         :  -r8
+compiler.flags.real8.ldflags        :
+
+compiler.flags.mpi.fflags           :
+compiler.flags.mpi.ldflags          :
+
+compiler.flags.openmp.fflags        : -openmp
+compiler.flags.openmp.ldflags       : -openmp
+
+compiler.flags.optim-none.fflags    : -O0
+compiler.flags.optim-none.ldflags   :
+
+! Us the same flags as Maarten
+compiler.flags.optim-fast.fflags    : -O3 -align -xHost -g -traceback -fpe0 -ftz
+compiler.flags.optim-fast.ldflags   : -O3 -align -xHost -g -traceback -fpe0 -ftz
+
+! For profiling
+compiler.flags.scalasca.fflags      : -O3 -align -xSSE4.2
+compiler.flags.scalasca.ldflags     : -O3 -align -xSSE4.2
+
+compiler.flags.optim-vfast.fflags   : -fast
+compiler.flags.optim-vfast.ldflags  : -fast
+
+compiler.flags.check-all.fflags     : -O0 -g -traceback -check bounds -check format -check pointers -check stack -check uninit -fpe0 -ftrapuv
+compiler.flags.check-all.ldflags    :
+
+compiler.flags.debug.fflags         : -O2 -g -traceback -fpe0 -fp-stack-check -ftrapuv -CB
+compiler.flags.debug.ldflags        :
+
+vpp.compiler.flags.fast             : ${compiler.flags.optim-fast.fflags}
+vpp.compiler.flags.debug            : ${compiler.flags.debug.fflags}

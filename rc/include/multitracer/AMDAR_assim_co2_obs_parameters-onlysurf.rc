@@ -1,0 +1,22 @@
+CO2.obs.point.class             : AMDAR_OSSE_obs ! from Observations.py
+CO2.departures.point.class      : AMDAR_CO2_assim ! from PointObs.py
+
+amdar.osse.use.ct2013.obs       : T
+amdar.osse.use.amdar.obs        : F
+
+point.ct2013.flask.data.folder  : ${tm5.data.input.dir}/observations/AMDAR/OSSE/simulated_obs/${my.zoom}/CT2013
+point.ct2013.flask.input.file   : ${point.ct2013.flask.data.folder}/point_input_%Y%m%d.nc4
+point.ct2013.sampling.strategy  : 3 ! symmetric
+
+amdar.pseudoobs.data.folder     : ${tm5.data.input.dir}/observations/AMDAR/OSSE/simulated_obs/${my.zoom}/AMDAR
+amdar.pseudoobs.input.file      : ${amdar.pseudoobs.data.folder}/point_input_%Y%m%d.nc4
+amdar.sampling.strategy         : 3
+amdar.pseudoobs.only.wvss2      : T
+
+amdar.osse.mdm.obs_error.only   : T
+! Assign different errors to data from different altitudes
+amdar.pseudoobs.lowalt.error    : 3.0 ! ppm
+amdar.pseudoobs.midalt.error    : 1.0 ! ppm
+amdar.pseudoobs.highalt.error   : 0.5 ! ppm
+
+my.postprocess.class            : Postprocess_AMDAR

@@ -1,0 +1,130 @@
+CH4.obs.point.class                 : CH4_tot
+CD13C.obs.point.class               : CH4_C13
+
+my.postprocess.class                : CH4_C13_IDS
+
+CH4.departures.point.class          : CH4_tot_dep
+CD13C.departures.point.class        : CH4_C13_dep
+
+#for tracer in CH4 CD13C :
+! Should we take modeled gradients into account? 'T' means 'No'.
+point.tracer.only.obs.error         : F
+! Parameters for user_output_flask
+point.tracer.sampling.strategy      : 3
+! If we do not want to assimilate some observations, what error should we assign them?
+tracer.point.unassimilate.mdm       : 1.0e+30
+#endfor
+
+output.point.CH4.minerror           : 0.01
+output.point.CD13C.minerror         : 0.001
+
+! Some C13 obs do not have uncertainties, despite being valid. For them, set the error to 0.065 per mil
+point.ch4c13.default.unc.NOAA       : 0.065
+point.ch4c13.default.unc            : 0.1
+
+schwietzke.ids.obs.folder           : ${tm5.data.input.dir}/observations/point/IDS/v_20190905
+schwietzke.ids.static.platforms     : surface
+
+! For this release there are five types of datasets: aircraft_event, aircraft_minute, surface_event, surface_highfreq, surface_hourly
+
+! Which sort of sites should be filtered for time of day? And should they be continental or mountaintop sites?
+! Do not bother with highfreq sites because they are not going to be assimilated anyway. Also, the sites to
+! filter need only be from sites which might be assimilated, since all other sites will be ignored anyway.
+timefreq.to_filter.local_time       : hourly
+filter.hourly.continental.sites     : KAS HPB ABT ALT BCK BRA CBY CDL CHL CHM CPS EGB ESP EST ETL FNE FSD HNP INU LLB TAO TPD WSA CBW HUN \
+                                      BKT PDI LMP KMP PAL SOD TIK UTO IPR MNM RYO YON AMY AMS FKL GIF MHD TRN VKV GSN AZV BRZ COI DEM HAT \
+                                      IGR KRS NOY VGN YAK BIR ZEP LAU BRW CHS CPT DEU NGL ZGT ZSF TTA
+filter.hourly.mountaintop.sites     : IZO JFJ TLL PDM PUY PRS SSL ZSF CMN MLO
+
+! For external labs with C13 measurements, there can be a scale offset, which will be corrected by reading in the scale offset from
+! the netcdf files. However, the scale offset has an uncertainty, which is not in the netcdf files. This uncertainty needs to be
+! added in quadrature to the measurement uncertainty.
+c13.scale_offset.uncertainty.NIWA   : 0.06
+c13.scale_offset.uncertainty.TU     : 0.04
+c13.scale_offset.uncertainty.NIES   : 0.04
+c13.scale_offset.uncertainty.NIPR   : 0.03
+c13.scale_offset.uncertainty.IMAU   : 0.09
+c13.scale_offset.uncertainty.RHUL   : 0.08
+c13.scale_offset.uncertainty.MPI-BGC: 0.19
+
+! What sites/labs to accept?
+include.sites.aircraft.event.IPEN   : ALF RBA SAN TAB TEF
+include.sites.aircraft.event.JMA    : AOA
+include.sites.aircraft.event.LSCE   : ORL
+include.sites.aircraft.event.NIES   : ALK CON SUR
+include.sites.aircraft.event.NOAA   : BGI BNE CAR CMA DND ETL FTL FWI HFM HIL LEF NHA OIL PFA RTA SAN SCA SGP TGC THD ULB WBI WGC
+include.sites.aircraft.event.TU     : PIP TDA
+
+include.sites.aircraft.minute.NOAA  :
+
+include.sites.surface.event.CSIRO   : CFA CRI CYA GPA MAA MQA SIS
+include.sites.surface.event.EC      : CHL ESP WSA
+include.sites.surface.event.ENEA    : LML MDM
+include.sites.surface.event.IPEN    : ABP
+include.sites.surface.event.LSCE    : AMS BGU FKL HLE LPO MHD PDM PUY TRM
+include.sites.surface.event.MGO     : TER TIK
+include.sites.surface.event.MPI-BGC : ALT BIK CVO JFJ KJO NMB OXK SIS ZOT
+include.sites.surface.event.NIES    :
+include.sites.surface.event.NIWA    : ARH BHD LAU POC
+include.sites.surface.event.NOAA    : ABP ALT AMS AMT AMY AOC ASC ASK AVI AZR BAL BAO BHD BKT BME BMW BNT BRW BSC BWD CBA CEI CGO CHR CIB \
+                                      CMO COS CPT CRZ DRP DSI EIC GMI GOZ HBA HFM HPB HSU HUN ICE INX ITN IZO KCO KEY KPA KUM KZD KZM LEF \
+                                      LEW LLB LLN LMP MBC MBO MCM MEX MHD MID MKN MLO MSH MVY MWO NAT NMB NWR NZL OBN OPW OXK PAL PCO POC \
+                                      PSA PTA RPB SCS SCT SDZ SEY SGI SGP SHM SIO SMO SPO STM STR SUM SUR SYO TAC TAP THD TIK TMD USH UTA \
+                                      UUM WBI WGC WIS WKT WLG WPC ZEP
+
+include.sites.surface.highfreq.AGAGE:
+
+include.sites.surface.hourly.AEMET  : IZO
+include.sites.surface.hourly.AGH    : KAS
+include.sites.surface.hourly.DWD    : HPB
+include.sites.surface.hourly.EC     : ABT ALT BCK BRA CBY CDL CHL CHM CPS EGB ESP EST ETL FNE FSD HNP INU LLB TAO TPD WSA
+include.sites.surface.hourly.ECN    : CBW
+include.sites.surface.hourly.ELTE   : HUN
+include.sites.surface.hourly.EMPA   : BKT JFJ PDI TLL
+include.sites.surface.hourly.ENEA   : LMP
+include.sites.surface.hourly.FMI    : KMP PAL SOD TIK UTO
+include.sites.surface.hourly.IES    : IPR
+include.sites.surface.hourly.JMA    : MNM RYO YON
+include.sites.surface.hourly.KMA    : AMY
+include.sites.surface.hourly.LSCE   : AMS FKL GIF MHD PDM PUY TRN
+include.sites.surface.hourly.MGO    : VKV
+include.sites.surface.hourly.NIER   :
+include.sites.surface.hourly.NIES   : AZV BRZ COI DEM HAT IGR KRS NOY VGN YAK
+include.sites.surface.hourly.NILU   : BIR ZEP
+include.sites.surface.hourly.NIWA   : LAU
+include.sites.surface.hourly.NOAA   : BRW CHS CRV LEF MLO SCT WGC
+include.sites.surface.hourly.RSE    : PRS
+include.sites.surface.hourly.SAWS   : CPT
+include.sites.surface.hourly.UBA    : DEU NGL SSL ZGT ZSF
+include.sites.surface.hourly.UNIURB : CMN
+include.sites.surface.hourly.UOB    : TTA
+
+haraami.mobile.sites                : POC WPC INX LAC AOC CRS DSC
+
+! Sometimes a site or file needs more restrictions
+restrict.AZV_ch4_surface_hourly_NIES    : altitude,159.,10000.
+restrict.BAO_ch4_surface_hourly_NOAA    : altitude,1800.,10000.
+restrict.BRZ_ch4_surface_hourly_NIES    : altitude,245.,10000.
+restrict.CBW_ch4_surface_hourly_ECN     : altitude,190.,10000.
+restrict.CHS_ch4_surface_hourly_NOAA    : altitude,60.,10000.
+restrict.CRV_ch4_surface_hourly_NOAA    : altitude,640.,10000.
+restrict.DEM_ch4_surface_hourly_NIES    : altitude,120.,10000.
+restrict.HPB_ch4_surface_hourly_DWD     : altitude,1115.,10000.
+restrict.IGR_ch4_surface_hourly_NIES    : altitude,55.,10000.
+restrict.ITN_ch4_surface_event_NOAA     : altitude,500.,10000.
+restrict.KRS_ch4_surface_hourly_NIES    : altitude,140.,10000.
+restrict.LEF_ch4_surface_event_NOAA     : altitude,715.,870.
+restrict.LEF_ch4_surface_hourly_NOAA    : altitude,715.,870.
+restrict.NOY_ch4_surface_hourly_NIES    : altitude,150.,10000.
+restrict.SCT_ch4_surface_hourly_NOAA    : altitude,415.,10000.
+restrict.SGP_ch4_surface_event_NOAA     : altitude,370.,10000.
+restrict.STR_ch4_surface_event_NOAA     : altitude,485.,10000.
+restrict.TRN_ch4_surface_hourly_LSCE    : altitude,310.,10000.
+restrict.VGN_ch4_surface_hourly_NIES    : altitude,270.,10000.
+restrict.WGC_ch4_surface_event_NOAA     : altitude,90.,10000.
+restrict.WGC_ch4_surface_hourly_NOAA    : altitude,90.,10000.
+restrict.WKT_ch4_surface_event_NOAA     : altitude,370.,10000.
+restrict.YAK_ch4_surface_hourly_NIES    : altitude,340.,10000.
+restrict.ZOT_ch4_surface_event_MPI-BGC  : altitude,400.,10000.
+! At INX, only the background tower
+restrict.INX_ch4_surface_event_NOAA     : latitude,39.57,39.59 ; longitude,-86.4208,-86.4206

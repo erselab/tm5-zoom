@@ -1,0 +1,15 @@
+my.optimizer.class                      : conGrad
+optimize.optimizedstate                 : optimized_state.nc4
+
+optimize.dummy_tr.precon.minimum.error              : 0.0
+optimize.dummy_tr.precon.minimum.depends.average    : F
+optimize.dummy_tr.precon.enforce.minimum.error      : F
+
+optimize.conGrad.exec                   : ${my.home}/base/optimizer/conjuGrad
+optimize.communication.file             : state_trajectory.nc4
+optimize.log                            : 4DVAR.log
+correlation.inputdir                    : ${my.input.dir}/corr
+optimize.monitor.outputs                : T
+!optimize.monitor.output.list            : satellite point station.timeseries
+optimize.monitor.output.list            : point station.timeseries
+topo.database                           : ${my.input.dir}/gtopo30_025x025.nc

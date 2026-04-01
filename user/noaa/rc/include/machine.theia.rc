@@ -1,0 +1,120 @@
+! user infomation, including email addresses
+#include include/user_info.rc
+
+!
+! compiler information
+!
+
+! template settings for IBM xlf compiler:
+#include include/compiler.ifort-17.0.2.rc
+
+! Sender of status messages
+my.email.sender     : ${USER}@theia.rdhpcs.noaa.gov
+
+! OpenMP related settings:
+#if ${par.openmp} :
+
+! threads per task:
+par.nthread         : 16
+par.maxthreads      : 24
+
+#else
+
+! single 'thread' for non-openmp runs:
+par.nthread         :  1
+
+#endif
+
+! VPP is always run over multiple nodes and threads, so define that command here
+vpp.mpirun.command  : ${mpirun.command} -N ${vpp.nodes}
+vpp.nthread         : ${par.maxthreads}
+
+!
+! libraries
+!
+
+! Z library (used for compression in HDF)
+compiler.lib.z.fflags         :
+compiler.lib.z.libs           : -lz
+
+! JPEG library (used for compression in HDF)
+compiler.lib.jpeg.fflags      :
+compiler.lib.jpeg.libs        : -ljpeg
+
+! SZ library (used for compression in HDF)
+compiler.lib.sz.fflags        : ${SZIP_INCLUDE_OPTS}
+compiler.lib.sz.libs          : ${SZIP_LINK_OPTS}
+
+! HDF4 library:
+compiler.lib.hdf4.fflags      : ${HDF4_INCLUDE_OPTS}
+compiler.lib.hdf4.libs        : ${HDF4_LINK_OPTS}
+
+!! NetCDF4 library:
+compiler.lib.netcdf4.fflags   : -I${NETCDF}/include
+compiler.lib.netcdf4.libs     : -L${NETCDF}/lib -lnetcdff -lnetcdf
+!compiler.lib.netcdf4.libs     : -L${NETCDF}/lib -lnetcdff -Wl,-rpath -Wl,/apps/netcdf/4.3.0-intel/lib -lnetcdf
+
+!! HDF5 library:
+compiler.lib.hdf5.fflags      : -I${HDF5}/include
+!compiler.lib.hdf5.libs        : -L${HDF5}/lib -lhdf5_hl -lhdf5 -L${SZIP}/lib -lsz -ljpeg -lz -lm -lmpi
+compiler.lib.hdf5.libs        : -L${HDF5}/lib -lhdf5hl_fortran -lhdf5_hl -lhdf5_fortran -lhdf5 -L${SZIP}/lib -Wl,--rpath -Wl,${SZIP}/lib -lsz -lz -lrt -ldl -lm -Wl,-rpath -Wl,${HDF5}/lib
+
+! udunits library
+compiler.lib.udunits.fflags   : -I${HOME}/theia_packages/packages/include
+compiler.lib.udunits.libs     : -L${HOME}/theia_packages/packages/lib -ludunits
+
+! MPI library: automatically included using 'mpi'ifort
+compiler.lib.mpi.fflags       :
+compiler.lib.mpi.libs         :
+
+! GRIB library:
+compiler.lib.grib.fflags      :
+compiler.lib.grib.libs        :
+
+! Lapack library:
+compiler.lib.lapack.fflags    :
+compiler.lib.lapack.libs      : -lblas -llapack
+
+! ESSL library
+compiler.lib.essl.fflags    :
+compiler.lib.essl.libs      : -lessl
+
+! MKL library
+! Linker line from http://software.intel.com/en-us/articles/intel-mkl-link-line-advisor
+compiler.lib.mkl.fflags     : -mkl
+compiler.lib.mkl.libs       : -L${MKLROOT}/lib/intel64 -mkl -lmkl_lapack95_lp64 -lpthread -lm
+! In our application, MKL routines are being called primarily from within an OpenMP-parallelized region, in convection.F90
+! Therefore, each call to, say, getrs, is sequential and should not try to work on multiple threads
+
+#include include/pycasso-queue-slurm-noaa-theia.rc
+
+maker               :  gmake -j %{build.jobs}
+
+!
+! MPI runner
+!
+
+! Parallel Operating Environment (POE)
+! Common arguments:
+!   -procs procs               # number of processors
+!   -cmdfile <commandfile>
+!   -hostfile <hostfile>
+!   -labelio {yes | no}        # label standard output lines with pe id
+!
+mpirun.command      :  srun
+mpirun.args         :  -labelio yes -procs ${par.ntask} -cmdfile ${mpirun.cmdfile} -hostfile ${mpirun.hostfile}
+
+! name of command and host files (empty for not written):
+mpirun.cmdfile      :  ${my.basename}.cmdfile
+mpirun.hostfile     :  ${my.basename}.hostfile
+
+
+!
+! debugger
+!
+
+! debugger type: totalview | idb | kdbg
+debugger                      :  totalview
+
+! command for debugger:
+debugger.command              :  totalview -searchPath=${build.sourcedir}

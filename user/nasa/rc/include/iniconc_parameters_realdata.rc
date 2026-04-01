@@ -1,0 +1,36 @@
+CO2.iniconc.class                   : Miller_CO2
+CO2_nat.iniconc.class               : Miller_CO2_nat
+CO2_ff.iniconc.class                : Miller_CO2_ff
+C_D14C.iniconc.class                : Miller_CD14C
+
+iniconc.CO2.miller.13CO2.bio.eps    : 15.0
+iniconc.CO2.miller.13CO2.oce.eps    : 2.0
+
+del13co2.timeseries                 : ${my.home}/input/mbl_del13co2.dat
+
+! We will read John Miller's mixing ratios instead of his restart files. The model run we will use for this is
+! His output is organized in weekly folders, so we will need the starting date.
+iniconc.miller.run.folder           : /work/noaa/co2/john/ct13_c14basev7a/eic-b2oifmf/output
+iniconc.miller.starting.date        : 2000-01-01
+iniconc.miller.ending.date          : 2012-12-29
+iniconc.miller.fallback.region      : glb3x2
+iniconc.miller.fossil.tracer        : ff
+
+#if "${D14C.cosmogenic.vertical.profile}" == "1" :
+iniconc.miller.production.tracer    : c14proda
+#elif "${D14C.cosmogenic.vertical.profile}" == "2" :
+iniconc.miller.production.tracer    : c14prodb
+#else
+#error "iniconc_parameters_realdata.rc :: Unsupported vertical distribution of cosmogenic C14, ${D14C.cosmogenic.vertical.profile}"
+#endif
+
+! The production field in John's TM5 run contains the 1.6/2.02 factor, but not the additional 0.855 factor to match the NWR decadal
+! trend. However, his sav files, which I read to make the fluxes, do not have even the 1.6/2.02 applied. That is why the value below
+! is different from C_D14C.emission.cosmogenic.scale.
+iniconc.miller.cosmogenic.scale     : 0.855
+iniconc.miller.biodis.scale         : ${C_D14C.emission.biodis.scale}
+
+ccgg.dei.flying_carpet.co2c13       : ${tm5.data.input.dir}/observations/CCGG/dei/co2c13/results.web.2018-04/surface.mbl.co2c13
+
+! Do we need to subtract a bias from the C14 field?
+iniconc.miller.subtract.c14_bias    : ${my.home_dir}/Code/co2c14/bias_step1.txt

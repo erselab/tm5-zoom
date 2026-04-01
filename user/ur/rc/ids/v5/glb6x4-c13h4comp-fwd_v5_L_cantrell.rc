@@ -1,0 +1,100 @@
+! Change the following keys to read global 1x1 meteo, and optionally write them out
+!my.meteo.resol      : glb100x100
+my.meteo.resol      : coarsened
+!my.tmm.output       : T
+my.tmm.output       : F
+
+! common folders for this tree
+#include include/folders_discover.rc
+
+! common job characteristics
+#include include/jobs_ch4.rc
+
+! variables unique to this run
+ch4.flux.scenario   : L
+my.project          : ch4_comp_forward_v5_${ch4.flux.scenario}_cantrell
+cl.trop.sink.apply  : T
+
+! base and projects
+my.source.dirs  : ${my.projects.basic} proj/openmp_speedups proj/tmm_read_once
+
+! outputs and adjoint inputs
+output.satellite                    : F
+adjoint.input.satellite             : F
+output.satellite.verbose            : F
+#include ${my.home}/rc/include/satellite_parameters.rc
+
+output.point                        : T
+adjoint.input.point                 : T
+output.point.verbose                : F
+#include ${my.home}/rc/include/point_parameters_yearly.rc
+#include include/ch4_noaa_obs_parameters.rc
+
+output.station.timeseries           : F
+output.station.verbose              : F
+#include ${my.home}/rc/include/station_parameters.rc
+output.totalcol                     : F
+#include ${my.home}/rc/include/totalcol_parameters.rc
+output.tccon                        : F
+#include ${my.home}/rc/include/tccon_station_parameters.rc
+output.mix                          : F
+#include ${my.home}/rc/include/mix_output_parameters.rc
+output.flux1x1                      : F
+#include ${my.home}/rc/include/flux1x1_output_parameters.rc
+
+! tracer parameters that are not changed from run to run
+my.tracer           : wetl,geo,onat,oilgas,coal,waste,rum,rice,bburn,biof,bgrnd
+my.tracer.name      : c13h4comp
+#include include/ch4comp_parameters_cantrell.rc
+
+! emission
+#include ${my.home}/rc/include/pyshell_emission.rc
+#include include/ch4_emission_parameters_v5.rc
+
+! optimizer, preconditioner and gradient test
+optimize.emission                       : F
+optimize.initialconcentration           : F
+optimize.parameter                      : F
+optimize.gradient.norm.reduction        : 1e6
+optimize.maximum.iterations             : 200
+optimize.fixed.iterations               : 50
+optimize.alpha.start                    : 1.0 ! for the gradient test
+optimize.alpha.decrement                : 0.1
+optimize.alpha.minimum                  : 1e-16
+#include ${my.home}/rc/include/congrad.rc
+
+! postprocessing
+#include include/vpp_ch4_ids.rc
+
+! machine-specific settings, some for compiling
+my.machine                  : discover
+my.build.configure.flags    : optim-fast
+#include include/machine.${my.machine}.rc
+#include ${my.home}/rc/include/tm5-expert.rc
+
+#include ${my.home}/rc/include/meteo-ei-nc.rc
+
+! model geometry, region definition and settings
+my.nlay             : 25
+LEVS                : tropo${my.nlay}
+my.zoom             : glb6x4
+#include ${my.home}/rc/include/zoom-${my.zoom}.rc
+
+! starting fields
+!  1  coldstart with initial fields set to 0
+!  2  coldstart with initial fields computed
+!       in sr trace1 in sources_sinks...
+!  3  coldstart with initial
+!       fields read from model output (save file)
+!  4  coldstart with initial
+!       fields read from model output stored
+!       in mixing ratio (no slopes).
+!  5  coldstart with initial
+!       fields read from an mmix output file
+!       in mixing ratio (no slopes, missing field set to zero)
+!
+
+istart                      : 2
+start.2.iniconc_from_file   : T
+start.2.iniconcfile         : ${tm5.data.input.dir}/starting_fields/CH4/${my.tracer.name}/${my.zoom}/${ECLEVS}/${LEVS}/ctch4_20030101_scaledto_19840101.nc4
+#include include/ch4comp_iniconc_ctch4.rc

@@ -1,0 +1,19 @@
+bgrnd.iniconc.class     : IDS_CH4_bg
+oilgas.iniconc.class    : IDS_CH4_oilgas
+coal.iniconc.class      : IDS_CH4_coal
+bburn.iniconc.class     : IDS_CH4_biomass
+geo.iniconc.class       : IDS_CH4_geologic
+rice.iniconc.class      : IDS_CH4_rice
+rum.iniconc.class       : IDS_CH4_ruminant
+biof.iniconc.class      : IDS_CH4_biofuel
+onat.iniconc.class      : IDS_CH4_termite
+waste.iniconc.class     : IDS_CH4_waste
+wetl.iniconc.class      : IDS_CH4_wetland
+
+CH4.iniconc.CT-CH4.folder   : ${tm5.data.input.dir}/input_fields/CT-CH4/molefractions
+CH4.C13.MBL.surface.file    : ${tm5.data.input.dir}/input_fields/dei/ext/ch4c13/web/results.web.2016-09/surface.mbl.ch4c13
+CH4.MBL.surface.file        : ${tm5.data.input.dir}/input_fields/dei/ext/ch4/web/results.web.2018-06/surface.mbl.ch4
+CH4.C13.historic.averages   : ${tm5.data.input.dir}/observations/point/IDS/Isotope_data_historic_ch4c13.csv
+
+!CH4.C13.add.initial.offset  : -0.218
+!CH4.C13.add.initial.offset  : -1.0

@@ -1,0 +1,21 @@
+! commented out for an experiment
+CO2.obs.point.class                 : ObsPack_Junjie_ROSES_2021 ! from Observations.py
+CO2.departures.point.class          : CT2013_CO2_dep ! from PointObs.py
+
+! Should we take modeled gradients into account? Set this to true. If there is a CT_MDM in the obspack,
+! that should be used as the total error. If there is no CT_MDM, then we are not going to assimilate
+! that dataset anyway, at least for this OCO2 MIP experiment.
+point.CO2.only.obs.error            : T
+
+! Obspack data
+CO2.obspack.daily.filename          : /nobackupp11/jliu7/OCO2/L2#/OCO2-B10/OBSPACK_v6_20200911/%Y/%m/%d.nc
+CO2.obspack.summary.file            : /nobackup/sbasu1/tm5_inputs/observations/point/ObsPack/obspack_co2_1_GLOBALVIEWplus_v6.0_2020-09-11/pickled_summary/%Y%m%d.json.gz
+
+CO2.obspack.sampling.strategy       : 3
+
+! If we do not want to assimilate CO2 observations, what error should we assign them?
+CO2.point.unassimilate.mdm          : 1.0e+30 ! ppm
+
+output.point.CO2.minerror           : 0.01 ! ppm
+! Model error based on neighbors
+output.point.errors.CO2             : 2

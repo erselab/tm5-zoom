@@ -1,0 +1,19 @@
+c14ocedis.categories  : 1
+
+c14ocedis.category1   : ocean disequilibrium ; 0.0  ; 1000.0-e ; 3.0-e-monthly ; 0 ; ocean
+
+emission.c14ocedis.${my.region1}.categories   : ${c14ocedis.categories}
+emission.c14ocedis.${my.region1}.category1    : ${c14ocedis.category1}
+
+#if "${my.region2}" != "" :
+emission.c14ocedis.${my.region2}.categories   : ${c14ocedis.categories}
+emission.c14ocedis.${my.region2}.category1    : ${c14ocedis.category1}
+#endif
+
+#if "${my.region3}" != "" :
+emission.c14ocedis.${my.region3}.categories   : ${c14ocedis.categories}
+emission.c14ocedis.${my.region3}.category1    : ${c14ocedis.category1}
+#endif
+
+! Apply additional constraints on emission totals
+emission.total.constraints              : 0

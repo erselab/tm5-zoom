@@ -1,0 +1,28 @@
+CO2.OCO2.instrument.group                   : 4
+
+! The key below is false because my current method will not work with the LMT files
+satellite.OCO2.CO2.daily.summary.files      : F
+OCO2.daily.file.prefix                      : TM5-4DVAR.vCy3-1.3.histo_inputs.
+
+satellite.OCO2.LMT.CO2.filename.pattern     : ${tm5.data.input.dir}/observations/satellite/OCO-2/LMT/LMT10-zen1.2/oco2v10_Lmt10CO2_%Y%m%d_zen1.2.nc
+
+satellite.OCO2.LMT.CO2.sample.all           : F
+
+! sampling strategy
+! 2 for instantaneous, 3 for symmetric
+satellite.OCO2.LMT.CO2.sampling.strategy   : 3
+satellite.OCO2.CO2.sampling.strategy       : ${satellite.OCO2.LMT.CO2.sampling.strategy}
+
+! If we want to inflate the XCO2 errors according to the presence and absence of nearest neighbors, what are the extents
+! of the bins in space and time? Time in seconds, distance in km. For these to matter, set satellite.OCO2.ACOS.CO2.error.inflate
+! to true somewhere (preferably in the top level rc file). OCO2 orbits Earth once every ~98 minutes, and here we don't want to
+! include successive orbits. So we set the binning time to 1 hour, and the binning length to about 1 grid cell at global 1x1
+! resolution, or 111 km.
+!satellite.OCO2.ACOS.CO2.error.binning.time  : 3600
+!satellite.OCO2.ACOS.CO2.binning.length      : 111
+
+! Check the following variables for invalid values, because they must be valid
+satellite.OCO2.ACOS.check.valid_vars        : latitude longitude Xco2 Xco2_err pres_levels surf_pres avg_kernel co2_apri land_flag glint_flag xco2_apri
+
+! Variables to be copied to the aggregated_obs files from the input files
+!satellite.OCO2.ACOS.agg_file.aux_vars       : OPERATION_MODE SURFACE_TYPE QUALITY_FLAG ASSIMILATE

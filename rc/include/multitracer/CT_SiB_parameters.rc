@@ -1,0 +1,21 @@
+CO2.emission.class              : SiB_CT2011
+diurnal.cycle.prefix            : CO2_dailyCycle_
+diurnal.cycle                   : T
+diurnal.cycle.type              : 1 ! 0 for scaling, 1 for adding
+emission.CO2.fire.version       : GFED2
+emission.CO2.fossil.version     : ODIAC
+emission.CO2.biosphere.version  : CASA-GFED2
+emission.CO2.ocean.version      : Jacobson
+emission.CO2.CT2011.dir         : ${tm5.data.input.dir}/fluxes/CO2/CT2011/prior fluxes
+emission.CO2.SiB.dir            : ${tm5.data.input.dir}/fluxes/CO2/SiB fluxes/hourly
+
+! Vanessa Haverd's CABLE runs
+emission.CO2.CABLE.dir          : ${tm5.data.input.dir}/fluxes/CO2/CABLE
+
+CO2.emission.dailycycle         : T
+CO2.dailycycle.type             : ${diurnal.cycle.type}
+CO2.dailycycle.prefix           : ${diurnal.cycle.prefix}
+
+optimize.CO2.precon.minimum.error           : 0.005
+optimize.CO2.precon.minimum.depends.average : F
+optimize.CO2.precon.enforce.minimum.error   : T

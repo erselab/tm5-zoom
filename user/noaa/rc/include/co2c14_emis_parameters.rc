@@ -1,0 +1,15 @@
+c14ocedis.emission.class                                    : C14_OceDis_Emis
+
+c14ocedis.ocean disequilibrium.routine                      : SetZeroFlux
+c14ocedis.ocean disequilibrium.source.resolution.temporal   : 86400
+c14ocedis.ocean disequilibrium.scale_error                    : F
+
+c14ocedis.emission.dailycycle           : F
+
+ocean.pco2.takahashi.ref_year           : 2000.5
+ocean.max.seaice.fraction               : 0.95
+ocean.wanninkhof.prefactor              : 0.28
+
+ocean.diseq.gridmap.file                : ${orion.common.project.dir}/input/co2c14/fluxes/ocean_diseq_colin_2000-2016.nc
+ocean.pco2.file                         : ${orion.common.project.dir}/input/co2c14/fluxes/Takahashi_2009_verC.1x1.nc
+ocean.solubility.file                   : ${orion.common.project.dir}/input/co2c14/fluxes/WOA09.monthly.co2.sol_and_Sc.180.nc

@@ -1,0 +1,45 @@
+CO2.obs.sat.class                           : OCO2_and_TCCON
+CO2.departures.sat.class                    : OCO2_and_TCCON
+
+! No need to summarize OCO2 obs in aggregated_obs.nc4 because the daily summary files will do that
+output.satellite.summarize.instr.excl       : 3
+
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+parameter.scratch.filename                  : parameter_current.nc
+adjoint.parameter.filename                  : adj_parameter_current.nc
+parameter.apri.filename                     : ${output.satellite.output.directory}/parameter_apri.nc
+! The bias correction for b9a is
+! land: XCO2(bc) = (XCO2(raw) + 0.900*(dpfrac + 0.0) + 0.0290*(co2_grad_del - 15.0) + 9.00*(DWS + 0.0) - footprint_bias)/0.9954"
+!                = (XCO2(raw) - footprint_bias)/0.9954 + 0.9042*dpfrac + 0.0291*co2_grad_del + 9.0416*DWS - 0.4370
+!ocean: XCO2(bc) = (XCO2(raw) + 0.245*(dp_sco2 + 0.0) - 0.0900*((co2_grad_del<(-6.)) + 6.00) - footprint_bias)/0.9953"
+!                = (XCO2(raw) - footprint_bias)/0.9953 + 0.2462*dp_sco2 - 0.0904*co2_grad_del - 0.5425,     when co2_grad_del < -6
+!                  (XCO2(raw) - footprint_bias)/0.9953 + 0.2462*dp_sco2,                                    when co2_grad_del >= -6
+CO2.optimize.sat.bias.parameter             : T
+! 5 parameters each for LN and LG, 4 for OG. We are optimizing the global scalars as well.
+CO2.sat.bias.num_params                     : 14
+
+output.satellite.meteo.CO2                  : T
+sat.CO2.only.obs.error                      : T
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+
+! We want to include OCO2 and TCCON soundings, without re-coding everything. So we need to specify the names of
+! the classes that can process OCO2 and TCCON obs.
+CO2.sat.instruments                         : OCO2 TCCON
+CO2.obs.OCO2.class                          : OCO2_B9
+CO2.dep.OCO2.class                          : OCO2_B9_acosBC
+CO2.OCO2.optim.bias_param                   : T
+
+#include include/oco2_parameters_B9_biascorrect_include.rc
+CO2.obs.TCCON.class                         : TCCON_ODell_filtered
+CO2.dep.TCCON.class                         : TCCON
+CO2.TCCON.optim.bias_param                  : F
+#include include/tccon_odell_filtered_include.rc
+
+! Do not consider ocean glint soundings above airmass 2.4
+!satellite.OCO2.ACOS.ocean glint.restrict.vars       : Sounding/airmass
+!satellite.OCO2.ACOS.ocean glint.restrict.airmass    : 0.0 2.4

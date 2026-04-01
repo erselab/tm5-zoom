@@ -1,0 +1,31 @@
+CO2.emission.class              : CO2_Emissions
+
+CO2.oceanic flux.routine        : LoFi_ocean
+CO2.NEE.routine                 : LoFi_NEE_3hourly
+CO2.fossil fuel.routine         : LoFi_fossil
+CO2.biomass burning.routine     : readFireFlux_FINN_ES
+
+! Keys for reading LoFi ocean fluxes
+emission.CO2.LoFi.daily.flux.pattern            : ${tm5.data.input.dir}/fluxes/CO2/LoFi/daily/sink_cqot_v20r0.x576_y361.daily.%Y.nc
+emission.CO2.LoFi.3hourly.flux.pattern          : ${tm5.data.input.dir}/fluxes/CO2/LoFi/3hourly/sink_cqot_v20r0.x576_y361.3hrly.%Y%m.nc
+
+CO2.oceanic flux.source.resolution.temporal     : 86400
+CO2.NEE.source.resolution.temporal              : 10800
+CO2.fossil fuel.source.resolution.temporal      : 86400
+CO2.biomass burning.source.resolution.temporal  : 86400
+
+! The NEE has an error that is not tied to the NEE flux
+CO2.NEE.sep_error                   : T
+CO2.NEE.error.routine               : LoFi_flux_aggregate_daily
+! Which variable from the daily files should I use as an error proxy?
+CO2.NEE.error.variable              : emco2hr
+! And what should I scale it by?
+CO2.NEE.error.scale                 : 0.5
+
+! 'daily cycle' just means sub-period variability, where a period is typically temporal granularity of optimization
+CO2.NEE.dailycycle                  : T
+CO2.oceanic flux.dailycycle         : T
+CO2.fossil fuel.dailycycle          : T
+CO2.biomass burning.dailycycle      : T
+CO2.dailycycle.prefix               : CO2_dailyCycle_
+CO2.dailycycle.type                 : 1

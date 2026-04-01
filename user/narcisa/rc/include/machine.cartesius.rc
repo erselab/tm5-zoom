@@ -1,0 +1,225 @@
+!
+! compiler information
+!
+
+! template settings for IBM xlf compiler:
+#include include/compiler.ifort-13.0.1.rc
+!----------------------------------------------------------------------
+! linear algebra library
+!----------------------------------------------------------------------
+
+! Which linear algebra library to use ? Should include LaPack.
+!
+! For XLF compilers the best choice is the optimized ESSL library.
+!my.linalg.lib       : essl
+! Some LaPack routines in ESSL seem to have another structure,
+! use the original instead:
+!my.linalg.lib       : lapack
+!
+! Provided with Intel compiler suite:
+my.linalg.lib       : mkl
+
+
+!
+! libraries
+!
+
+! Z library (used for compression in HDF)
+compiler.lib.z.fflags         :
+compiler.lib.z.libs           : -lz
+
+! JPEG library (used for compression in HDF)
+compiler.lib.jpeg.fflags      :
+compiler.lib.jpeg.libs        : -ljpeg
+
+! SZ library (used for compression in HDF)
+compiler.lib.sz.fflags        :
+compiler.lib.sz.libs          : -lsz
+
+! HDF4 library:
+compiler.lib.hdf4.fflags      : -I${SURFSARA_HDF4_INCLUDE}
+compiler.lib.hdf4.libs        : -L${SURFSARA_HDF4_LIB} -lmfhdf -ldf -ljpeg -lz
+
+!! NetCDF4 library:
+compiler.lib.netcdf4.fflags   : -I${SURFSARA_NETCDFF_INCLUDE}
+compiler.lib.netcdf4.libs     : -L${SURFSARA_NETCDFF_LIB} -lnetcdff
+
+!! HDF5 library:
+compiler.lib.hdf5.fflags      : -I${SURFSARA_HDF5_INCLUDE}
+compiler.lib.hdf5.libs        : -L${SURFSARA_HDF5_LIB} -lhdf5_fortran -lhdf5
+
+! MPI library: automatically included using 'mpi'ifort
+compiler.lib.mpi.fflags       :
+compiler.lib.mpi.libs         :
+
+! GRIB library:
+compiler.lib.grib.fflags      :
+compiler.lib.grib.libs        :
+
+! Lapack library:
+compiler.lib.lapack.fflags    :
+compiler.lib.lapack.libs      : -lblas -llapack
+
+! ESSL library
+compiler.lib.essl.fflags    :
+compiler.lib.essl.libs      : -lessl
+
+compiler.lib.udunits.fflags   : -I/home/ivdvelde/local/udunits/include/ 
+compiler.lib.udunits.libs     : -L/home/ivdvelde/local/udunits/lib/ -ludport  -ludunits
+cf-standard-name-table        : ${my.home_dir}/4DVAR/tm5-cy3_4dvar/input/cf-standard-name-table.xml
+
+! MKL library
+! Linker line from http://software.intel.com/en-us/articles/intel-mkl-link-line-advisor
+compiler.lib.mkl.fflags     : -I${SURFSARA_MKL_INCLUDE} -I${SURFSARA_MKL_INCLUDE}/intel64/lp64
+#if ${par.openmp}:
+compiler.lib.mkl.libs       : -L${SURFSARA_MKL_LIB} -lmkl_blas95_lp64 -lmkl_lapack95_lp64 -lmkl_intel_lp64 -lmkl_intel_thread -lmkl_core -lpthread -lm
+#else
+compiler.lib.mkl.libs       : -L${SURFSARA_MKL_LIB} -lmkl_blas95_lp64 -lmkl_lapack95_lp64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lpthread -lm
+#endif
+!
+! settings for LoadLeveler queue
+!
+
+! queue system (bsub,loadleveler)
+queue               :  loadleveler
+
+! passed directly:
+queue.ll.submit.options       :
+
+! ** queue options with same value for all steps:
+
+! space seperated list:
+queue.ll.options.default      : job_name notification initialdir account_no
+
+! job name:
+queue.ll.option.default.job_name        : ${job.name}
+
+! when to send emails : always | error | start | never | complete*
+queue.ll.option.default.notification    : never
+
+! run directory:
+queue.ll.option.default.initialdir      : ${my.run.dir}
+
+! account name:
+queue.ll.option.default.account_no      : ncuuh026
+
+! ** queue options with different values per step:
+
+! list options per step:
+queue.ll.options.init     : step_name            output error class job_type queue
+queue.ll.options.run      : step_name dependency output error class job_type node tasks_per_node environment resources queue
+queue.ll.options.done     : step_name dependency output error class job_type queue
+
+! ~ step init options
+
+queue.ll.option.init.step_name          : init
+queue.ll.option.init.output             : <auto>
+queue.ll.option.init.error              : <auto>
+queue.ll.option.init.class              : ns
+queue.ll.option.init.job_type           : serial
+queue.ll.option.init.queue              :
+
+! ~ step run options
+
+! Run classes on ECMWF/hpc
+!
+!    Name                 MaxJobCPU     MaxProcCPU  Free   Max Description
+!                        d+hh:mm:ss     d+hh:mm:ss Slots Slots
+!    --------------- -------------- -------------- ----- ----- ---------------------
+!    ns                    18:00:00      unlimited   158   320 serial/single task work
+!    np                  4+04:50:00     4+05:00:00 9999+ 9999+ parallel work
+!
+queue.ll.option.run.step_name           : run
+queue.ll.option.run.dependency          : (init == 0)
+queue.ll.option.run.output              : <auto>
+queue.ll.option.run.error               : <auto>
+!
+#if ${par.mpi} and (${par.ntask} > 1)
+queue.ll.option.run.class               : np
+queue.ll.option.run.job_type            : parallel
+queue.ll.option.run.node                : 1                           ! ok up to 32 tasks ...
+queue.ll.option.run.tasks_per_node      : ${par.ntask}                ! ok up to 32 tasks ...
+#else
+queue.ll.option.run.class               : ns
+queue.ll.option.run.job_type            : serial
+queue.ll.option.run.node                : <none>                      ! dummy ...
+queue.ll.option.run.tasks_per_node      : <none>                      ! dummy ...
+#endif
+!
+queue.ll.option.run.environment         : OMP_NUM_THREADS = ${par.nthread}
+
+! Resources in space seperated list :
+!   ConsumableMemory(781 mb)   <-- total memory per mpi task, default 25 Gb / 32 = 781 mb / cpu
+!                                    1=781, 4=3125, 8=6250
+queue.ll.option.run.resources           :
+!queue.ll.option.run.resources           : ConsumableMemory(781 mb)
+!queue.ll.option.run.resources           : ConsumableMemory(${my.ll.ConsumableMemory})
+!
+queue.ll.option.run.queue               :
+
+! ~ step done options
+
+queue.ll.option.done.step_name          : done
+queue.ll.option.done.dependency         : (run == 0)
+queue.ll.option.done.output             : <auto>
+queue.ll.option.done.error              : <auto>
+queue.ll.option.done.class              : ns
+queue.ll.option.done.job_type           : serial
+queue.ll.option.done.queue              :
+
+
+!
+! maker
+!
+
+! make command:
+#if "${my.build.configure.flags}" == "scalasca"
+! scalasca cannot do parallel builds
+maker               :  make
+#else
+maker               :  gmake -j %{build.jobs}
+#endif
+
+!
+! MPI runner
+!
+
+! Parallel Operating Environment (POE)
+! Common arguments:
+!   -procs procs               # number of processors
+!   -cmdfile <commandfile>
+!   -hostfile <hostfile>
+!   -labelio {yes | no}        # label standard output lines with pe id
+!
+mpirun.command      :  poe
+mpirun.args         :  -labelio yes -procs ${par.ntask} -cmdfile ${mpirun.cmdfile} -hostfile ${mpirun.hostfile}
+
+! name of command and host files (empty for not written):
+mpirun.cmdfile      :  ${my.basename}.cmdfile
+mpirun.hostfile     :  ${my.basename}.hostfile
+
+
+!
+! debugger
+!
+
+! debugger type: totalview | idb | kdbg
+debugger                      :  totalview
+
+! command for debugger:
+debugger.command              :  totalview -searchPath=${build.sourcedir}
+
+
+!
+! model data
+!
+
+
+! base path to various data files:
+my.data.dir             : /home/nbanda/INPUT_4DVAR 
+
+my.user.input.dir   : ${my.data.dir}
+my.home.input.dir   : ${my.data.dir}
+my.arch.input.dir   : ${my.data.dir}
+
+

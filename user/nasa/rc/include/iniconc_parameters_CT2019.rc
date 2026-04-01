@@ -1,0 +1,13 @@
+CO2.iniconc.class           : CarbonTracker
+
+iniconc.CO2.input.folder    : ${tm5.data.input.dir}/input_fields/CT2022/molefractions
+! something like 'glb3x2' or 'nam1x1' needs to be sandwiched between pre and post
+iniconc.CO2.filename.pre    : CT2022.molefrac_
+iniconc.CO2.filename.post   : _%Y-%m-%d.nc
+iniconc.CO2.maximum.date    : 2021-02-28 21:00
+iniconc.CO2.minimum.date    : 2000-01-01 00:00
+! in case the concentration field does not exist for a certain region, regrid the field from the following region
+! has to be called glb3x2 instead of glb300x200 because CT still uses the short names (grrr..!)
+iniconc.CO2.ref.region      : glb3x2
+! CO2 MBL file
+CO2.MBL.surface.file	    : ${tm5.data.input.dir}/input_fields/dei/ext/co2/web/results.web.2020-05/surface.mbl.co2

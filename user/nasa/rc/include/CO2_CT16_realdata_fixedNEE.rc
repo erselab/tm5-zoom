@@ -1,0 +1,77 @@
+CO2_nat.emission.class              : CO2_natural
+CO2_ff.emission.class               : CO2_fossil_Miller
+
+CO2_nat.biosphere flux.routine          : ReadCTFlux_bio
+! can be one of [readBioFlux_CASA, readBioFlux_SiBCASA]
+CO2_nat.fire flux.routine               : ReadCTFlux_fire
+! can be one of [readFireFlux_GFED4, readFireFlux_CT2013, readFireFlux_GFED3]
+CO2_nat.oceanic flux.routine            : ReadCTFlux_oce
+CO2_nat.terrestrial flux.routine        : readBioFireFlux
+
+carbontracker.output.root.folder    : ${tm5.data.input.dir}/fluxes/CO2/CT2016/poste_flux_1x1/daily
+carbontracker.output.file.pattern   : ${carbontracker.output.root.folder}/CT2016.flux1x1.%Y%m%d.nc
+carbontracker.output.start.date     : 2000-01-01
+carbontracker.output.end.date       : 2016-02-05
+
+CO2_nat.oceanic flux.source.resolution.temporal     : 10800
+CO2_nat.terrestrial flux.source.resolution.temporal : 10800
+CO2.fossil fuel.source.resolution.temporal          : 3600
+CO2_ff.fossil fuel.source.resolution.temporal       : 3600
+
+! Where are John Miller's latest 1x1 fluxes?
+!emissions.miller.input.dir              : ${CO2}/john/ct13_c14basev7c/eic-b2oifmf/output/fluxes/
+emissions.miller.output.dir             : ${tm5.data.input.dir}/fluxes/CO2/Miller/ct13_c14basev7c
+emissions.miller.file.pattern           : ${emissions.miller.output.dir}/%Y/%m/fossil_fluxes_1x1.nc
+! The following lines are for making 1x1 hourly fluxes for the OCO2 folks
+emissions.miller.output.basename        : fossil_fluxes_1x1.nc
+emissions.miller.input.categories       : fossil_flux_imp fossil_flux_b fossil_flux_c
+emissions.miller.output.categories      : flux_a flux_b flux_c
+emissions.miller.input.category.01.name : Miller CO2 (standard CT2013)
+emissions.miller.input.category.02.name : ODIAC
+emissions.miller.input.category.03.name : Miller CO2, distributed according to Vulcan
+! I want to run with the same fossil flux that Andy used as his fixed flux
+emissions.miller.fossil.var_name        : flux_a
+
+CO2_nat.terrestrial flux.sep_error      : T
+CO2_nat.terrestrial flux.error.routine  : ReadGrossFlux_GFED_CMS_Ott
+! The next two keys says that the error in CO2_nat should be 0.25 times the respiration
+CO2.terrestrial flux.error.proxy        : RH
+! The factor of 0.25 has been placed in the main file, because that may be changed more often
+CO2.terrestrial flux.error.proxy.factor : ${emission.CO2_nat.error.proxy.factor}
+CO2.CASA.gross_flux.pattern             : ${tm5.data.input.dir}/fluxes/CO2/GFED-CASA/2017/GFED_CMS/from_ott/GEOSCarb_CASAGFED3v2_Flux.Monthly.x720_y360.%Y.nc
+
+! What routine should be used to read the fossil fuel flux? The name is same for EDGAR and CT/Miller.
+! There used to be a routine called readFossil_annual_av, but that's no longer used.
+CO2_ff.fossil fuel.routine          : readFossil
+
+! We also want to use separate errors for the fossil fuel flux, i.e., the error
+! should be half the spread between three different inventories
+CO2_ff.fossil fuel.sep_error        : T
+CO2_ff.fossil fuel.error.routine    : readFossilSpread
+! The actual premultiplier has been placed in the top level rc file because that may be changed frequently
+emission.CO2_ff.fossil.input.dir    : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu/%Y/%m
+
+consolidated.flux.output.dir        : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu
+
+CO2_nat.terrestrial flux.dailycycle : T
+CO2_nat.oceanic flux.dailycycle     : T
+!CO2_nat.emission.dailycycle         : T ! to be obsoleted
+CO2_nat.dailycycle.prefix           : CO2_nat_dailyCycle_
+CO2_nat.dailycycle.type             : 1
+
+! If you change the following to 'T', also change CO2_ff.emission.class to CO2_fossil_CDIAC_diurnal
+CO2_ff.fossil fuel.dailycycle       : T
+!CO2_ff.emission.dailycycle          : T ! to be obsoleted
+CO2_ff.dailycycle.prefix            : CO2_ff_dailyCycle_
+CO2_ff.dailycycle.type              : 1
+! Ray Nassar's hourly scaling
+CO2_ff.daily.scaling.factor         : ${tm5.data.input.dir}/fluxes/CO2/diurnal_scale_factors.nc
+CO2_ff.weekly.scaling.factor        : ${tm5.data.input.dir}/fluxes/CO2/weekly_factors_scale_China.nc
+CO2_ff.emission.weeklycycle         : F
+
+!! For the pure CO2 tracer
+!CO2.emission.class                  : CO2
+!CO2.emission.dailycycle             : T
+!CO2.dailycycle.type                 : 1
+!CO2.dailycycle.prefix               : CO2_dailyCycle_
+!CO2.terrestrial flux.sep_error      : T

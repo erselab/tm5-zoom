@@ -1,0 +1,4 @@
+! The file below will not exist. It will be written out by the Observation class
+input.station.filename              : ${output.point.input.dir}/stationlist_${my.tracer.name}.dat
+output.station.meteo                : T
+output.station.timeseries.filename  : ${input.station.filename}

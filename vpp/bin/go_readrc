@@ -1,0 +1,148 @@
+#! /bin/sh -e
+
+# --- definitions ---
+
+prog=`basename $0`
+
+# --- help ---
+
+DisplayHelp ()
+{
+${PAGER:-/usr/bin/less} << EOF
+$prog                     General Objects 
+
+NAME
+  $prog - read data value from a resource file
+ 
+SYNOPSIS
+  go_readrc <rcfile> <key> [<default>]
+  go_readrc -h|--help
+ 
+DESCRIPTION
+  A recourcefile is a text file with key/data pairs, usefull
+  to initialize programs (scripts, Fortran, etc).
+  The format of the <rcfile> is chosen close to the standard X resources:
+
+    * Comment lines start with '!'
+
+    * A key/data pair has the format:
+        <key> : <value>
+      where the white space (space or tabs) is optional.
+      The <key> consists of letters, numbers, '_', and '.' .
+      
+  Example of a valid rcfile:
+
+    ! Specify an output directory:
+    output.path : d/
+  
+  Given a text <key>, the <rcfile> is scanned for a line starting
+  with this key; all text behind the ':' is written to the standard output. 
+  Example of usage in sh script:
+  
+    output_root=\`go_readrc test.rc output.path\`
+    
+  If the <key> is not found, an error message is issued,
+  unless a <default> is supplied which is then written to standard output.
+  
+PREPROCESSING
+  The rcfile might be preprocessed by go_pprc,
+  to expand environment variables.
+    
+EXIT STATUS
+  Non zero in case of any error.
+  
+VERSION
+  1.0 Original.
+  1.1 Bug fixed: '\t' does not mean tab as I expected; removed.
+  1.2 Introduction of optional default value.
+
+SEE ALSO
+  X, go_pprc
+  
+AUTHOR
+  Arjo Segers
+EOF
+exit 0
+}
+
+ErrorMessage ()
+{
+  echo "ERROR in $prog: $1" 1>&2
+  echo "  Use '$prog -h' for information." 1>&2
+  exit 1
+}
+
+# --- arguments ---
+
+rcfile=''
+rckey=''
+default=''
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -h | --help )
+      DisplayHelp
+      ;;
+    -* )
+      ErrorMessage "unknown option '$1' ..."
+      ;;
+    * )
+      if [ -z "${rcfile}" ]; then
+        rcfile=$1
+      elif [ -z "${rckey}" ]; then
+        rckey=$1
+      elif [ -z "${default}" ]; then
+        default=$1
+      else
+        ErrorMessage "unknown argument '$1'"
+      fi
+      ;;
+  esac
+  shift
+done
+
+if [ -z "${rcfile}" -o -z "${rckey}" ]; then
+  ErrorMessage "missing arguments"
+fi
+
+# --- begin ---
+
+# does the rcfile exist?
+if [ ! -e ${rcfile} ]; then
+  ErrorMessage "rcfile '${rcfile}' does not exist ..."
+fi
+
+# replace '.' in the rckey by '\.'
+rckeydots=`echo ${rckey} | sed -e 's/\./\\\\./g'`
+
+# A key-data line has the following synopsis:
+#
+#    <begin-of-line><key>[<wspace>]:[<wspace]<data>
+#
+# where <wspace> denote tabs or spaces. SORRY, NO TABS ...
+# Set regular expression for such a line except the <data> part;
+# this expression is used to search for a key and to extract
+# the data part:
+re="^${rckeydots} *: *"
+
+# set grep command to select matching lines:
+selectlinecmd="/bin/egrep '${re}' ${rcfile}"
+
+# count number of hits; should be exactely 1 ...
+nfound=`eval ${selectlinecmd} | /usr/bin/wc -l`
+if [ ${nfound} -eq 0 ]; then
+  if [ -z "${default}" ]; then
+    ErrorMessage "key '${rckey}' not found in ${rcfile} ..."
+  else
+    echo ${default}
+    exit 0
+  fi
+elif [ ${nfound} -gt 1 ]; then
+  ErrorMessage "key '${rckey}' found ${nfound} times in $rcfile ..."
+fi
+
+# extract the data part for this key;
+# substitute an empty string for the 'key : ' part;
+# output is written to standard output:
+eval ${selectlinecmd} | /bin/sed -e "s/${re}//"
+

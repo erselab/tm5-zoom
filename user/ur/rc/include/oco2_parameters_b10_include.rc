@@ -1,0 +1,48 @@
+CO2.OCO2.instrument.group                   : 3
+
+OCO2.daily.file.prefix                      : TM5-4DVAR.vCy3-1.4.histo_inputs.
+
+satellite.OCO2.ACOS.CO2.data.folder         : ${tm5.data.input.dir}/observations/satellite/OCO-2/Retrievals/NASA/lite_files/v10r
+satellite.OCO2.ACOS.CO2.level1.versions     : B10206Ar
+satellite.OCO2.ACOS.CO2.datetime.pattern    : %y%m%d_
+satellite.OCO2.ACOS.CO2.inputfile.prefix    : oco2_LtCO2_
+satellite.OCO2.ACOS.CO2.inputfile.suffix    : .nc4
+
+! Do we use warn levels or quality flag for filtering? 'F' means use warn levels, 'T' means use quality flag as well
+satellite.OCO2.ACOS.quality_flag            : T
+
+! Do we read the samples we are not going to assimilate?
+satellite.OCO2.ACOS.CO2.sample.all          : F
+
+! sampling strategy
+! 2 for instantaneous, 3 for symmetric
+satellite.OCO2.CO2.sampling.strategy : 3
+
+#if "${CO2.OCO2.optim.bias_param}" == "T":
+satellite.OCO2.ACOS.CO2.varname             : xco2_raw
+satellite.OCO2.ACOS.CO2.correct.fp_bias     : T
+#else
+satellite.OCO2.ACOS.CO2.varname             : xco2
+#endif
+
+! If we want to inflate the XCO2 errors according to the presence and absence of nearest neighbors, what are the extents
+! of the bins in space and time? Time in seconds, distance in km. For these to matter, set satellite.OCO2.CO2.error.inflate
+! to true somewhere (preferably in the top level rc file). OCO2 orbits Earth once every ~98 minutes, and here we don't want to
+! include successive orbits. So we set the binning time to 1 hour, and the binning length to about 1 grid cell at global 1x1
+! resolution, or 111 km.
+satellite.OCO2.CO2.error.binning.time	: 3600
+satellite.OCO2.CO2.error.binning.length : 100
+
+! Check the following variables for invalid values, because they must be valid
+satellite.OCO2.ACOS.check.valid_vars        : latitude longitude Xco2 Xco2_err pres_levels surf_pres avg_kernel co2_apri
+
+! Variables [latitude, longitude, date, xco2, xco2_uncertainty, pressure_levels, Retrieval/psurf, co2_profile_apriori,
+! xco2_averaging_kernel] are read in by default. Here we can define a list of additional variables that need to be
+! read in for diagnostic purposes. If we're optimizing the bias correction, we need a few more as well.
+satellite.OCO2.ACOS.auxiliary.variables     : xco2 sounding_id xco2_quality_flag Retrieval/surface_type Sounding/operation_mode Sounding/footprint \
+					      Retrieval/dpfrac Retrieval/co2_grad_del Retrieval/dws Retrieval/dp_sco2 Retrieval/aod_sulfate Retrieval/aod_oc
+
+! Variables to be copied to the aggregated_obs files from the input files
+satellite.CO2.OCO2.agg_file.aux_vars.input  : operation_mode surface_type xco2_quality_flag sounding_id
+! A similar list from the departure files can be set by the following key (default none)
+! satellite.CO2.OCO2.agg_file.aux_vars.departure  :

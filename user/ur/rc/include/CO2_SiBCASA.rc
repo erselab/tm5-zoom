@@ -1,0 +1,95 @@
+CO2.emission.class                  : CO2_Emissions
+
+emission.CO2_nat.bio.input.dir      : ${tm5.data.input.dir}/fluxes/CO2/CT2013/CASA GFED 3.1/ei-const
+emission.CO2_nat.bio.input.file     : fluxes_%Y%m.nc
+emission.CO2_nat.fire.input.dir     : ${tm5.data.input.dir}/fluxes/CO2/GFED3.1
+emission.CO2_nat.fire.monthly.file  : GFED3.1_%Y%m_CO2.txt
+emission.CO2_nat.fire.daily.file    : daily/%Y/fraction_emissions_%Y%m%d.nc
+emission.CO2_nat.fire.hourly.file   : 3-hourly/%Y/fraction_emissions_%Y%m.nc
+emission.CO2_nat.ocean.input.dir    : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu/%Y/%m
+emission.CO2_nat.sibcasa.dir        : ${tm5.data.input.dir}/fluxes/CO2/gfed4_daily_sibcasa_3hr
+
+! Where are John Miller's latest 1x1 fluxes?
+emissions.miller.input.dir          : /scratch1/portfolios/BMC/co2/john/ct13_c14basev7c/eic-b2oifmf/output/fluxes
+emissions.miller.output.dir         : ${tm5.data.input.dir}/fluxes/CO2/Miller/ct13_c14basev7c
+! In the OSSE, prior = CDIAC/Miller
+emissions.miller.fossil.var_name    : flux_a
+
+! The next two keys says that the error in CO2_nat should be 0.25 times the respiration
+! The following key can be 'resp' or 'GPP' for CASA GFED 3.1, 'resp' or 'gpp' for Sib-CASA GFED 4
+emission.CO2_nat.error.proxy        : resp
+! The key below is the only difference between this 'loosebio' file and the vanilla file
+emission.CO2_nat.error.proxy.factor : 0.5
+! Now use a key to tell Precon to use this error instead of the factor * flux
+CO2.terrestrial flux.sep_error      : T
+
+emission.CO2_ff.fossil.input.dir    : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu/%Y/%m
+
+consolidated.flux.output.dir        : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu
+!consolidated.bio.flux.dir           : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b2ocfou
+!consolidated.oce.flux.dir           : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu
+!consolidated.fire.flux.dir          : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b2ocfou
+!consolidated.fos.flux.dir           : ${tm5.data.input.dir}/fluxes/CO2/CT2013/unopt/ei-b3oifmu
+
+! Ray Nassar's hourly scaling
+CO2_ff.daily.scaling.factor         : ${tm5.data.input.dir}/fluxes/CO2/diurnal_scale_factors.nc
+CO2_ff.weekly.scaling.factor        : ${tm5.data.input.dir}/fluxes/CO2/weekly_factors_scale_China.nc
+CO2_ff.emission.weeklycycle         : F
+
+! For the pure CO2 tracer
+CO2.terrestrial flux.dailycycle     : T
+CO2.oceanic flux.dailycycle         : T
+CO2.fossil fuel.dailycycle          : T
+CO2.dailycycle.prefix               : CO2_dailyCycle_
+CO2.dailycycle.type                 : 1
+
+CO2.oceanic flux.routine            : readOceFlux
+CO2.terrestrial flux.routine        : readBioFireFlux
+CO2.fossil fuel.routine             : readFossil_CT
+CO2.biosphere flux.routine          : readBioFlux_SiBCASA
+CO2.fire flux.routine               : readFireFlux_GFED4
+CO2.terrestrial flux.gross.routine  : readGrossFlux_SibCASA
+
+CO2.oceanic flux.source.resolution.temporal     : 10800
+CO2.terrestrial flux.source.resolution.temporal : 10800
+CO2.fossil fuel.source.resolution.temporal      : 10800
+
+! Variables for climatologically extrapolating prior fluxes to more recent years
+! We can choose to extrapolate CASA ('casa'), CT2013 ('ct2013'), or SiB-CASA ('sibcasa') fluxes
+! 'casa' refers to what Andy has, 'sibcasa' refers to Ivar's files
+flux.extrapolate                    : sibcasa
+
+#if "${flux.extrapolate}" == "ct2013"
+flux.extrapolate.input.dir          : ${consolidated.flux.output.dir}
+flux.extrapolate.input.file         : flux_%Y%m.nc
+flux.extrapolate.vars               : fossil_flux_imp ocn_flux_opt
+flux.average.vars                   : bio_flux_opt fire_flux_imp
+flux.steps.per.day                  : 8
+flux.existing.year.start            : 2000
+flux.existing.year.end              : 2012
+! The following is a list of years for which to produce fluxes, and we have already done 2013 and 2014
+flux.extend.years                   : 2015
+
+#elif "${flux.extrapolate}" == "casa"
+flux.extrapolate.input.dir          : ${emission.CO2_nat.bio.input.dir}
+flux.extrapolate.input.file         : ${emission.CO2_nat.bio.input.file}
+flux.extrapolate.vars               :
+flux.average.vars                   : GPP resp NEE
+flux.steps.per.day                  : 16
+flux.existing.year.start            : 2000
+flux.existing.year.end              : 2012
+! The following is a list of years for which to produce fluxes, and we have already done 2013 and 2014
+flux.extend.years                   : 2015
+
+#elif "${flux.extrapolate}" == "sibcasa"
+flux.extrapolate.input.dir          : ${emission.CO2_nat.sibcasa.dir}
+flux.extrapolate.input.file         : biofireparams_sibcasa_ei_%Y%m.nc
+flux.extrapolate.vars               :
+flux.average.vars                   : gpp resp nep bb
+flux.steps.per.day                  : 8
+flux.existing.year.start            : 2000
+flux.existing.year.end              : 2014
+! The following is a list of years for which to produce fluxes, and we have already done 2013 and 2014
+flux.extend.years                   : 2015
+
+#endif

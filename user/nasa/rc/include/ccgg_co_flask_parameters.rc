@@ -1,0 +1,37 @@
+CO.obs.point.class          : Flask_and_Aircraft_CO
+CO.departures.point.class   : CCGG_CO_dep
+
+ccgg.co.data.folder         : ${tm5.data.input.dir}/observations/point/CCGG/co
+ccgg.co.flask.filename      : co_ccg_flask_bg_1998-2018_pairaveraged.txt
+ccgg.co.aircraft.filename   : co_ccg_aircraft_all_1998-2018_pairaveraged.txt
+
+CO.assim.ccg_surface        : T
+CO.assim.ccg_aircraft       : F
+! The following keys are false by default. Set to true in the main file if
+! you want to assimilate any of them
+!CO.assim.gatti.aircraft     : F
+!CO.assim.gatti.surface      : F
+!CO.assim.ATTO               : F
+
+CO.point.sampling.strategy  : 3
+CO.point.sampling.error     : 3.0
+
+! The sampling errors should be according to altitude
+! The syntax is 'alt1,err1;alt2,err2,...', meaning that 0-alt1 has err1, alt1-alt2 has err2, etc.
+CO.aircraft.sampling.error  : 1500.0,4.0;20000.0,2.0
+
+gatti.co.profile.sites      : alf man rba sah san tab tef
+gatti.co.surface.sites      : abp cam ita nat sal
+gatti.co.data.folder        : ${tm5.data.input.dir}/observations/point/INPE/2019-06-17
+
+point.CO.only.obs.error     : T
+
+! Error to assign to CO observations, to prevent them being assimilated
+CO.point.unassimilate.mdm   : 1.0e+10 ! ppb
+
+output.point.CO.minerror    : 0.1 ! ppb
+
+! A table to translate 3-letter codes to site names
+gggrn.site.table            : ${my.home}/input/gggrn_site_table.csv
+
+ATTO.merged.file        : ${tm5.data.input.dir}/observations/point/Jena/ATTO/ATTO_Pic89_ir_r20171128a_f.dat

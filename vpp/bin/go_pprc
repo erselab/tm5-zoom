@@ -1,0 +1,154 @@
+#! /bin/sh -e
+
+# --- definitions ---
+
+prog=`basename $0`
+
+
+# --- help ---
+
+DisplayHelp ()
+{
+${PAGER:-less} << EOF
+
+NAME
+  ${prog} - preprocess rcfile for input to go_readrc
+ 
+SYNOPSIS
+  go_pprc <rcfile>
+  go_pprc -h|--help
+ 
+DESCRIPTION
+  The resourcefile <rcfile> is preprocessed and written to standard output.
+  The following operations are performed:
+
+    o  Expansion of environment variables:
+              workdir : \$HOME/tmp
+       is expanded to:
+              workdir : $HOME/tmp
+       In fact, the rcfile is surrounded by double quotes (\"...\") and 
+       echo'd to standard output. Therefore, except environment variables 
+       also the standard output of shell commands surrounded by \`...\` 
+       is inserted. See the sh manual about double quoting.
+       
+    o  If a line starts with:
+         #eval
+       then the text after '#eval' is evaluated as a /bin/sh command.
+       This is done BEFORE further processing!
+       Therefore, if the command defines a new shell variable,
+       it is expanded as described before. 
+       Example:
+         
+         #eval RUNDIR=/scratch/run/exp1
+         prog.bindir : \${RUNDIR}/bin
+         prog.libdir : \${RUNDIR}/lib
+         
+       is expanded into (the '#eval' is replaced by '!evaluated'):
+       
+         !evaluated RUNDIR=/scratch/run/exp1
+         prog.bindir : /scratch/run/exp1/bin
+         prog.libdir : /scratch/run/exp1/lib
+         
+EXIT STATUS
+  Non zero in case of any error.
+  
+SEE ALSO
+  go_readrc, sh
+
+HISTORY
+  1.0 Original
+  1.1 Debugged.
+  1.2 Removed preprocessor.
+  1.3 Introduced '#eval' directive.
+
+  
+AUTHOR
+  Arjo Segers
+
+EOF
+exit 0
+}
+
+#function ErrorMessage
+ErrorMessage ()
+{
+  echo "ERROR in $prog: $1" 1>&2
+  echo "  Use '$prog -h' for information." 1>&2
+  exit 1
+}
+
+# --- arguments ---
+
+rcfile=''
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -h | --help )
+      DisplayHelp
+      ;;
+    -* )
+      if [ -z "${rcfile}" ]; then
+        ErrorMessage "unknown option '$1' ..."
+      fi
+      ;;
+    * )
+      if [ -z "${rcfile}" ]; then
+        rcfile=$1
+      fi
+      ;;
+  esac
+  shift
+done
+
+if [ -z "${rcfile}" ]; then
+  ErrorMessage "missing argument"
+fi
+
+
+# --- begin ---
+
+# does the rcfile exist?
+if [ ! -f ${rcfile} ]; then
+  ErrorMessage "rcfile '${rcfile}' does not exist ..."
+fi
+
+# # Run the rcfile through the preprocessor first.
+# # Prevent space in macro substitution; replace #{... } by ... .
+# # Expand environment variables; surround the file with: echo "...."
+# # The output of the preprocessor is inserted inside the "..." through
+# # surrounding by `..`. References to environment variables produced
+# # by `..` are however not expanded; therefore, the echo command is
+# # surrounded by:  eval "..." .
+# # Ensure that all "-signs survive; replace " by \\".
+# # Some problems with '-signs in comments; replaced by '' and replaced again.
+#
+# tempfile="${rcfile}.tmp.c"
+# /bin/cat ${rcfile} | /bin/sed s/\'/\'\'/g > ${tempfile}
+#
+# #if [ "$ppok" = "0" ]; then
+# #  ppcommand="${pp} ${ppargs_default} ${ppargs}"
+# #else
+#   ppcommand='/bin/cat'
+# #fi
+#
+# eval "echo \"
+# `${ppcommand} ${tempfile} \
+#   | /bin/sed -e 's/#{ *\([^ ]*\) *}/\1/g' -e 's/"/\\\\"/g' -e s/\'\'/\'/g`
+# \""
+#
+# /bin/rm -f ${tempfile}
+#
+#
+
+#
+# Evaluate all shell commands after '#eval'.
+#
+eval "`/bin/egrep '^#eval' ${rcfile} | /bin/sed -e 's/#eval//'`"
+
+#
+# Replace '#eval' with '!evaluated' .
+# Ensure that " survives; replace " with \\" .
+# Expand shell variables with the 'echo' command.
+#
+eval "echo \"`/bin/cat ${rcfile} | /bin/sed -e 's/#eval/!evaluated/' -e 's/"/\\\\"/g'`\""
+

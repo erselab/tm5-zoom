@@ -1,0 +1,40 @@
+CO2.obs.sat.class                       : RemoTeC_2_3_7
+CO2.departures.sat.class                : RemoTeC_2_3_7
+
+GOSAT.CO2.remotec.data.folder           : ${tm5.data.input.dir}/observations/GOSAT/SRON/V2.3.7
+GOSAT.CO2.remotec.inputfile.pattern     : %Y/ESACCI-GHG-L2-CO2-GOSAT-SRFP-%Y%m%d-fv1.nc
+GOSAT.CO2.remotec.exclude.mediumgain    : T
+GOSAT.CO2.remotec.errors.inflate        : T
+GOSAT.CO2.remotec.binning.time          : 2700.0
+GOSAT.CO2.remotec.binning.length        : 280.0
+GOSAT.CO2.remotec.quality.flag          : T
+! Do we copy over fields such as L1B_NAME and ACOSID that uniquely identify each sounding?
+GOSAT.CO2.remotec.unique.id             : T
+! sampling strategy
+! 2 for instantaneous, 3 for symmetric
+GOSAT.CO2.remotec.sampling.strategy     : 3
+
+GOSAT.CO2.remotec.optim.bias            : ${CO2.optimize.sat.bias.parameter}
+! The key below controls whether we read the bias-corrected XCO2 or the uncorrected XCO2
+#if "${GOSAT.CO2.remotec.optim.bias}" == "T"
+GOSAT.CO2.remotec.varname               : raw_xco2
+#else
+GOSAT.CO2.remotec.varname               : xco2
+#endif
+
+output.satellite.meteo.CO2              : F
+sat.CO2.only.obs.error                  : T
+CO2.satellite.unassimilate.mdm          : 1e+30 ! ppm
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period           : m
+output.satellite.errors                 : neighbors
+output.satellite.interpolation          : 3
+
+! The bias correction for RemoTeC 2.3.7 XCO2 is as follows:
+! land gain H: XCO2_corr = XCO2_raw * (a0 + a1 * aerosol_filter)        a0 = 1.002837, a1 = 2.1176e-5
+! land gain M: XCO2_corr = XCO2_raw * (a2 + a3 * aerosol_filter)        a2 = 1.004551, a3 = 3.13745e-6
+! ocean glint: XCO2_corr = XCO2_raw * a4                                a4 = 1.008349
+CO2.sat.bias.num_params                 : 5
+CO2.sat.bias.init_params                : 1.002837  2.1176e-5  1.004551  3.13745e-6  1.008349
+CO2.sat.bias.init_param.errs            : 0.01      1.0e-5     0.01      1.0e-6      0.01

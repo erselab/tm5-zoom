@@ -1,0 +1,64 @@
+!================================================================
+! chemistry
+!------------------
+my.chemistry.inputdir : ${my.input.dir}/chemistry
+!------------------
+! chemistry field choices:
+! Spivakovsky: 1; Echam: 2
+chemistry.oh.choice       : 1
+! Cambridge: 1, Bruehl: 2, Echam: 3
+chemistry.cl.choice       : 2
+chemistry.o1d.choice      : 2
+chemistry.oh.strat.choice : 2
+!------------------
+! scaling factors:
+#if "${chemistry.oh.choice}" == "1"
+chemistry.oh.scale        : 0.92
+#endif
+
+!================================================================
+! isotopic fractionations
+!------------------
+d13C.R_vpdb : 0.0112372
+chemistry.kie.soil       : 1.02    !
+chemistry.kie.oh         : 1.0055  ! Sander et al., 2006
+chemistry.kie.cl         : 1.066   ! Saueressig et al., 1995 (temperature dependency not implemented)
+chemistry.kie.o1d        : 1.013   ! Saueressig et al., 2000
+
+!================================================================
+! emissions
+!------------------
+PyShell.em.filename   : ${output.dir}/emission.nc4
+
+emission.category.names : enteric_fermentation,manure,rice,waste_waters,landfills,biomass_burning,residential,coal,oil_production,gas,road_transport,oil_combustion,wetlands,wetsoils,peats,geology,termites
+
+emission.category.hcortype  : g
+emission.category.tcortype  : e
+emission.category.tres      : monthly
+emission.category.optimize  : 0
+
+emission.category.CH4.uncertainty : 20.0
+emission.category.CH4.hcorlen     : 500
+emission.category.CH4.tcorlen     : 3
+emission.category.C13CH4.uncertainty : 5.
+emission.category.C13CH4.hcorlen     : 2000
+emission.category.C13CH4.tcorlen     : 600
+
+emission.category.enteric_fermentation.d13C : -64, 3
+emission.category.manure.d13C               : -54, 3
+emission.category.rice.d13C                 : -65, 5
+emission.category.waste_waters.d13C         : -50, 10
+emission.category.landfills.d13C            : -54, 8
+emission.category.biomass_burning.d13C      : -23.6, 1.5
+emission.category.residential.d13C          : -32, 5
+emission.category.coal.d13C                 : -47, 5
+emission.category.oil_production.d13C       : -42, 5
+emission.category.gas.d13C                  : -42, 5
+emission.category.road_transport.d13C       : -22, 1.5
+emission.category.oil_combustion.d13C       : -32, 5
+emission.category.wetlands.d13C             : -60, 3
+emission.category.wetsoils.d13C             : -65, 3
+emission.category.peats.d13C                : -68, 3
+emission.category.geology.d13C              : -42, 5
+emission.category.termites.d13C             : -63, 5
+

@@ -1,0 +1,37 @@
+#include ${my.home}/rc/include/jobs_include.rc
+
+! apply global budgets ?
+budget.global               : False
+
+! should the save file contain the full mass arrays (padded), or only the geographically relevant portion?
+restart.file.contains.padded.mass   : F
+restart.correct.mixing.ratio        : T
+restart.overwrite.mass              : F
+
+! enable chemistry (T|F) ?
+proces.chemistry          : T
+
+!my.tm5.define               : slopes with_zoom with_budgets without_wet_deposition without_photolysis with_${my.linalg.lib}
+my.tm5.define               : slopes with_zoom without_wet_deposition without_photolysis with_${my.linalg.lib}
+
+dry_deposition.store_vd     : T
+dry_deposition.store_vd.dir : ${my.run.dir}/dry_dep_velocity
+dry_deposition.inputdir     : ${tm5.data.input.dir}/dry_dep_CO
+tipp.bc.inputdir            : ${tm5.data.input.dir}/OH
+tipp.region.name            : glb100x100
+tipp.hybrid.name            : ml60
+
+! OH data
+!  OH_TM5 = 1
+!  OH_Bergamaschi = 2          # ${tipp.bc.inputdir}/k_CH4.hdf
+!  OH_Spivakovsky_Bruehl = 3
+! OH_MESSY = 4
+oh.choice                   : 3
+oh.scale                    : 0.92
+!oh.choice                   : 4
+!oh.scale                    : 2.0
+OH.inputdir                 : ${tm5.data.input.dir}/chemistry/OH
+OH.region.name              : glb100x100
+OH.hybrid.levels            : ml60
+!OH.MESSY.inputdir           : ${tm5.data.input.dir}/chemistry/MESSY
+!OH.MESSY.outputdir          : ${my.run.dir}/OH/MESSY

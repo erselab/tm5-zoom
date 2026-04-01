@@ -1,0 +1,46 @@
+CO2.obs.sat.class                           : OCO2_Baker_Common
+CO2.departures.sat.class                    : OCO2
+my.postprocess.class                        : ObsPack_OCO2_ACOS
+
+CO2.sat.instruments                         : OCO2
+CO2.OCO2.instrument.group                   : 3
+
+CO2.optimize.sat.bias.parameter             : F
+
+satellite.OCO2.CO2.common_input             : ${tm5.data.input.dir}/observations/satellite/OCO-2/L4_MIP/B10_highlat/OCO2_b10_highlat_10sec_GOOD_r1.nc4
+
+! What does the variable data_type denote?
+satellite.OCO2.CO2.baker.data_types         : LN,1 LG,2 Ltarget,3 Ltransition,4 ON,5 OG,6 Otarget,7 Otransition,8 Mixed,9
+
+satellite.OCO2.CO2.restrict.vars            : assimilate_flag
+! Restrict to assimilate_flag=1
+satellite.OCO2.CO2.restrict.assimilate_flag : 0.5 1.5
+
+! sampling strategy
+! 2 for instantaneous, 3 for symmetric
+satellite.OCO2.CO2.sampling.strategy        : 3
+
+satellite.OCO2.CO2.varname                  : xco2
+
+output.satellite.meteo.CO2                  : F
+! We need to read in the suggested model error and use that if the following is T
+sat.CO2.only.obs.error                      : F
+CO2.satellite.unassimilate.mdm              : 1e+30 ! ppm
+
+! Dave Baker has only averaged QF=0 soundings, so no need to further filter by QF
+satellite.OCO2.quality_flag                 : F
+
+! Auxiliary variables to read for diagnostic purposes
+satellite.OCO2.CO2.auxiliary.variables      : xco2_apriori dp surface_type operation_mode altitude sounding_id data_type assimilate_flag
+
+! Variables to be copied to the aggregated_obs files from the input files
+satellite.CO2.OCO2.agg_file.aux_vars.input  : operation_mode surface_type sounding_id data_type assimilate_flag
+
+! Some generic satellite keys are instrument-dependent, so we define them here instead of in satellite_parameters.rc
+output.satellite.split.period               : d
+output.satellite.errors                     : 2d
+output.satellite.interpolation              : 3
+!output.satellite.add.model_error            : F
+
+satellite.CO2.daily.summary.files          : T
+satellite.CO2.daily.summary.instruments    : OCO2

@@ -1,0 +1,24 @@
+CO2.iniconc.class                   : Miller_CO2
+CO2_nat.iniconc.class               : Miller_CO2_nat
+CO2_ff.iniconc.class                : Miller_CO2_ff
+C_D14C.iniconc.class                : Miller_CD14C
+
+iniconc.CO2.miller.13CO2.bio.eps    : 15.0
+iniconc.CO2.miller.13CO2.oce.eps    : 2.0
+
+del13co2.timeseries                 : ${my.home}/input/mbl_del13co2.dat
+
+! We will read John Miller's mixing ratios instead of his restart files. The model run we will use for this is
+! /scratch3/BMC/co2/john/ct13_c14basev7a/eic-b2oifmf/output/
+! His output is organized in weekly folders, so we will need the starting date.
+iniconc.miller.run.folder           : /scratch3/BMC/co2/john/ct13_c14basev7a/eic-b2oifmf/output
+iniconc.miller.starting.date        : 2000-01-01
+iniconc.miller.ending.date          : 2012-12-29
+iniconc.miller.fallback.region      : glb3x2
+iniconc.miller.fossil.tracer        : ff
+iniconc.miller.production.tracer    : c14prodb
+! The production field in John's TM5 run contains the 1.6/2.02 factor, but not the additional 0.855 factor to match the NWR decadal
+! trend. However, his sav files, which I read to make the fluxes, do not have even the 1.6/2.02 applied. That is why the value below
+! is different from C_D14C.emission.cosmogenic.scale.
+iniconc.miller.cosmogenic.scale     : 0.855
+iniconc.miller.biodis.scale         : ${C_D14C.emission.biodis.scale}

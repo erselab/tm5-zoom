@@ -1,0 +1,107 @@
+! Change the following keys to 'glb100x100' and 'T' read global 1x1 meteo, and write them out
+my.meteo.resol      : coarsened
+my.tmm.output       : F
+
+! common folders for this tree
+#include include/folders_pleiades.rc
+
+! common job characteristics
+#include include/jobs_co2.rc
+
+! variables unique to this run
+my.project  : fused_ocean-oco2v9
+
+! base and projects
+my.source.dirs  : ${my.projects.basic} proj/openmp_speedups proj/tmm_read_once
+
+! What tracers/data to assimilate? By default all are true, only need to set the false ones
+CO2.satellite.assimilate            : T
+CO2.point.assimilate                : T
+
+! outputs and adjoint inputs
+output.satellite                    : T
+adjoint.input.satellite             : T
+output.satellite.verbose            : F
+#include ${my.home}/rc/include/satellite_parameters.rc
+#include include/measures_fused.rc
+MEASURES.fused.release				: Fusion_Jun2015_to_Dec2016_OCO2Only
+MEASURES.fused.mode                 : OceanGL
+
+output.point                        : F
+adjoint.input.point                 : F
+output.point.verbose                : F
+#include ${my.home}/rc/include/point_parameters.rc
+#include include/co2_obspack-GV4.0+NRT4.2+JR2.1+ORCAS2.0_obs_parameters.rc
+
+output.station.timeseries           : F
+output.station.verbose              : F
+#include ${my.home}/rc/include/station_parameters.rc
+output.totalcol                     : F
+#include ${my.home}/rc/include/totalcol_parameters.rc
+output.tccon                        : F
+#include ${my.home}/rc/include/tccon_station_parameters.rc
+output.mix                          : F
+#include ${my.home}/rc/include/mix_output_parameters.rc
+output.flux1x1                      : F
+#include ${my.home}/rc/include/flux1x1_output_parameters.rc
+
+! tracer parameters that are not changed from run to run
+my.tracer           : CO2
+my.tracer.name      : CO2
+#include include/CO2_parameters.rc
+
+! emission
+#include ${my.home}/rc/include/pyshell_emission.rc
+#include include/co2_flux_CTE_climatology.rc
+
+! optimizer, preconditioner and gradient test
+optimize.emission                       : T
+optimize.initialconcentration           : F
+optimize.parameter                      : F
+optimize.gradient.norm.reduction        : 1e6
+optimize.maximum.iterations             : 200
+optimize.fixed.iterations               : 50
+optimize.alpha.start                    : 1.0 ! for the gradient test
+optimize.alpha.decrement                : 0.1
+optimize.alpha.minimum                  : 1e-16
+
+#include ${my.home}/rc/include/congrad-mc_sat_only.rc
+! Since we are doing a Monte Carlo estimation, we need to not overwrite daily cycle files
+CO2.daily_cycle.overwrite				: F
+
+! postprocessing
+#include include/vpp_oco2_measures.rc
+
+! machine-specific settings, some for compiling
+my.machine                  : pleiades
+my.build.configure.flags    : optim-fast
+#include include/machine.${my.machine}.rc
+#include ${my.home}/rc/include/tm5-expert.rc
+
+#include ${my.home}/rc/include/meteo-ei-nc.rc
+
+! model geometry, region definition and settings
+my.nlay             : 25
+LEVS                : tropo${my.nlay}
+my.zoom             : glb3x2
+#include ${my.home}/rc/include/zoom-${my.zoom}.rc
+
+! starting fields
+!  1  coldstart with initial fields set to 0
+!  2  coldstart with initial fields computed
+!       in sr trace1 in sources_sinks...
+!  3  coldstart with initial
+!       fields read from model output (save file)
+!  4  coldstart with initial
+!       fields read from model output stored
+!       in mixing ratio (no slopes).
+!  5  coldstart with initial
+!       fields read from an mmix output file
+!       in mixing ratio (no slopes, missing field set to zero)
+!
+
+istart              		: 2
+start.2.iniconc_from_file	: T
+start.2.iniconcfile    		: ${tm5.data.input.dir}/starting_fields/${my.tracer.name}/${my.zoom}/${my.meteo.class}/${LEVS}/CT2017/CT2017_20150601.nc4
+
+#include include/iniconc_parameters_CT-CO2_pleiades.rc

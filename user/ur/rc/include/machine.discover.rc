@@ -1,0 +1,144 @@
+! user infomation, including email addresses
+#include include/user_info.rc
+
+!
+! compiler information
+!
+#include include/compiler.ifort-19.1.0.rc
+
+my.smtp.server      : borgmx1
+! Sender of status messages
+my.email.sender     : ${USER}@discover.nccs.nasa.gov
+
+! Define a processor type, between 'haswell', 'sandy bridge', 'sky lake' or 'cascade lake'
+my.processor.type   : cascade lake
+vpp.processor.type  : cascade lake
+
+! OpenMP related settings:
+#if ${par.openmp} :
+
+! threads per task:
+#if "${my.processor.type}" in ["sandy bridge"]:
+par.nthread         : 16
+par.maxthreads      : 16
+queue.cpu.model     : sand
+#elif "${my.processor.type}" in ["haswell"]:
+par.nthread         : 14
+par.maxthreads      : 28
+queue.cpu.model     : hasw
+#elif "${my.processor.type}" in ["cascade lake"]:
+par.nthread         : 24
+par.maxthreads      : 48
+queue.cpu.model     : cas
+#endif
+! queue.cpu.model will be supplied to sbatch as '-C hasw' or '-C sand'
+
+#else
+
+! single 'thread' for non-openmp runs:
+par.nthread         : 1
+par.maxthreads      : 1
+queue.cpu.model     : cas
+
+#endif
+
+#if "${vpp.processor.type}" in ["sandy bridge"]:
+vpp.nthread         : 16
+!vpp.procs_per_node  : 1
+vpp.cpu.model       : sand
+#elif "${vpp.processor.type}" in ["haswell"]:
+vpp.nthread         : 28
+!vpp.procs_per_node  : 1
+vpp.cpu.model       : hasw
+#elif "${my.processor.type}" in ["cascade lake"]:
+vpp.nthread         : 48
+vpp.cpu.model       : cas
+#endif
+
+! VPP is always run over multiple nodes and threads, so define that command here
+! We will try one process per socket instead of one process per node, to increase the memory access speed.
+! Actually, we will try one process per memory controller, or two processes per node
+vpp.mpirun.command  : ${mpirun.command} -np ${vpp.nodes}
+
+!
+! libraries
+!
+
+! Z library (used for compression in HDF)
+compiler.lib.z.fflags       : -I/usr/include
+compiler.lib.z.libs         : -L/usr/lib64 -lz
+
+! JPEG library (used for compression in HDF)
+compiler.lib.jpeg.fflags    :  -I/usr/include
+compiler.lib.jpeg.libs      :  -L/usr/lib64 -ljpeg
+
+! SZ library (used for compression in HDF)
+compiler.lib.sz.fflags      : -I${SZIP_ROOT}/include
+compiler.lib.sz.libs        : -L${SZIP_ROOT}/lib -lsz
+
+! HDF4 library:
+!compiler.lib.hdf4.fflags    : -I${HDF4_ROOT}/include
+!compiler.lib.hdf4.libs      : -L${HDF4_ROOT}/lib -lmfhdf -ldf -lsz -ljpeg -lz
+
+!! NetCDF4 library:
+compiler.lib.netcdf4.fflags : -I${NETCDFF_ROOT}/include
+compiler.lib.netcdf4.libs   : -L${NETCDFF_ROOT}/lib -lnetcdff -L${NETCDFC_ROOT}/lib -lnetcdf
+
+! udunits library
+compiler.lib.udunits.fflags : -I${UDUNITS_ROOT}/include
+compiler.lib.udunits.libs   : -L${UDUNITS_ROOT}/lib -ludunits
+
+! MPI library: automatically included using 'mpi'ifort
+compiler.lib.mpi.fflags       :
+compiler.lib.mpi.libs         :
+
+! GRIB library:
+compiler.lib.grib.fflags      :
+compiler.lib.grib.libs        :
+
+! Lapack library:
+compiler.lib.lapack.fflags    :
+compiler.lib.lapack.libs      : -lblas -llapack
+
+! ESSL library
+compiler.lib.essl.fflags      :
+compiler.lib.essl.libs        : -lessl
+
+! MKL library
+! Linker line from http://software.intel.com/en-us/articles/intel-mkl-link-line-advisor
+compiler.lib.mkl.fflags     : -I${MKLROOT}/include/intel64/lp64 -mkl
+compiler.lib.mkl.libs       : -L${MKLROOT}/lib/intel64 -mkl -lmkl_lapack95_lp64 -lpthread -lm
+! In our application, MKL routines are being called primarily from within an OpenMP-parallelized region, in convection.F90
+! Therefore, each call to, say, getrs, is sequential and should not try to work on multiple threads
+
+#include include/pycasso-queue-slurm-nasa-discover.rc
+
+maker               :  gmake -j %{build.jobs}
+
+!
+! MPI runner
+!
+
+! Parallel Operating Environment (POE)
+! Common arguments:
+!   -procs procs               # number of processors
+!   -cmdfile <commandfile>
+!   -hostfile <hostfile>
+!   -labelio {yes | no}        # label standard output lines with pe id
+!
+mpirun.command      :  mpirun
+mpirun.args         :  -labelio yes -procs ${par.ntask} -cmdfile ${mpirun.cmdfile} -hostfile ${mpirun.hostfile}
+
+! name of command and host files (empty for not written):
+mpirun.cmdfile      :  ${my.basename}.cmdfile
+mpirun.hostfile     :  ${my.basename}.hostfile
+
+!
+! debugger
+!
+
+! debugger type: totalview | idb | kdbg
+debugger                      :  totalview
+
+! command for debugger:
+debugger.command              :  totalview -searchPath=${build.sourcedir}

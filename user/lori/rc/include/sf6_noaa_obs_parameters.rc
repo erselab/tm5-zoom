@@ -1,0 +1,20 @@
+! commented out for an experiment
+SF6.obs.point.class                 : SF6_NOAA
+SF6.departures.point.class          : PointObs
+my.postprocess.class                : SF6_NOAA
+
+! Should we take modeled gradients into account? 'T' means 'No'.
+point.SF6.only.obs.error            : T
+
+point.SF6.obs.error                 : 0.3
+point.SF6.sampling.strategy         : 3
+output.point.SF6.minerror           : 0.01
+
+point.SF6.gmd.projects              : ccg_surface ccg_aircraft
+point.SF6.ccg_surface.type          : FM
+point.SF6.ccg_surface.file          : ${tm5.data.input.dir}/observations/point/CCGG/sf6/sf6-ccg_surface-from_2000-to_2015.txt
+point.SF6.ccg_aircraft.type         : AR
+point.SF6.ccg_aircraft.file         : ${tm5.data.input.dir}/observations/point/CCGG/sf6/sf6-ccg_aircraft-from_2000-to_2015.txt
+
+! If we do not want to assimilate SF6 observations, what error should we assign them?
+SF6.point.unassimilate.mdm          : 1.0e+10
